@@ -20,7 +20,8 @@ public class DayNightCycle : MonoBehaviour
     [SerializeField] private float timeMultiplier = 1f;
 
     [Header("Night Visual")]
-    [SerializeField] private CanvasGroup nightOverlay;
+    [SerializeField] private GameObject nightOverlay;
+    [SerializeField] private GameObject spotLight;
 
     [Header("Clock UI")]
     [SerializeField] private TMP_Text timeText;
@@ -159,11 +160,13 @@ public class DayNightCycle : MonoBehaviour
 
         if (currentTime == TimeOfDay.Night)
         {
-            nightOverlay.alpha = 0.45f;
+            nightOverlay.SetActive(true);
+            spotLight.SetActive(true);
         }
         else
         {
-            nightOverlay.alpha = 0f;
+            nightOverlay.SetActive(false);
+            spotLight.SetActive(false);
         }
     }
 
