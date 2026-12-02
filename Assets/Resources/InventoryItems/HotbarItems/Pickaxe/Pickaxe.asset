@@ -20,3 +20,4 @@ MonoBehaviour:
     quantity: 1
   - item: {fileID: 11400000, guid: 4956c31b82d0fa941ba228a554d1938e, type: 2}
     quantity: 1
+  itemType: 1

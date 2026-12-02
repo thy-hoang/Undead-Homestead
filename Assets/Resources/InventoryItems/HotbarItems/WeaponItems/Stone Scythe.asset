@@ -20,7 +20,9 @@ MonoBehaviour:
     quantity: 2
   - item: {fileID: 11400000, guid: 4956c31b82d0fa941ba228a554d1938e, type: 2}
     quantity: 3
+  weaponType: 2
   damage: 0.5
   attackSpeed: 2
   range: 2
   canChopTrees: 0
+  canMineRocks: 0
