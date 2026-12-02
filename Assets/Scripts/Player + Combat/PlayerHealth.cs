@@ -46,7 +46,7 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= damage;
         currentHealth =
             Mathf.Max(currentHealth, 0);
-        healthBarRect.sizeDelta -= new Vector2(0f, damage * 2.2f);
+        healthBarRect.sizeDelta = new Vector2(healthBarRect.sizeDelta.x, currentHealth*2.2f);
 
         if (flashEffect != null)
         {
@@ -85,6 +85,8 @@ public class PlayerHealth : MonoBehaviour
         int restoredAmount =
             currentHealth - oldHealth;
 
+        healthBarRect.sizeDelta = new Vector2(healthBarRect.sizeDelta.x, currentHealth*2.2f);
+
         Debug.Log(
             "Player health restored by " +
             restoredAmount +
@@ -98,6 +100,7 @@ public class PlayerHealth : MonoBehaviour
     public void ResetHealth()
     {
         currentHealth = maxHealth;
+        healthBarRect.sizeDelta = new Vector2(healthBarRect.sizeDelta.x, currentHealth*2.2f);
 
         Debug.Log(
             "Player respawned with full health: " +
