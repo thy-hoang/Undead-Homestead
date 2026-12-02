@@ -26,6 +26,8 @@ public class DayNightCycle : MonoBehaviour
     [Header("Clock UI")]
     [SerializeField] private TMP_Text timeText;
     [SerializeField] private TMP_Text dayText;
+    [SerializeField] private GameObject moon;
+    [SerializeField] private GameObject sun;
 
     private TimeOfDay currentTime = TimeOfDay.Day;
     private float timePassed;
@@ -147,10 +149,11 @@ public class DayNightCycle : MonoBehaviour
         }
 
         UpdateVisuals();
+
     }
 
     //function: UpdateVisuals
-    //purpose: this function darkens the screen during nighttime
+    //purpose: this function darkens the screen during nighttime and updates moon/sun icon
     private void UpdateVisuals()
     {
         if (nightOverlay == null)
@@ -162,11 +165,15 @@ public class DayNightCycle : MonoBehaviour
         {
             nightOverlay.SetActive(true);
             spotLight.SetActive(true);
+            sun.SetActive(false);
+            moon.SetActive(true);
         }
         else
         {
             nightOverlay.SetActive(false);
             spotLight.SetActive(false);
+            sun.SetActive(true);
+            moon.SetActive(false);
         }
     }
 
