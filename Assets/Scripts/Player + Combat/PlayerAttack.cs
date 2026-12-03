@@ -14,8 +14,23 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private LayerMask harvestableLayer;
     [SerializeField] private HotbarManager hotbarManager;
     
-
+    private Animator animator;
     private float nextAttackTime;
+
+    public void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
+
+    private void SetWeaponAnimations(WeaponItem weapon)
+    {
+        switch(weapon.weaponType)
+        {
+            case WeaponType.Axe: animator.SetTrigger("usingAxe"); break;
+            case WeaponType.Sword: animator.SetTrigger("usingSword"); break;
+            case WeaponType.Scythe: animator.SetTrigger("usingScythe"); break;
+        }
+    }
 
     public void OnAttack(InputValue value)
     {
@@ -38,6 +53,7 @@ public class PlayerAttack : MonoBehaviour
             return;
         }
 
+        SetWeaponAnimations(weapon);
 
         int finalDamage =
             attackDamage + Mathf.RoundToInt(weapon.damage);
