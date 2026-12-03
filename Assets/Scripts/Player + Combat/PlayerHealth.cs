@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -8,6 +9,10 @@ public class PlayerHealth : MonoBehaviour
     [Header("Hit Effects")]
     [SerializeField] private SimpleFlash flashEffect;
 
+    [Header("Stats Bar")]
+    [SerializeField] private GameObject healthBar;
+
+    private RectTransform healthBarRect;
     public bool IsDead => currentHealth <= 0;
 
     private void Awake()
@@ -27,6 +32,12 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        healthBarRect = healthBar.GetComponent<RectTransform>();
+    }
+
+
     public void TakeDamage(int damage)
     {
         if (IsDead)
@@ -35,6 +46,7 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= damage;
         currentHealth =
             Mathf.Max(currentHealth, 0);
+        healthBarRect.sizeDelta = new Vector2(healthBarRect.sizeDelta.x, currentHealth*2.2f);
 
         if (flashEffect != null)
         {
@@ -73,6 +85,8 @@ public class PlayerHealth : MonoBehaviour
         int restoredAmount =
             currentHealth - oldHealth;
 
+        healthBarRect.sizeDelta = new Vector2(healthBarRect.sizeDelta.x, currentHealth*2.2f);
+
         Debug.Log(
             "Player health restored by " +
             restoredAmount +
@@ -86,6 +100,7 @@ public class PlayerHealth : MonoBehaviour
     public void ResetHealth()
     {
         currentHealth = maxHealth;
+        healthBarRect.sizeDelta = new Vector2(healthBarRect.sizeDelta.x, currentHealth*2.2f);
 
         Debug.Log(
             "Player respawned with full health: " +
@@ -94,4 +109,5 @@ public class PlayerHealth : MonoBehaviour
             maxHealth
         );
     }
+
 }
