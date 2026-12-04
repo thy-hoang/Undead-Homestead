@@ -79,6 +79,8 @@ public class SceneTransitionManager : MonoBehaviour
         string sceneName
     )
     {
+        SetPlayerLocked(true); // 1. lock before the fade-out
+
         if (fadeGroup != null)
         {
             yield return StartCoroutine(
@@ -94,38 +96,27 @@ public class SceneTransitionManager : MonoBehaviour
             );
         }
 
-        AsyncOperation loadOperation =
-            SceneManager.LoadSceneAsync(
-                sceneName
-            );
+        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneName);
 
         if (loadOperation == null)
         {
-            Debug.LogError(
-                "Could not load scene: " +
-                sceneName
-            );
-
+            Debug.LogError("Could not load scene: " + sceneName);
+            SetPlayerLocked(false);                  // 2. unlock on the error path
             isTransitioning = false;
             yield break;
         }
 
         yield return loadOperation;
-
-        // Allow the new scene's objects to initialize.
         yield return null;
 
-        yield return StartCoroutine(
-            PlacePlayerAfterSceneLoad()
-        );
+        SetPlayerLocked(true);                       // 3. re-lock, in case the Player was reloaded with the new scene
+
+        yield return StartCoroutine(PlacePlayerAfterSceneLoad());
 
         if (fadeGroup != null)
-        {
-            yield return StartCoroutine(
-                Fade(0f)
-            );
-        }
+            yield return StartCoroutine(Fade(0f));
 
+        SetPlayerLocked(false);                      // 4. unlock after the fade-in finishes
         pendingSpawnID = "";
         isTransitioning = false;
     }
@@ -269,5 +260,16 @@ public class SceneTransitionManager : MonoBehaviour
 
         fadeGroup.alpha =
             targetAlpha;
+    }
+
+    private void SetPlayerLocked(bool locked)
+    {
+        foreach (GameObject p in GameObject.FindGameObjectsWithTag("Player"))
+        {
+            PlayerMovement movement = p.GetComponent<PlayerMovement>();
+
+            if (movement != null)
+                movement.SetMovementLocked(locked);
+        }
     }
 }

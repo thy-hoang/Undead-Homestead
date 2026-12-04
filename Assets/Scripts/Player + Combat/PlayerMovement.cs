@@ -13,6 +13,8 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 movementInput;
 
+    private bool movementLocked;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -28,6 +30,10 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         UpdateAnimations();
+        
+        if (movementLocked)
+            return;
+
         if (movementInput == Vector2.zero)
             return;
 
@@ -36,10 +42,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.MovePosition(
-            rb.position +
-            movementInput * moveSpeed * Time.fixedDeltaTime
-        );
+        if (movementLocked)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        rb.linearVelocity = movementInput * moveSpeed;
     }
 
     void UpdateAnimations()
@@ -63,5 +72,13 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("isWalkingSide", true);
             spriteRenderer.flipX = movementInput.x < 0;
         }
+    }
+
+    public void SetMovementLocked(bool locked)
+    {
+        movementLocked = locked;
+
+        if (locked && rb != null)
+            rb.linearVelocity = Vector2.zero;
     }
 }
