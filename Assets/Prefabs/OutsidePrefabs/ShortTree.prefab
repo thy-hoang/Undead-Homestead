@@ -156,3 +156,5 @@ MonoBehaviour:
   woodDropPrefab: {fileID: 5822797124958691672, guid: 7358b88708dcbe34c8de5736cceb678e, type: 3}
   woodDropAmount: 1
   dropRadius: 0.25
+  axeChopSound: {fileID: 8300000, guid: b51e827e3ce8fef48862589d9b7bb6a5, type: 3}
+  chopVolume: 1
