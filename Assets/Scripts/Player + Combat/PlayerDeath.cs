@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class PlayerDeath : MonoBehaviour
 {
+    private static PlayerDeath instance;
+
     [Header("References")]
     [SerializeField] private HotbarManager hotbarManager;
 
@@ -10,6 +12,20 @@ public class PlayerDeath : MonoBehaviour
     [SerializeField] private string labSceneName = "LabScene";
 
     private bool isDying;
+
+    private void Awake()
+    {
+        if (instance != null &&
+            instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+
+        DontDestroyOnLoad(gameObject);
+    }
 
     public void Die()
     {
@@ -23,11 +39,11 @@ public class PlayerDeath : MonoBehaviour
         if (hotbarManager != null)
             hotbarManager.clearHotbar();
 
-        transform.SetParent(null);
-        DontDestroyOnLoad(gameObject);
-
         SceneManager.sceneLoaded += OnLabSceneLoaded;
-        SceneManager.LoadScene(labSceneName);
+
+        SceneManager.LoadScene(
+            labSceneName
+        );
     }
 
     private void OnLabSceneLoaded(
@@ -38,17 +54,19 @@ public class PlayerDeath : MonoBehaviour
         if (scene.name != labSceneName)
             return;
 
-        SceneManager.sceneLoaded -= OnLabSceneLoaded;
-
-        RemoveDuplicatePlayers();
+        SceneManager.sceneLoaded -=
+            OnLabSceneLoaded;
 
         GameObject bedPoint =
-            GameObject.FindGameObjectWithTag("BedPoint");
+            GameObject.FindGameObjectWithTag(
+                "BedPoint"
+            );
 
         if (bedPoint == null)
         {
             Debug.LogError(
-                "No object tagged BedPoint was found in LabScene."
+                "No object tagged BedPoint " +
+                "was found in LabScene."
             );
 
             return;
@@ -56,6 +74,21 @@ public class PlayerDeath : MonoBehaviour
 
         transform.position =
             bedPoint.transform.position;
+
+        Rigidbody2D rb =
+            GetComponent<Rigidbody2D>();
+
+        if (rb != null)
+        {
+            rb.position =
+                bedPoint.transform.position;
+
+            rb.linearVelocity =
+                Vector2.zero;
+
+            rb.angularVelocity =
+                0f;
+        }
 
         PlayerHealth playerHealth =
             GetComponent<PlayerHealth>();
@@ -69,34 +102,25 @@ public class PlayerDeath : MonoBehaviour
         if (deathScreen != null)
             deathScreen.ShowDeathScreen();
 
-        // Reconnect to the LabScene hotbar if one exists.
         HotbarManager newHotbar =
             FindFirstObjectByType<HotbarManager>();
 
         if (newHotbar != null)
             hotbarManager = newHotbar;
 
-        Debug.Log("Player respawned at the lab bed.");
+        Debug.Log(
+            "Player respawned at the lab bed."
+        );
 
         isDying = false;
     }
 
-    private void RemoveDuplicatePlayers()
+    private void OnDestroy()
     {
-        GameObject[] players =
-            GameObject.FindGameObjectsWithTag("Player");
+        if (instance == this)
+            instance = null;
 
-        foreach (GameObject player in players)
-        {
-            if (player != gameObject)
-            {
-                Debug.Log(
-                    "Destroying duplicate Player: " +
-                    player.name
-                );
-
-                Destroy(player);
-            }
-        }
+        SceneManager.sceneLoaded -=
+            OnLabSceneLoaded;
     }
 }

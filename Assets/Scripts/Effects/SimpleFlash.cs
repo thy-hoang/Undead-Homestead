@@ -42,6 +42,23 @@ public class SimpleFlash : MonoBehaviour
         // alternatively you could set it from the inspector.
         spriteRenderer = GetComponent<SpriteRenderer>();
 
+        // checks if spriteRenderer is null
+        if (spriteRenderer == null)
+        {
+            spriteRenderer =
+                GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (spriteRenderer == null)
+        {
+            Debug.LogError(
+                name +
+                " has SimpleFlash but no SpriteRenderer."
+            );
+
+            return;
+        }
+
         // Get the material that the SpriteRenderer uses, 
         // so we can switch back to it after the flash ended.
         originalMaterial = spriteRenderer.material;
@@ -51,6 +68,13 @@ public class SimpleFlash : MonoBehaviour
 
     public void Flash()
     {
+        // If the SpriteRenderer or the flashMaterial is null, we can't do anything.
+        if (spriteRenderer == null ||
+            flashMaterial == null)
+        {
+            return;
+        }
+
         // If the flashRoutine is not null, then it is currently running.
         if (flashRoutine != null)
         {
@@ -70,6 +94,12 @@ public class SimpleFlash : MonoBehaviour
 
         // Pause the execution of this function for "duration" seconds.
         yield return new WaitForSeconds(duration);
+
+        // If the SpriteRenderer is null, we can't swap back to the original material.
+        if (spriteRenderer == null)
+        {
+            yield break;
+        }
 
         // After the pause, swap back to the original material.
         spriteRenderer.material = originalMaterial;
