@@ -11,7 +11,7 @@ public class PlayerCure : MonoBehaviour
     [SerializeField] private LayerMask enemyLayer;
 
     [Header("Scene Settings")]
-    [SerializeField] private string homeBaseSceneName = "HomeBase";
+    [SerializeField] private string homeBaseSceneName = "BaseScene";
 
     public void OnCure(InputValue value)
     {
@@ -45,8 +45,7 @@ public class PlayerCure : MonoBehaviour
 
         foreach (Collider2D objectInRange in objectsInRange)
         {
-            ZombieCureable zombie =
-                objectInRange.GetComponent<ZombieCureable>();
+            ZombieCureable zombie = objectInRange.GetComponentInParent<ZombieCureable>();
 
             if (zombie == null)
                 continue;

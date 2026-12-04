@@ -26,11 +26,14 @@ MonoBehaviour:
     m_path: Assets/Scenes/ZombieScene.unity
     m_guid: 1e687eca64f0305459d9ab43ab052dde
   - m_enabled: 1
-    m_path: Assets/Scenes/Base.unity
+    m_path: Assets/Scenes/BaseScene.unity
     m_guid: c0ef3a8e32fd35141a9615854119f0de
   - m_enabled: 1
     m_path: Assets/Scenes/LabScene.unity
     m_guid: 2c0fbb5f5bbb1584884de144ef217489
+  - m_enabled: 1
+    m_path: Assets/Scenes/CaveScene.unity
+    m_guid: bba5842d5b3e34e40902f51214aa9471
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
