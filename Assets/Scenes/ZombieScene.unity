@@ -453,7 +453,7 @@ GameObject:
   - component: {fileID: 558228745}
   m_Layer: 0
   m_Name: BaseEntranceSpawn
-  m_TagString: HomeBaseExit
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2661,7 +2661,7 @@ GameObject:
   - component: {fileID: 1527453000}
   m_Layer: 0
   m_Name: EnterBase
-  m_TagString: Untagged
+  m_TagString: HomeBaseExit
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10608,6 +10608,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+      propertyPath: 'hotbarItems.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0e5a41c8b753a3b438321b8b35319efb, type: 2}
     - target: {fileID: 3867200813987780921, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: m_Name
       value: Player

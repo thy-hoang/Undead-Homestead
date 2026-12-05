@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 1433851720364881107}
   m_Layer: 0
   m_Name: FarmPlot
-  m_TagString: Untagged
+  m_TagString: FarmPlot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -274,43 +274,43 @@ MonoBehaviour:
   - cropName: Wheat
     seedItem: {fileID: 11400000, guid: 37c25dec0d0c41440848e3040dd267cb, type: 2}
     cropItem: {fileID: 11400000, guid: 27823fa4bd78a8d43b203c87cc16d161, type: 2}
-    plantedSprite: {fileID: 7482667652216324306, guid: ff1dbeaf0ea1cf94e81adff829bb1743, type: 3}
-    grownSprite: {fileID: 21300000, guid: b085b8b4f5f5a554eb7af1ecb3a6bd1b, type: 3}
+    plantedSprite: {fileID: 21300000, guid: 4b9dd1a08e727304db84ce1941cf975a, type: 3}
+    grownSprite: {fileID: 21300000, guid: e7f9d8b37945aaa4488fe159745edd2a, type: 3}
     cropYield: 1
     seedYield: 1
   - cropName: Carrot
     seedItem: {fileID: 11400000, guid: b2523b2b8da795945bbaf0ba4d035322, type: 2}
     cropItem: {fileID: 11400000, guid: 400e2acb960145042ad5066b41841062, type: 2}
-    plantedSprite: {fileID: 7482667652216324306, guid: ff1dbeaf0ea1cf94e81adff829bb1743, type: 3}
-    grownSprite: {fileID: 21300000, guid: df6e3a421ac76124fa48134b38c6a4a1, type: 3}
+    plantedSprite: {fileID: 21300000, guid: 718c8f43274beac449cbb7c2eb273d74, type: 3}
+    grownSprite: {fileID: 21300000, guid: b72fddf3cc901454e8172f60e6dc8cf1, type: 3}
     cropYield: 1
     seedYield: 1
   - cropName: Potato
     seedItem: {fileID: 11400000, guid: 93959ea4c779f5b49a31da0960c94936, type: 2}
     cropItem: {fileID: 11400000, guid: 41baff29e37124047a07c7af1e4cf54e, type: 2}
-    plantedSprite: {fileID: 7482667652216324306, guid: ff1dbeaf0ea1cf94e81adff829bb1743, type: 3}
-    grownSprite: {fileID: 21300000, guid: 7290536fb69108347bc36afa03aff727, type: 3}
+    plantedSprite: {fileID: 21300000, guid: cfbb98df31648a24a90f2b3bbf7bb32d, type: 3}
+    grownSprite: {fileID: 21300000, guid: 8b225c423c41a0544b2831348ba6d78f, type: 3}
     cropYield: 1
     seedYield: 1
   - cropName: Tomato
     seedItem: {fileID: 11400000, guid: a537dfa3e333a0a449164a4218313fac, type: 2}
     cropItem: {fileID: 11400000, guid: 2d04d22fc4c1a6a47bb3924d4519ba1a, type: 2}
-    plantedSprite: {fileID: 7482667652216324306, guid: ff1dbeaf0ea1cf94e81adff829bb1743, type: 3}
-    grownSprite: {fileID: 21300000, guid: 7564e30e4b37f8f42845ab8b75d048e6, type: 3}
+    plantedSprite: {fileID: 21300000, guid: ac7fcddc6f4131b419345c37d9a793fd, type: 3}
+    grownSprite: {fileID: 21300000, guid: 9763cd94351f41846982e5b77978b8a8, type: 3}
     cropYield: 1
     seedYield: 1
   - cropName: Corn
     seedItem: {fileID: 11400000, guid: 08d4f461c8bc3c247b11e16fffa790e4, type: 2}
     cropItem: {fileID: 11400000, guid: 95555a3cb0b6d474ea9b27be97749edc, type: 2}
-    plantedSprite: {fileID: 7482667652216324306, guid: ff1dbeaf0ea1cf94e81adff829bb1743, type: 3}
-    grownSprite: {fileID: 21300000, guid: 411c70db78e37de498449ad281568e64, type: 3}
+    plantedSprite: {fileID: 21300000, guid: 43ae9ee30e57e0448978056968cfea42, type: 3}
+    grownSprite: {fileID: 21300000, guid: b8832b4f7054b63428b6291533245265, type: 3}
     cropYield: 1
     seedYield: 1
   - cropName: Lettuce
     seedItem: {fileID: 11400000, guid: b1e5ca5c36232ed439a5654ca86a6d2e, type: 2}
     cropItem: {fileID: 11400000, guid: f7fe082021798d446a8c1b3a9ed29920, type: 2}
-    plantedSprite: {fileID: 7482667652216324306, guid: ff1dbeaf0ea1cf94e81adff829bb1743, type: 3}
-    grownSprite: {fileID: 21300000, guid: 3f248a60fdf0e3d45bdc9073f53cc632, type: 3}
+    plantedSprite: {fileID: 21300000, guid: e98e04c1e821ef243a9357ca0e15385c, type: 3}
+    grownSprite: {fileID: 21300000, guid: c0311af982a26d54e8f0f166016e0478, type: 3}
     cropYield: 1
     seedYield: 1
 --- !u!1 &6019055608913816821

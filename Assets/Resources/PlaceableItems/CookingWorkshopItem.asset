@@ -15,7 +15,11 @@ MonoBehaviour:
   itemName: Kitchen
   icon: {fileID: 21300000, guid: 85fcf30b5bec579489d274b15ac233f3, type: 3}
   description: 
-  components: []
+  components:
+  - item: {fileID: 11400000, guid: e9a94842c96c5d34781e5b7fab97fa13, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: 4956c31b82d0fa941ba228a554d1938e, type: 2}
+    quantity: 1
   prefab: {fileID: 7032639675160087937, guid: 4ccea0be087a09a4cbb1f4f56d2a5a15, type: 3}
   gridSize: {x: 2, y: 2}
   canStore: 1

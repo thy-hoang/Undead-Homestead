@@ -29,6 +29,7 @@ public class PlayerAttack : MonoBehaviour
             case WeaponType.Axe: animator.SetTrigger("usingAxe"); break;
             case WeaponType.Sword: animator.SetTrigger("usingSword"); break;
             case WeaponType.Scythe: animator.SetTrigger("usingScythe"); break;
+            case WeaponType.Pickaxe: animator.SetTrigger("usingPickaxe"); break;
         }
     }
 

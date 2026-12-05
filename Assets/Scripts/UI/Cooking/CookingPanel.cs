@@ -96,9 +96,25 @@ public class CookingPanel : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Keyboard.current == null) return;
+
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            close();
+        }
+
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            close();
+        }
     }
 
     void onCloseButtonClick()
+    {
+        close();
+    }
+
+    void close()
     {
         if (transform.parent != null)
         {
