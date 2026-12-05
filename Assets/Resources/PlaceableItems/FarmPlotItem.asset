@@ -15,7 +15,9 @@ MonoBehaviour:
   itemName: Farm Plot
   icon: {fileID: 21300000, guid: e38e4896eb47b5c4e81ca08748bf64cc, type: 3}
   description: 
-  components: []
+  components:
+  - item: {fileID: 11400000, guid: 4956c31b82d0fa941ba228a554d1938e, type: 2}
+    quantity: 1
   prefab: {fileID: 4284431888279205059, guid: 33a1b17949d7c674b9629b0b903864c4, type: 3}
   gridSize: {x: 1, y: 1}
   canStore: 1

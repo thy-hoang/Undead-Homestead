@@ -15,6 +15,6 @@ MonoBehaviour:
   itemName: Tomato Seeds
   icon: {fileID: 21300000, guid: 0fe54ab0ed8ac774184cfa83c369a5e9, type: 3}
   description: 
-  quantity: 0
+  quantity: 2
   row: 3
   column: 0
