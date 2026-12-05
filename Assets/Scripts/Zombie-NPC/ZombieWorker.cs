@@ -27,6 +27,17 @@ public class ZombieWorker : MonoBehaviour
     [SerializeField] private string farmPlotTag =
         "FarmPlot";
 
+    [Header("Zombie Home")]
+    [SerializeField] private string homePointTag =
+        "ZombieHome";
+
+    [SerializeField] private float homeArrivalDistance =
+        0.3f;
+
+    private Transform homeTarget;
+    private bool returningHome;
+    private bool insideHome;
+
     private Rigidbody2D rb;
     private Transform workTarget;
     private FarmPlot targetFarmPlot;
@@ -68,11 +79,38 @@ public class ZombieWorker : MonoBehaviour
 
     private void Update()
     {
+        DayNightCycle dayNight =
+            FindAnyObjectByType<DayNightCycle>();
+
+        if (dayNight != null)
+        {
+            if (dayNight.IsNight)
+            {
+                if (!returningHome && !insideHome)
+                {
+                    ReturnHomeForNight();
+                }
+
+                return;
+            }
+
+            if (insideHome)
+            {
+                LeaveHome();
+            }
+        }
+
+        if (returningHome || insideHome)
+            return;
+
         if (currentTask == WorkerTask.None)
             return;
 
         if (storedItems.Count >= storageCapacity)
+        {
+            FinishTaskAndReturnHome();
             return;
+        }
 
         if (workTarget == null)
         {
@@ -97,6 +135,39 @@ public class ZombieWorker : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (returningHome &&
+            homeTarget != null)
+        {
+            Vector2 homePosition =
+                Vector2.MoveTowards(
+                    transform.position,
+                    homeTarget.position,
+                    moveSpeed * Time.fixedDeltaTime
+                );
+
+            if (rb != null)
+            {
+                rb.MovePosition(homePosition);
+            }
+            else
+            {
+                transform.position = homePosition;
+            }
+
+            float homeDistance =
+                Vector2.Distance(
+                    transform.position,
+                    homeTarget.position
+                );
+
+            if (homeDistance <= homeArrivalDistance)
+            {
+                GoInsideHouse();
+            }
+
+            return;
+        }
+
         if (!movingToWork ||
             workTarget == null)
         {
@@ -109,7 +180,7 @@ public class ZombieWorker : MonoBehaviour
         Vector2 targetPosition =
             workTarget.position;
 
-        Vector2 newPosition =
+        Vector2 workPosition =
             Vector2.MoveTowards(
                 currentPosition,
                 targetPosition,
@@ -118,20 +189,20 @@ public class ZombieWorker : MonoBehaviour
 
         if (rb != null)
         {
-            rb.MovePosition(newPosition);
+            rb.MovePosition(workPosition);
         }
         else
         {
-            transform.position = newPosition;
+            transform.position = workPosition;
         }
 
-        float distance =
+        float workDistance =
             Vector2.Distance(
                 transform.position,
                 targetPosition
             );
 
-        if (distance <= arrivalDistance)
+        if (workDistance <= arrivalDistance)
         {
             movingToWork = false;
             nextWorkTime = Time.time;
@@ -692,5 +763,135 @@ public class ZombieWorker : MonoBehaviour
         );
 
         return true;
+    }
+
+    private void FinishTaskAndReturnHome()
+    {
+        if (returningHome || insideHome)
+            return;
+
+        Debug.Log(
+            gameObject.name +
+            " finished the task and is returning home."
+        );
+
+        ReturnHomeForNight();
+    }
+
+    private void GoInsideHouse()
+    {
+        returningHome = false;
+        insideHome = true;
+
+        SpriteRenderer[] renderers =
+            GetComponentsInChildren<SpriteRenderer>(
+                true
+            );
+
+        foreach (SpriteRenderer renderer in renderers)
+        {
+            renderer.enabled = false;
+        }
+
+        Collider2D[] colliders =
+            GetComponentsInChildren<Collider2D>(
+                true
+            );
+
+        foreach (Collider2D collider in colliders)
+        {
+            collider.enabled = false;
+        }
+
+        Debug.Log(
+            gameObject.name +
+            " went inside the house."
+        );
+    }
+
+    public void ReturnHomeForNight()
+    {
+        currentTask = WorkerTask.None;
+        movingToWork = false;
+        workTarget = null;
+
+        GameObject homePoint =
+            GameObject.FindGameObjectWithTag(
+                homePointTag
+            );
+
+        if (homePoint == null)
+        {
+            Debug.LogError(
+                "No object tagged '" +
+                homePointTag +
+                "' was found."
+            );
+
+            return;
+        }
+
+        homeTarget = homePoint.transform;
+        returningHome = true;
+
+        Debug.Log(
+            gameObject.name +
+            " is returning home for the night."
+        );
+    }
+
+    private void LeaveHome()
+    {
+        if (homeTarget == null)
+        {
+            GameObject homePoint =
+                GameObject.FindGameObjectWithTag(
+                    homePointTag
+                );
+
+            if (homePoint == null)
+                return;
+
+            homeTarget = homePoint.transform;
+        }
+
+        transform.position =
+            homeTarget.position;
+
+        if (rb != null)
+        {
+            rb.position =
+                homeTarget.position;
+
+            rb.linearVelocity =
+                Vector2.zero;
+        }
+
+        SpriteRenderer[] renderers =
+            GetComponentsInChildren<SpriteRenderer>(
+                true
+            );
+
+        foreach (SpriteRenderer renderer in renderers)
+        {
+            renderer.enabled = true;
+        }
+
+        Collider2D[] colliders =
+            GetComponentsInChildren<Collider2D>(
+                true
+            );
+
+        foreach (Collider2D collider in colliders)
+        {
+            collider.enabled = true;
+        }
+
+        insideHome = false;
+
+        Debug.Log(
+            gameObject.name +
+            " left the house."
+        );
     }
 }
