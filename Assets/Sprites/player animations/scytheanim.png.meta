@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,12 +112,12 @@ TextureImporter:
       name: scytheanim_0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 41
-        width: 240
-        height: 198
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 252
+        height: 245
+      alignment: 9
+      pivot: {x: 0.4861111, y: 0.5714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -134,12 +134,12 @@ TextureImporter:
       name: scytheanim_1
       rect:
         serializedVersion: 2
-        x: 258
-        y: 27
-        width: 233
-        height: 212
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 252
+        y: 0
+        width: 252
+        height: 245
+      alignment: 9
+      pivot: {x: 0.4861111, y: 0.5714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -156,12 +156,12 @@ TextureImporter:
       name: scytheanim_2
       rect:
         serializedVersion: 2
-        x: 510
-        y: 6
-        width: 233
-        height: 233
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 504
+        y: 0
+        width: 252
+        height: 245
+      alignment: 9
+      pivot: {x: 0.4861111, y: 0.5714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -178,12 +178,12 @@ TextureImporter:
       name: scytheanim_3
       rect:
         serializedVersion: 2
-        x: 762
-        y: 41
-        width: 233
-        height: 198
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 756
+        y: 0
+        width: 252
+        height: 245
+      alignment: 9
+      pivot: {x: 0.4861111, y: 0.5714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -200,7 +200,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 70eb4fe16751145bf894de73ac400cff
     internalID: 0
     vertices: []
     indices: 
@@ -208,7 +208,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":252.0,"y":245.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.4861111044883728,"y":0.5714285969734192},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":1,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       scytheanim_0: 7756160954653297593
       scytheanim_1: -1166004195027870479
