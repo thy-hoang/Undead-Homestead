@@ -172,11 +172,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3545243680350556525, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
   m_PrefabInstance: {fileID: 1868068581}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &257530381 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3545243680350556525, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
-  m_PrefabInstance: {fileID: 1868068581}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &320072271
 GameObject:
   m_ObjectHideFlags: 0
@@ -2490,17 +2485,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 550169003597313385, guid: e0eff94894ce5c54d9802327aa8309b3, type: 3}
   m_PrefabInstance: {fileID: 1835005215}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1473281678 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
-  m_PrefabInstance: {fileID: 1868068581}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60e42d5f44d19d3459050e8358494f26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HotbarManager
 --- !u!4 &1481130706 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6039630684246700166, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
@@ -10624,6 +10608,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+      propertyPath: 'hotbarItems.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0e5a41c8b753a3b438321b8b35319efb, type: 2}
     - target: {fileID: 3867200813987780921, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: m_Name
       value: Player
