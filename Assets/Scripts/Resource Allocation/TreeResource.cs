@@ -10,6 +10,10 @@ public class TreeResource : MonoBehaviour
     [SerializeField] private int woodDropAmount = 1;
     [SerializeField] private float dropRadius = 0.25f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip axeChopSound;
+    [SerializeField, Range(0f, 1f)] private float chopVolume = 1f;
+
     private int currentHits;
 
     private void Awake()
@@ -20,6 +24,8 @@ public class TreeResource : MonoBehaviour
     public void HitWithAxe()
     {
         currentHits++;
+
+        PlayChopSound();
 
         Debug.Log(
             "Tree hit: " +
@@ -33,6 +39,30 @@ public class TreeResource : MonoBehaviour
             DropWood();
             Destroy(gameObject);
         }
+    }
+
+    private void PlayChopSound()
+    {
+        if (axeChopSound == null)
+        {
+            Debug.LogWarning(
+                "Tree has no axe chop sound assigned."
+            );
+            return;
+        }
+
+        Camera cam = Camera.main;
+
+        Vector3 soundPosition =
+            cam != null
+                ? cam.transform.position
+                : transform.position;
+
+        AudioSource.PlayClipAtPoint(
+            axeChopSound,
+            soundPosition,
+            chopVolume
+        );
     }
 
     private void DropWood()

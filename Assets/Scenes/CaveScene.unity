@@ -632,6 +632,8 @@ MonoBehaviour:
   stoneDropPrefab: {fileID: 5569387913884282578, guid: 4e670d5c973ebe64bbb55d14d480d0ec, type: 3}
   stoneDropAmount: 1
   dropRadius: 0.25
+  rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
+  hitVolume: 1
 --- !u!61 &162965987
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -995,6 +997,8 @@ MonoBehaviour:
   stoneDropPrefab: {fileID: 8324832492298530509, guid: 50b51c996b9e4504cbc3d9925006c89f, type: 3}
   stoneDropAmount: 1
   dropRadius: 0.25
+  rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
+  hitVolume: 1
 --- !u!1 &490519395
 GameObject:
   m_ObjectHideFlags: 0
@@ -1687,6 +1691,8 @@ MonoBehaviour:
   stoneDropPrefab: {fileID: 8324832492298530509, guid: 50b51c996b9e4504cbc3d9925006c89f, type: 3}
   stoneDropAmount: 1
   dropRadius: 0.25
+  rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
+  hitVolume: 1
 --- !u!61 &883943373
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2354,6 +2360,8 @@ MonoBehaviour:
   stoneDropPrefab: {fileID: 5569387913884282578, guid: 4e670d5c973ebe64bbb55d14d480d0ec, type: 3}
   stoneDropAmount: 1
   dropRadius: 0.25
+  rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
+  hitVolume: 1
 --- !u!61 &1428810024
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2762,6 +2770,8 @@ MonoBehaviour:
   stoneDropPrefab: {fileID: 8324832492298530509, guid: 50b51c996b9e4504cbc3d9925006c89f, type: 3}
   stoneDropAmount: 1
   dropRadius: 0.25
+  rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
+  hitVolume: 1
 --- !u!114 &1811173169 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1385249224899217776, guid: e0eff94894ce5c54d9802327aa8309b3, type: 3}
@@ -3107,6 +3117,8 @@ MonoBehaviour:
   stoneDropPrefab: {fileID: 5569387913884282578, guid: 4e670d5c973ebe64bbb55d14d480d0ec, type: 3}
   stoneDropAmount: 1
   dropRadius: 0.25
+  rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
+  hitVolume: 1
 --- !u!61 &1918611249
 BoxCollider2D:
   m_ObjectHideFlags: 0

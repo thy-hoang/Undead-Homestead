@@ -800,6 +800,8 @@ MonoBehaviour:
   woodDropPrefab: {fileID: 5822797124958691672, guid: 7358b88708dcbe34c8de5736cceb678e, type: 3}
   woodDropAmount: 1
   dropRadius: 0.25
+  axeChopSound: {fileID: 8300000, guid: b51e827e3ce8fef48862589d9b7bb6a5, type: 3}
+  chopVolume: 1
 --- !u!61 &732548495
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1110,6 +1112,8 @@ MonoBehaviour:
   woodDropPrefab: {fileID: 5822797124958691672, guid: 7358b88708dcbe34c8de5736cceb678e, type: 3}
   woodDropAmount: 1
   dropRadius: 0.25
+  axeChopSound: {fileID: 8300000, guid: b51e827e3ce8fef48862589d9b7bb6a5, type: 3}
+  chopVolume: 1
 --- !u!61 &801661292
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1327,6 +1331,8 @@ MonoBehaviour:
   woodDropPrefab: {fileID: 5822797124958691672, guid: 7358b88708dcbe34c8de5736cceb678e, type: 3}
   woodDropAmount: 1
   dropRadius: 0.25
+  axeChopSound: {fileID: 8300000, guid: b51e827e3ce8fef48862589d9b7bb6a5, type: 3}
+  chopVolume: 1
 --- !u!61 &859315921
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2578,6 +2584,8 @@ MonoBehaviour:
   woodDropPrefab: {fileID: 5822797124958691672, guid: 7358b88708dcbe34c8de5736cceb678e, type: 3}
   woodDropAmount: 1
   dropRadius: 0.25
+  axeChopSound: {fileID: 8300000, guid: b51e827e3ce8fef48862589d9b7bb6a5, type: 3}
+  chopVolume: 1
 --- !u!61 &1505144941
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2875,6 +2883,8 @@ MonoBehaviour:
   woodDropPrefab: {fileID: 5822797124958691672, guid: 7358b88708dcbe34c8de5736cceb678e, type: 3}
   woodDropAmount: 3
   dropRadius: 0.25
+  axeChopSound: {fileID: 8300000, guid: b51e827e3ce8fef48862589d9b7bb6a5, type: 3}
+  chopVolume: 1
 --- !u!1001 &1651078957
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10013,6 +10023,8 @@ MonoBehaviour:
   woodDropPrefab: {fileID: 5822797124958691672, guid: 7358b88708dcbe34c8de5736cceb678e, type: 3}
   woodDropAmount: 1
   dropRadius: 0.25
+  axeChopSound: {fileID: 8300000, guid: b51e827e3ce8fef48862589d9b7bb6a5, type: 3}
+  chopVolume: 1
 --- !u!1 &1703870562
 GameObject:
   m_ObjectHideFlags: 0
