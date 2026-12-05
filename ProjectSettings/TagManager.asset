@@ -8,6 +8,10 @@ TagManager:
   - BedPoint
   - HomeBaseExit
   - BaseExitSpawn
+  - CraftingStation
+  - CookingStation
+  - FarmPlot
+  - ZombieHome
   layers:
   - Default
   - TransparentFX
