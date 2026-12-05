@@ -14460,6 +14460,11 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &821924051 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 241788346304706205, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+  m_PrefabInstance: {fileID: 1192582282}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &829731873
 GameObject:
   m_ObjectHideFlags: 0
@@ -14627,11 +14632,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 948526975}
   m_CullTransparentMesh: 1
---- !u!1 &1025610678 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1660860991265881753, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
-  m_PrefabInstance: {fileID: 1192582282}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1057154381
 GameObject:
   m_ObjectHideFlags: 0
@@ -14886,7 +14886,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1660860991265881753, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
@@ -15045,7 +15046,7 @@ PrefabInstance:
     - target: {fileID: 8260398511881484745, guid: aaeb17204b45c734e9fce49fab8851b5, type: 3}
       propertyPath: spotLight
       value: 
-      objectReference: {fileID: 1025610678}
+      objectReference: {fileID: 821924051}
     - target: {fileID: 8260398511881484745, guid: aaeb17204b45c734e9fce49fab8851b5, type: 3}
       propertyPath: nightOverlay
       value: 
