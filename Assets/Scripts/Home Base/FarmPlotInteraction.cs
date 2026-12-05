@@ -14,6 +14,10 @@ public class FarmPlotInteraction : MonoBehaviour
     [SerializeField] private Vector2 menuSize = new Vector2(280f, 0f);
     private const int SeedMenuWindowId = 1001;
 
+    [Header("Prompts")]
+    [SerializeField] private string plantMessage = "Press E to plant";
+    [SerializeField] private string harvestMessage = "Press E to harvest";
+
     private FarmPlot menuFarmPlot;
     private List<FarmCropRecipe> availableRecipes =
         new List<FarmCropRecipe>();
@@ -29,6 +33,8 @@ public class FarmPlotInteraction : MonoBehaviour
 
     private void Update()
     {
+        UpdatePrompt();
+
         bool interactPressed =
             Keyboard.current != null &&
             Keyboard.current.eKey.wasPressedThisFrame;
@@ -48,11 +54,60 @@ public class FarmPlotInteraction : MonoBehaviour
             return;
         }
 
+        // E belongs to the crafting table while the player is near it
+        if (CraftingMenuToggle.PlayerIsNearTable)
+            return;
+
         Debug.Log(
             "FarmPlotInteraction received Interact."
         );
 
         HandleFarmInteraction();
+    }
+
+    private void UpdatePrompt()
+    {
+        FarmPromptDisplay prompt = FarmPromptDisplay.Instance;
+
+        if (prompt == null)
+            return;
+
+        string message = GetPromptMessage();
+
+        if (message == null)
+        {
+            prompt.Hide();
+        }
+        else
+        {
+            prompt.Show(message);
+        }
+    }
+
+    // Returns null when pressing E would do nothing
+    private string GetPromptMessage()
+    {
+        if (menuFarmPlot != null ||
+            CraftingMenuToggle.PlayerIsNearTable)
+        {
+            return null;
+        }
+
+        FarmPlot farmPlot = FindFarmPlotUnderPlayer();
+
+        if (farmPlot == null)
+            return null;
+
+        if (farmPlot.IsGrown)
+            return harvestMessage;
+
+        if (!farmPlot.IsPlanted &&
+            farmPlot.GetAvailableCropRecipes().Count > 0)
+        {
+            return plantMessage;
+        }
+
+        return null; // growing, or no seeds
     }
 
     private void HandleFarmInteraction()
@@ -79,6 +134,10 @@ public class FarmPlotInteraction : MonoBehaviour
 
     private void OpenSeedMenu(FarmPlot farmPlot)
     {
+        // Nothing to plant on a plot that is already growing
+        if (farmPlot.IsPlanted)
+            return;
+
         availableRecipes = farmPlot.GetAvailableCropRecipes();
 
         if (availableRecipes.Count == 0)

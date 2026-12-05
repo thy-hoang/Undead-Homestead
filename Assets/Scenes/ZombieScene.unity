@@ -167,6 +167,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &192435686 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3545243680350556525, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+  m_PrefabInstance: {fileID: 1868068581}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &257530381 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3545243680350556525, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
@@ -532,6 +537,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &590713670 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+  m_PrefabInstance: {fileID: 1868068581}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60e42d5f44d19d3459050e8358494f26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HotbarManager
 --- !u!1 &703370548
 GameObject:
   m_ObjectHideFlags: 0
@@ -10575,7 +10591,7 @@ PrefabInstance:
     - target: {fileID: 3224861405372686640, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: hotbarManager
       value: 
-      objectReference: {fileID: 1473281678}
+      objectReference: {fileID: 590713670}
     - target: {fileID: 3651318300509649920, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -10631,7 +10647,7 @@ PrefabInstance:
     - target: {fileID: 4747878255050401793, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: hotbarManager
       value: 
-      objectReference: {fileID: 1473281678}
+      objectReference: {fileID: 590713670}
     - target: {fileID: 4786617075255784569, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -10651,7 +10667,7 @@ PrefabInstance:
     - target: {fileID: 4893916264213330680, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: healthBar
       value: 
-      objectReference: {fileID: 257530381}
+      objectReference: {fileID: 192435686}
     - target: {fileID: 5181870700361784989, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -10671,7 +10687,7 @@ PrefabInstance:
     - target: {fileID: 5198416402846158043, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: hotbarManager
       value: 
-      objectReference: {fileID: 1473281678}
+      objectReference: {fileID: 590713670}
     - target: {fileID: 5233469451217212032, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -10683,7 +10699,7 @@ PrefabInstance:
     - target: {fileID: 6025052264207786324, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: hotbarManager
       value: 
-      objectReference: {fileID: 1473281678}
+      objectReference: {fileID: 590713670}
     - target: {fileID: 6039630684246700166, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.48
@@ -10794,7 +10810,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 328992672746680143, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1660860991265881753, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+    - {fileID: 241788346304706205, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6039630684246700166, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       insertIndex: -1
