@@ -34,6 +34,16 @@ public class CuredZombieReturnHome : MonoBehaviour
         }
     }
 
+    public bool HasArrivedHome
+    {
+        get
+        {
+            return !returningHome &&
+                !walkingToHomeBase &&
+                homeBaseTarget != null;
+        }
+    }
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -126,18 +136,25 @@ public class CuredZombieReturnHome : MonoBehaviour
 
     private void MoveToward(Transform target)
     {
-        Vector2 currentPosition =
-            transform.position;
+        Vector2 targetPosition = target.position;
 
-        Vector2 targetPosition =
-            target.position;
+        Collider2D targetCollider =
+            target.GetComponent<Collider2D>();
+
+        // Use the actual collider location instead of
+        // the object's Transform location.
+        if (targetCollider != null)
+        {
+            targetPosition = targetCollider.bounds.center;
+        }
+
+        Vector2 currentPosition = transform.position;
 
         Vector2 newPosition =
             Vector2.MoveTowards(
                 currentPosition,
                 targetPosition,
-                moveSpeed *
-                Time.fixedDeltaTime
+                moveSpeed * Time.fixedDeltaTime
             );
 
         if (rb != null)
