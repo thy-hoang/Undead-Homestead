@@ -453,7 +453,7 @@ GameObject:
   - component: {fileID: 558228745}
   m_Layer: 0
   m_Name: BaseEntranceSpawn
-  m_TagString: HomeBaseExit
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2661,7 +2661,7 @@ GameObject:
   - component: {fileID: 1527453000}
   m_Layer: 0
   m_Name: EnterBase
-  m_TagString: Untagged
+  m_TagString: HomeBaseExit
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -90,7 +90,7 @@ public class RecipeButton : MonoBehaviour
 
     }
 
-    void OnButtonClick()
+    public void OnButtonClick()
     {
         // method called to handle cooking the item when the button is clicked
         

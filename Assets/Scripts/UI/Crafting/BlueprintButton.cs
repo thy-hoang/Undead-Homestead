@@ -94,7 +94,7 @@ public class BlueprintButton : MonoBehaviour
 
     }
 
-    void OnButtonClick()
+    public void OnButtonClick()
     {
         // method called to handle crafting the item when the button is clicked
 
