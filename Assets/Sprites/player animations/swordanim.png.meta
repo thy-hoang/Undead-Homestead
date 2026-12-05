@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,12 +112,12 @@ TextureImporter:
       name: swordanim_0
       rect:
         serializedVersion: 2
-        x: 20
-        y: 34
-        width: 233
-        height: 198
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 273
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5588235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -134,12 +134,12 @@ TextureImporter:
       name: swordanim_1
       rect:
         serializedVersion: 2
-        x: 293
-        y: 34
-        width: 247
-        height: 198
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 273
+        y: 0
+        width: 273
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5588235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -156,12 +156,12 @@ TextureImporter:
       name: swordanim_2
       rect:
         serializedVersion: 2
-        x: 566
-        y: 6
-        width: 247
-        height: 226
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 546
+        y: 0
+        width: 273
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5588235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -178,12 +178,12 @@ TextureImporter:
       name: swordanim_3
       rect:
         serializedVersion: 2
-        x: 825
-        y: 34
-        width: 247
-        height: 198
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 819
+        y: 0
+        width: 273
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5588235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -200,7 +200,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: fa6b3fd2901b9404fb101a9cdfc1ab86
     internalID: 0
     vertices: []
     indices: 
@@ -208,7 +208,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":273.0,"y":238.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5588235259056091},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":1,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       swordanim_0: 8491512642867944860
       swordanim_1: -6233723814677219227
