@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 6335772858611216741}
   m_Layer: 0
   m_Name: CookingWorkshop
-  m_TagString: Untagged
+  m_TagString: CookingStation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

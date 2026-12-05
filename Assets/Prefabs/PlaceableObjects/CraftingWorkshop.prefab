@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 237185662343881444}
   m_Layer: 0
   m_Name: CraftingWorkshop
-  m_TagString: Untagged
+  m_TagString: CraftingStation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
