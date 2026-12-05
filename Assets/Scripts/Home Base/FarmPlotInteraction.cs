@@ -29,6 +29,11 @@ public class FarmPlotInteraction : MonoBehaviour
 
     private void Update()
     {
+        if (CraftingMenuToggle.PlayerIsNearTable)
+        {
+            return; // E belongs to the crafting table right now
+        }
+
         bool interactPressed =
             Keyboard.current != null &&
             Keyboard.current.eKey.wasPressedThisFrame;
