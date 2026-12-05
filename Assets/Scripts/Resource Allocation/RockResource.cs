@@ -10,11 +10,17 @@ public class RockResource : MonoBehaviour
     [SerializeField] private int stoneDropAmount = 1;
     [SerializeField] private float dropRadius = 0.25f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip rockHitSound;
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 1f;
+
     private int currentHits;
 
     public void HitWithPickaxe()
     {
         currentHits++;
+
+        PlayHitSound();
 
         Debug.Log(
             "Rock hit: " +
@@ -28,6 +34,30 @@ public class RockResource : MonoBehaviour
             DropStone();
             Destroy(gameObject);
         }
+    }
+
+    private void PlayHitSound()
+    {
+        if (rockHitSound == null)
+        {
+            Debug.LogWarning(
+                "Rock has no hit sound assigned."
+            );
+            return;
+        }
+
+        Camera cam = Camera.main;
+
+        Vector3 soundPosition =
+            cam != null
+                ? cam.transform.position
+                : transform.position;
+
+        AudioSource.PlayClipAtPoint(
+            rockHitSound,
+            soundPosition,
+            hitVolume
+        );
     }
 
     private void DropStone()
