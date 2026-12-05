@@ -60,54 +60,64 @@ public class FarmPlot : MonoBehaviour
         }
     }
 
-    public bool TryPlantFirstAvailable(
-        ResourceItemManager resourceManager)
+    public List<FarmCropRecipe> GetAvailableCropRecipes()
     {
-        if (isPlanted ||
-            resourceManager == null)
-        {
-            return false;
-        }
+        List<FarmCropRecipe> availableRecipes =
+            new List<FarmCropRecipe>();
 
         foreach (FarmCropRecipe recipe in cropRecipes)
         {
             if (recipe == null ||
                 recipe.seedItem == null ||
-                recipe.cropItem == null)
+                recipe.cropItem == null ||
+                recipe.seedItem.quantity <= 0)
             {
                 continue;
             }
 
-            if (recipe.seedItem.quantity <= 0)
-                continue;
-
-            plantedCrop = recipe;
-            isPlanted = true;
-            isGrown = false;
-
-            readyTime =
-                Time.time + growthDurationSeconds;
-
-            recipe.seedItem.quantity--;
-
-            if (cropRenderer != null)
-            {
-                cropRenderer.sprite =
-                    recipe.plantedSprite;
-            }
-
-            resourceManager.doUpdateDisplay = true;
-
-            Debug.Log(
-                $"{recipe.cropName} planted. " +
-                $"Growth time: {growthDurationSeconds} seconds."
-            );
-
-            return true;
+            availableRecipes.Add(recipe);
         }
 
-        Debug.Log("No available seeds to plant.");
-        return false;
+        return availableRecipes;
+    }
+
+    public bool TryPlant(
+        FarmCropRecipe recipe,
+        ResourceItemManager resourceManager)
+    {
+        if (isPlanted ||
+            resourceManager == null ||
+            recipe == null ||
+            recipe.seedItem == null ||
+            recipe.cropItem == null ||
+            recipe.seedItem.quantity <= 0)
+        {
+            return false;
+        }
+
+        plantedCrop = recipe;
+        isPlanted = true;
+        isGrown = false;
+
+        readyTime =
+            Time.time + growthDurationSeconds;
+
+        recipe.seedItem.quantity--;
+
+        if (cropRenderer != null)
+        {
+            cropRenderer.sprite =
+                recipe.plantedSprite;
+        }
+
+        resourceManager.doUpdateDisplay = true;
+
+        Debug.Log(
+            $"{recipe.cropName} planted. " +
+            $"Growth time: {growthDurationSeconds} seconds."
+        );
+
+        return true;
     }
 
     public bool TryHarvest(

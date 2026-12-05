@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1661449793
-  m_SortingLayer: 0
+  m_SortingLayer: 2
   m_SortingOrder: 14
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2182124076254010665, guid: 989d4fe1b046544dabf25efb3d772d57, type: 3}
@@ -156,3 +156,5 @@ MonoBehaviour:
   stoneDropPrefab: {fileID: 5569387913884282578, guid: 4e670d5c973ebe64bbb55d14d480d0ec, type: 3}
   stoneDropAmount: 1
   dropRadius: 0.25
+  rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
+  hitVolume: 1
