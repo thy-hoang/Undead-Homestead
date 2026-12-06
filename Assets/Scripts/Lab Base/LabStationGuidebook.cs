@@ -9,6 +9,7 @@ public class LabDeskGuidebook : MonoBehaviour
     [SerializeField] private TMP_Text interactionPrompt;
 
     private bool playerInRange;
+    private bool openedAtDesk;
 
     //function: Start
     //purpose: this function hides the guidebook and interaction prompt at the beginning
@@ -43,33 +44,42 @@ public class LabDeskGuidebook : MonoBehaviour
     }
 
     //function: Update
-    //purpose: this function opens or closes the guidebook when the player presses E
+    //purpose: this function opens or closes the guidebook when the player presses E at the desk or G anywhere
     private void Update()
     {
-        if (playerInRange &&
-            Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame)
+        if (Keyboard.current == null)
         {
-            ToggleGuidebook();
+            return;
+        }
+
+        if (playerInRange && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            ToggleGuidebook(true);
+        }
+        else if (Keyboard.current.gKey.wasPressedThisFrame)
+        {
+            ToggleGuidebook(false);
         }
     }
 
     //function: ToggleGuidebook
     //purpose: this function shows or hides the guidebook panel
-    private void ToggleGuidebook()
+    private void ToggleGuidebook(bool fromDesk)
     {
         if (guidebookPanel == null)
         {
             return;
         }
 
-        bool guidebookIsOpen = guidebookPanel.activeSelf;
+        bool guidebookWillOpen = !guidebookPanel.activeSelf;
 
-        guidebookPanel.SetActive(!guidebookIsOpen);
+        guidebookPanel.SetActive(guidebookWillOpen);
+        openedAtDesk = guidebookWillOpen && fromDesk;
 
+        // Prompt only shows while at the desk with the guidebook closed
         if (interactionPrompt != null)
         {
-            interactionPrompt.gameObject.SetActive(guidebookIsOpen);
+            interactionPrompt.gameObject.SetActive(playerInRange && !guidebookWillOpen);
         }
     }
 
@@ -81,15 +91,15 @@ public class LabDeskGuidebook : MonoBehaviour
         {
             playerInRange = true;
 
-            if (interactionPrompt != null)
+            if (interactionPrompt != null && guidebookPanel != null)
             {
-                interactionPrompt.gameObject.SetActive(true);
+                interactionPrompt.gameObject.SetActive(!guidebookPanel.activeSelf);
             }
         }
     }
 
     //function: OnTriggerExit2D
-    //purpose: this function hides the prompt and closes the guidebook when the player leaves
+    //purpose: this function hides the prompt and closes the guidebook if it was opened at the desk
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
@@ -101,9 +111,10 @@ public class LabDeskGuidebook : MonoBehaviour
                 interactionPrompt.gameObject.SetActive(false);
             }
 
-            if (guidebookPanel != null)
+            if (guidebookPanel != null && openedAtDesk)
             {
                 guidebookPanel.SetActive(false);
+                openedAtDesk = false;
             }
         }
     }
