@@ -1,3 +1,17 @@
+/***************************************************************
+*file: CookingPanel.cs
+*author: TJ. Vasquez
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program creates and manages the cooking panel UI.
+*It loads consumable items, creates a recipe button for each item,
+*displays the item's name, health value, and icon, and closes the
+*cooking panel when the player presses E, Escape, or the close button.
+*
+****************************************************************/
+
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UI;
@@ -5,98 +19,162 @@ using UnityEngine.InputSystem;
 
 public class CookingPanel : MonoBehaviour
 {
-
-    public List<ConsumableItem> consumableItems = new List<ConsumableItem>();
+    public List<ConsumableItem> consumableItems =
+        new List<ConsumableItem>();
 
     [SerializeField] private GameObject buttonPrefab;
 
-    //export a game object that will be used as a parent for the buttons that will be created for each consumable item
+    // Stores the parent object for the generated cooking buttons.
     [SerializeField] private GameObject buttonParent;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    //function: Start
+    //purpose: this function loads all consumable items, creates their recipe buttons,
+    //displays their names, health values, icons, and recipes, and connects the close button
+    private void Start()
     {
-
-        ConsumableItem[] loadedItems = Resources.LoadAll<ConsumableItem>("");
+        ConsumableItem[] loadedItems =
+            Resources.LoadAll<ConsumableItem>("");
 
         consumableItems.AddRange(loadedItems);
 
-        Debug.Log($"CookingPanel: Loaded {consumableItems.Count} consumable items.");
+        Debug.Log(
+            $"CookingPanel: Loaded " +
+            $"{consumableItems.Count} consumable items."
+        );
 
-        // create the recipie button prefab as a child for each consumable item
+        // Create a recipe button for each consumable item.
         foreach (ConsumableItem item in consumableItems)
         {
-            GameObject buttonInstance = Instantiate(buttonPrefab, buttonParent.transform);
-            buttonInstance.name = item.itemName + "Button";
+            GameObject buttonInstance =
+                Instantiate(
+                    buttonPrefab,
+                    buttonParent.transform
+                );
 
-            // set the button's text to the item's name
-            TMPro.TextMeshProUGUI buttonText = buttonInstance.transform.Find("FoodSection/FoodInfo/Name")?.GetComponent<TMPro.TextMeshProUGUI>();
+            buttonInstance.name =
+                item.itemName + "Button";
+
+            // Set the button's text to the item's name.
+            TMPro.TextMeshProUGUI buttonText =
+                buttonInstance.transform
+                    .Find(
+                        "FoodSection/FoodInfo/Name"
+                    )
+                    ?.GetComponent<TMPro.TextMeshProUGUI>();
+
             if (buttonText != null)
             {
-                buttonText.text = item.itemName;
+                buttonText.text =
+                    item.itemName;
             }
             else
             {
-                Debug.LogError($"CookingPanel: No Text component found in {buttonInstance.name}");
+                Debug.LogError(
+                    $"CookingPanel: No Text component found in " +
+                    $"{buttonInstance.name}"
+                );
             }
 
-            // set the button's stats text to the item's health restored value
-            TMPro.TextMeshProUGUI buttonStatsText = buttonInstance.transform.Find("FoodSection/FoodInfo/Stats")?.GetComponent<TMPro.TextMeshProUGUI>();
+            // Set the button's stats text to the item's health restored value.
+            TMPro.TextMeshProUGUI buttonStatsText =
+                buttonInstance.transform
+                    .Find(
+                        "FoodSection/FoodInfo/Stats"
+                    )
+                    ?.GetComponent<TMPro.TextMeshProUGUI>();
+
             if (buttonStatsText != null)
             {
-                buttonStatsText.text = item.healthRestored.ToString() + " HP";
+                buttonStatsText.text =
+                    item.healthRestored.ToString() +
+                    " HP";
             }
             else
             {
-                Debug.LogError($"CookingPanel: No Stats component found in {buttonInstance.name}");
+                Debug.LogError(
+                    $"CookingPanel: No Stats component found in " +
+                    $"{buttonInstance.name}"
+                );
             }
 
-            // set the button's image to the item's icon
-            UnityEngine.UI.RawImage buttonImage = buttonInstance.transform.Find("FoodSection/FoodIcon")?.GetComponent< UnityEngine.UI.RawImage>();
+            // Set the button's image to the item's icon.
+            UnityEngine.UI.RawImage buttonImage =
+                buttonInstance.transform
+                    .Find(
+                        "FoodSection/FoodIcon"
+                    )
+                    ?.GetComponent<UnityEngine.UI.RawImage>();
+
             if (buttonImage != null)
             {
                 if (item.icon != null)
                 {
-                    buttonImage.texture = item.icon.texture;
+                    buttonImage.texture =
+                        item.icon.texture;
                 }
                 else
                 {
-                    Debug.LogError($"CookingPanel: Item {item.itemName} has no icon assigned.");
+                    Debug.LogError(
+                        $"CookingPanel: Item {item.itemName} " +
+                        "has no icon assigned."
+                    );
                 }
             }
             else
             {
-                Debug.LogError($"CookingPanel: No Image component found in {buttonInstance.name}");
+                Debug.LogError(
+                    $"CookingPanel: No Image component found in " +
+                    $"{buttonInstance.name}"
+                );
             }
 
-            // set recipie for recipe button
-            RecipeButton recipeButton = buttonInstance.GetComponent<RecipeButton>();
+            // Assign the consumable item to the recipe button.
+            RecipeButton recipeButton =
+                buttonInstance.GetComponent<RecipeButton>();
+
             if (recipeButton != null)
             {
-                recipeButton.consumableItem = item;
+                recipeButton.consumableItem =
+                    item;
             }
             else
             {
-                Debug.LogError($"CookingPanel: No RecipeButton component found in {buttonInstance.name}");
+                Debug.LogError(
+                    $"CookingPanel: No RecipeButton component found in " +
+                    $"{buttonInstance.name}"
+                );
             }
         }
 
-        // connect the close button to the onCloseButtonClick method
-        Button closeButton = transform.Find("CloseButton")?.GetComponent<Button>();
+        // Connect the close button to the close method.
+        Button closeButton =
+            transform.Find("CloseButton")
+                ?.GetComponent<Button>();
+
         if (closeButton != null)
         {
-            closeButton.onClick.AddListener(onCloseButtonClick);
+            closeButton.onClick.AddListener(
+                onCloseButtonClick
+            );
         }
         else
         {
-            Debug.LogError($"CookingPanel: No CloseButton component found in {gameObject.name}");
+            Debug.LogError(
+                $"CookingPanel: No CloseButton component found in " +
+                $"{gameObject.name}"
+            );
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    //function: Update
+    //purpose: this function checks whether the player pressed E or Escape
+    //and closes the cooking panel when either key is pressed
+    private void Update()
     {
-        if (Keyboard.current == null) return;
+        if (Keyboard.current == null)
+        {
+            return;
+        }
 
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
@@ -109,12 +187,16 @@ public class CookingPanel : MonoBehaviour
         }
     }
 
-    void onCloseButtonClick()
+    //function: onCloseButtonClick
+    //purpose: this function closes the cooking panel when the UI close button is clicked
+    private void onCloseButtonClick()
     {
         close();
     }
 
-    void close()
+    //function: close
+    //purpose: this function hides the parent object containing the cooking panel
+    private void close()
     {
         if (transform.parent != null)
         {
@@ -122,7 +204,10 @@ public class CookingPanel : MonoBehaviour
         }
         else
         {
-            Debug.LogError($"CookingPanel: No parent found for {gameObject.name}");
+            Debug.LogError(
+                $"CookingPanel: No parent found for " +
+                $"{gameObject.name}"
+            );
         }
     }
 }
