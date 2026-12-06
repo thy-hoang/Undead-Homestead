@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 623568643150989724, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 1.91
+      value: 2.03
       objectReference: {fileID: 0}
     - target: {fileID: 623568643150989724, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 1.56
+      value: 1.82
       objectReference: {fileID: 0}
     - target: {fileID: 1427704366838896833, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
       propertyPath: maxHealth
@@ -79,7 +79,7 @@ PrefabInstance:
     - target: {fileID: 8850225127928378412, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 3858659070479772866, guid: 1d7667c8b44154e1893a3b8fedfcff08, type: 3}
+      objectReference: {fileID: -8088747759152704315, guid: ccd1dfb123ca04fa9aab4745cc81e8ab, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

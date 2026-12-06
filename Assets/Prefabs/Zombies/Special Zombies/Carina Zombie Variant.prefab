@@ -9,12 +9,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 623568643150989724, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 623568643150989724, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 1.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 623568643150989724, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 1.91
+      value: 2.03
       objectReference: {fileID: 0}
     - target: {fileID: 623568643150989724, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 1.56
+      value: 1.82
       objectReference: {fileID: 0}
     - target: {fileID: 1427704366838896833, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
       propertyPath: maxHealth
@@ -77,9 +85,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8850225127928378412, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
+      propertyPath: m_Size.x
+      value: 2.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 8850225127928378412, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
+      propertyPath: m_Size.y
+      value: 1.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 8850225127928378412, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -4620513215828519801, guid: 57ca94ba050cf422886b94af95ff0612, type: 3}
+      objectReference: {fileID: 5410455309757648798, guid: cf34e844dbabf4574938af2ddbd3f2c1, type: 3}
+    - target: {fileID: 8850225127928378412, guid: 4b877de001d3ebf4f8a118fa92038dc6, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

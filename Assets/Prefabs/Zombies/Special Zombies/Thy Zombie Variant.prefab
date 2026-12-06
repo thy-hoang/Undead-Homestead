@@ -26,11 +26,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1909876918032228475, guid: 118c729d337ad8e4fb5d79317a8b1182, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 1.7
+      value: 1.82
       objectReference: {fileID: 0}
     - target: {fileID: 1909876918032228475, guid: 118c729d337ad8e4fb5d79317a8b1182, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 1.63
+      value: 1.82
       objectReference: {fileID: 0}
     - target: {fileID: 5385694810334930659, guid: 118c729d337ad8e4fb5d79317a8b1182, type: 3}
       propertyPath: m_Name
@@ -39,7 +39,7 @@ PrefabInstance:
     - target: {fileID: 7562724983382285771, guid: 118c729d337ad8e4fb5d79317a8b1182, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -5771508198828344334, guid: b01b7b4706d4d49c9b57f42c687f1050, type: 3}
+      objectReference: {fileID: 8900826516697846976, guid: f4bc1167e408b44d2b2bd91027624b81, type: 3}
     - target: {fileID: 9059581613585617086, guid: 118c729d337ad8e4fb5d79317a8b1182, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.27487
