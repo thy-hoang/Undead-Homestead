@@ -1,6 +1,6 @@
 /***************************************************************
 *file: CuredZombieDialogue.cs
-*author: T. Hoang
+*author: Thy Hoang
 *class: CS 4700 – Game Development
 *assignment: Undead Homestead
 *date last modified: 12/6/2026

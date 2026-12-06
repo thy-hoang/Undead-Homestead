@@ -1,6 +1,6 @@
 /***************************************************************
 *file: ZombieFollow.cs
-*author: Thy Hoang
+*author: Thy Hoang, Josephine Villar
 *class: CS 4700 – Game Development
 *assignment: Final Program - Undead Homestead
 *date last modified: 12/5/2026

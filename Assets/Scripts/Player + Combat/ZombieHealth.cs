@@ -1,6 +1,6 @@
 /***************************************************************
 *file: ZombieHealth.cs
-*author: Thy Hoang
+*author: Thy Hoang, TJ Vasquez, Carina Huang
 *class: CS 4700 – Game Development
 *assignment: Final Program - Undead Homestead
 *date last modified: 12/5/2026
