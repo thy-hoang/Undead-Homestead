@@ -1,3 +1,13 @@
+/***************************************************************
+*file: SimpleFlash.cs
+*author: TJ Vasquez
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script is responsible for creating a simple flash 
+* effect on a sprite.
+****************************************************************/
 using System.Collections;
 
 using UnityEngine;
@@ -36,6 +46,8 @@ public class SimpleFlash : MonoBehaviour
 
     #region Unity Callbacks
 
+    //function: Start
+    //purpose: This function is called before the first frame update
     void Start()
     {
         // Get the SpriteRenderer to be used,
@@ -66,6 +78,8 @@ public class SimpleFlash : MonoBehaviour
 
     #endregion
 
+    //function: Flash
+    //purpose: This function is called to start the flash effect
     public void Flash()
     {
         // If the SpriteRenderer or the flashMaterial is null, we can't do anything.
@@ -87,6 +101,8 @@ public class SimpleFlash : MonoBehaviour
         flashRoutine = StartCoroutine(FlashRoutine());
     }
 
+    //function: FlashRoutine
+    //purpose: This function is a coroutine that handles the flash effect
     private IEnumerator FlashRoutine()
     {
         // Swap to the flashMaterial.

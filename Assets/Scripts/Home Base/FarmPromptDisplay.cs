@@ -1,3 +1,12 @@
+/***************************************************************
+*file: FarmPromptDisplay.cs
+*author: Zoey Yung
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script manages the display of prompts related to farm plots in the game.
+****************************************************************/
 using UnityEngine;
 using TMPro;
 
@@ -8,6 +17,8 @@ public class FarmPromptDisplay : MonoBehaviour
 
     private TMP_Text text;
 
+    //function: Awake
+    //purpose: This function is called when the script instance is loaded
     private void Awake()
     {
         Instance = this;
@@ -15,6 +26,8 @@ public class FarmPromptDisplay : MonoBehaviour
         Hide();
     }
 
+    //function: OnDestroy
+    //purpose: This function is called when the script instance is destroyed
     private void OnDestroy()
     {
         if (Instance == this)
@@ -23,6 +36,8 @@ public class FarmPromptDisplay : MonoBehaviour
         }
     }
 
+    //function: Show
+    //purpose: This function displays the given message on the prompt
     public void Show(string message)
     {
         if (text.text != message)
@@ -33,6 +48,8 @@ public class FarmPromptDisplay : MonoBehaviour
         text.enabled = true;
     }
 
+    //function: Hide
+    //purpose: This function hides the prompt display
     public void Hide()
     {
         text.enabled = false;

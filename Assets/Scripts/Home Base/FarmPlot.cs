@@ -1,3 +1,15 @@
+/***************************************************************
+*file: FarmPlot.cs and FarmCropRecipe.cs
+*author: Zoey Yung
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script represents a farm plot in the game, 
+allowing players to plant and harvest crops. It manages the growth state 
+of the crops, handles planting and harvesting actions, and updates the visual 
+representation of the plot.
+****************************************************************/
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -47,6 +59,9 @@ public class FarmPlot : MonoBehaviour
     public bool IsPlanted => isPlanted;
     public bool IsGrown => isGrown;
 
+    // function: Update
+    // purpose: Checks if the crop is ready to be harvested and updates the
+    // visual representation of the crop accordingly.
     private void Update()
     {
         if (!isPlanted || isGrown)
@@ -65,6 +80,8 @@ public class FarmPlot : MonoBehaviour
         }
     }
 
+    // function: GetAvailableCropRecipes
+    // purpose: Returns a list of crop recipes that can be planted in this plot,
     public List<FarmCropRecipe> GetAvailableCropRecipes()
     {
         List<FarmCropRecipe> availableRecipes =
@@ -86,6 +103,8 @@ public class FarmPlot : MonoBehaviour
         return availableRecipes;
     }
 
+    // function: TryPlant
+    // purpose: Attempts to plant a crop in the plot using the provided recipe
     public bool TryPlant(
         FarmCropRecipe recipe,
         ResourceItemManager resourceManager)
@@ -127,6 +146,8 @@ public class FarmPlot : MonoBehaviour
         return true;
     }
 
+    // function: TryHarvest
+    // purpose: Attempts to harvest the crop from the plot, adding the crop and
     public bool TryHarvest(
         ResourceItemManager resourceManager)
     {
@@ -165,6 +186,8 @@ public class FarmPlot : MonoBehaviour
         return true;
     }
 
+    // function: ClearPlot
+    // purpose: Resets the plot to its initial state, clearing any planted crop
     private void ClearPlot()
     {
         plantedCrop = null;
@@ -176,6 +199,8 @@ public class FarmPlot : MonoBehaviour
             cropRenderer.sprite = null;
     }
 
+    // function: PlaySound
+    // purpose: Plays the specified audio clip at the camera's position with
     private void PlaySound(AudioClip clip)
     {
         if (clip == null)

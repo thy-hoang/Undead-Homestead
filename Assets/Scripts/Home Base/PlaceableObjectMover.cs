@@ -1,3 +1,13 @@
+/***************************************************************
+*file: PlaceableObjectMover.cs
+*author: Zoey Yung
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script manages the movement and placement of placeable 
+objects in the game.
+****************************************************************/
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -38,12 +48,16 @@ public class PlaceableObjectMover : MonoBehaviour
     public bool IsMoving => isMoving;
     public Vector3Int BottomLeftCell => bottomLeftCell;
 
+    // function: Awake
+    // purpose: This function is called when the script instance is loaded
     private void Awake()
     {
         objectCollider = GetComponent<Collider2D>();
         FindSceneReferences();
     }
 
+    // function: OnEnable
+    // purpose: This function is called when the script instance is enabled
     private void OnEnable()
     {
         FindSceneReferences();
@@ -52,6 +66,8 @@ public class PlaceableObjectMover : MonoBehaviour
             editMode.EditModeChanged += OnEditModeChanged;
     }
 
+    // function: Start
+    // purpose: This function is called before the first frame update
     private void Start()
     {
         FindSceneReferences();
@@ -68,18 +84,22 @@ public class PlaceableObjectMover : MonoBehaviour
         bottomLeftCell = CalculateBottomLeftCell();
 
         hasReservation =
-            gridManager.TryOccupyArea(
+            gridManager.tryOccupyArea(
                 bottomLeftCell,
                 gridSize
             );
     }
 
+    // function: OnDisable
+    // purpose: This function is called when the script instance is disabled
     private void OnDisable()
     {
         if (editMode != null)
             editMode.EditModeChanged -= OnEditModeChanged;
     }
 
+    // function: OnEditModeChanged
+    // purpose: This function is called when the edit mode state changes
     private void OnEditModeChanged(bool editing)
     {
         if (!editing && isMoving)
@@ -87,7 +107,7 @@ public class PlaceableObjectMover : MonoBehaviour
             if (!hasReservation)
             {
                 hasReservation =
-                    gridManager.TryOccupyArea(
+                    gridManager.tryOccupyArea(
                         bottomLeftCell,
                         gridSize
                     );
@@ -97,6 +117,8 @@ public class PlaceableObjectMover : MonoBehaviour
         }
     }
 
+    // function: Update
+    // purpose: This function is called every frame
     private void Update()
     {
         if (editMode == null ||
@@ -137,6 +159,8 @@ public class PlaceableObjectMover : MonoBehaviour
         }
     }
 
+    // function: MoveToMouse
+    // purpose: This function moves the object to the mouse position if it is available
     private void MoveToMouse(Vector3 mouseWorldPosition)
     {
         Vector3Int candidateCell =
@@ -161,6 +185,8 @@ public class PlaceableObjectMover : MonoBehaviour
             );
     }
 
+    // function: HandleClick
+    // purpose: This function handles mouse click events for selecting and moving the object
     private void HandleClick(Vector3 mouseWorldPosition)
     {
         if (!isMoving)
@@ -182,7 +208,7 @@ public class PlaceableObjectMover : MonoBehaviour
         }
 
         bool placed =
-            gridManager.TryOccupyArea(
+            gridManager.tryOccupyArea(
                 bottomLeftCell,
                 gridSize
             );
@@ -194,6 +220,8 @@ public class PlaceableObjectMover : MonoBehaviour
         }
     }
 
+    // function: CalculateBottomLeftCell
+    // purpose: This function calculates the bottom-left cell of the object based on its position
     private Vector3Int CalculateBottomLeftCell()
     {
         Vector3 centerOffset =
@@ -204,6 +232,8 @@ public class PlaceableObjectMover : MonoBehaviour
         );
     }
 
+    // function: GetCenterOffset
+    // purpose: This function calculates the center offset of the object based on its grid size
     private Vector3Int CalculateBottomLeftCell(
         Vector3 worldPosition)
     {
@@ -215,6 +245,8 @@ public class PlaceableObjectMover : MonoBehaviour
         );
     }
 
+    // function: GetCenterOffset
+    // purpose: This function calculates the center offset of the object based on its grid size
     private Vector3 GetCenterOffset()
     {
         Vector3 cellSize = baseGrid.cellSize;
@@ -226,12 +258,16 @@ public class PlaceableObjectMover : MonoBehaviour
         );
     }
 
+    // function: IsPointerOverUI
+    // purpose: This function checks if the mouse pointer is currently over a UI element
     private bool IsPointerOverUI()
     {
         return EventSystem.current != null &&
                EventSystem.current.IsPointerOverGameObject();
     }
 
+    // function: FindSceneReferences
+    // purpose: This function finds and assigns references to necessary scene objects
     private void FindSceneReferences()
     {
         if (editMode == null)
@@ -253,6 +289,8 @@ public class PlaceableObjectMover : MonoBehaviour
         }
     }
 
+    // function: SelectObject
+    // purpose: This function selects the object and highlights it
     private void SelectObject()
     {
         if (currentlySelected != null &&
@@ -268,6 +306,8 @@ public class PlaceableObjectMover : MonoBehaviour
             selectionHighlight.SetActive(true);
     }
 
+    // function: DeselectObject
+    // purpose: This function deselects the object and removes the highlight
     public void DeselectObject()
     {
         isSelected = false;
@@ -279,11 +319,13 @@ public class PlaceableObjectMover : MonoBehaviour
             selectionHighlight.SetActive(false);
     }
 
+    // function: BeginMoving
+    // purpose: This function initiates the moving state for the object
     private void BeginMoving()
     {
         if (hasReservation)
         {
-            gridManager.ReleaseArea(
+            gridManager.releaseArea(
                 bottomLeftCell,
                 gridSize
             );
@@ -294,6 +336,8 @@ public class PlaceableObjectMover : MonoBehaviour
         isMoving = true;
     }
 
+    //function: StoreForTesting
+    //purpose: This function stores the object back into the inventory for testing purposes
     public void StoreForTesting()
     {
         if (!canStore)
@@ -301,7 +345,7 @@ public class PlaceableObjectMover : MonoBehaviour
 
         if (hasReservation)
         {
-            gridManager.ReleaseArea(
+            gridManager.releaseArea(
                 bottomLeftCell,
                 gridSize
             );
@@ -319,6 +363,8 @@ public class PlaceableObjectMover : MonoBehaviour
         Destroy(gameObject);
     }
 
+    //function: ResetEditState
+    //purpose: This function resets the edit state of the object, stopping any movement and deselecting it
     public void ResetEditState()
     {
         isMoving = false;
@@ -333,6 +379,8 @@ public class PlaceableObjectMover : MonoBehaviour
             selectionHighlight.SetActive(false);
     }
 
+    //function: SetItemDefinition
+    //purpose: This function sets the definition for the placeable item
     public void SetItemDefinition(PlaceableItem item)
     {
         itemDefinition = item;

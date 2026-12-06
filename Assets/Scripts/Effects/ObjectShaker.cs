@@ -1,3 +1,12 @@
+/***************************************************************
+*file: ObjectShaker.cs
+*author: TJ Vasquez
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script provides a shaking effect for a GameObject. 
+****************************************************************/
 using System.Collections;
 using UnityEngine;
 
@@ -9,6 +18,8 @@ public class ObjectShaker : MonoBehaviour
     [SerializeField] private float duration = 0.2f;
     [SerializeField] private float magnitude = 0.15f;
 
+    // function: Shake
+    // purpose: Initiates the shaking effect on the GameObject.
     public void Shake()
     {
         if (shakeCoroutine != null)
@@ -19,6 +30,8 @@ public class ObjectShaker : MonoBehaviour
         shakeCoroutine = StartCoroutine(ShakeRoutine(duration, magnitude));
     }
 
+    // function: ShakeRoutine
+    // purpose: Coroutine that handles the shaking effect over time.
     private IEnumerator ShakeRoutine(float duration, float magnitude)
     {
         originalLocalPos = transform.localPosition;

@@ -1,3 +1,13 @@
+/***************************************************************
+*file: LabStationGuidebook.cs
+*author: Carina Huang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: Handles the player's interaction with the lab station guidebook, 
+allowing them to view tutorials.
+****************************************************************/
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
