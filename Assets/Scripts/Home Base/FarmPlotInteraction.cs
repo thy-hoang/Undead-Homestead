@@ -122,7 +122,7 @@ public class FarmPlotInteraction : MonoBehaviour
             return harvestMessage;
 
         if (!farmPlot.IsPlanted &&
-            farmPlot.getAvailableCropRecipes().Count > 0)
+            farmPlot.GetAvailableCropRecipes().Count > 0)
         {
             return plantMessage;
         }
@@ -147,7 +147,7 @@ public class FarmPlotInteraction : MonoBehaviour
         }
 
         // Harvest first if the crop is mature.
-        if (farmPlot.tryHarvest(resourceManager))
+        if (farmPlot.TryHarvest(resourceManager))
             return;
 
         // Otherwise, let the player choose from available seeds.
@@ -162,7 +162,7 @@ public class FarmPlotInteraction : MonoBehaviour
         if (farmPlot.IsPlanted)
             return;
 
-        availableRecipes = farmPlot.getAvailableCropRecipes();
+        availableRecipes = farmPlot.GetAvailableCropRecipes();
 
         if (availableRecipes.Count == 0)
         {
@@ -186,7 +186,7 @@ public class FarmPlotInteraction : MonoBehaviour
     private void SelectSeed(FarmCropRecipe recipe)
     {
         if (menuFarmPlot != null)
-            menuFarmPlot.tryPlant(recipe, resourceManager);
+            menuFarmPlot.TryPlant(recipe, resourceManager);
 
         CloseSeedMenu();
     }
