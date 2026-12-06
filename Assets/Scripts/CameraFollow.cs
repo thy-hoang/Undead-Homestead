@@ -1,28 +1,26 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 
 public class CameraFollow : MonoBehaviour
 {
     [SerializeField] private Transform target;
-    [SerializeField] private Vector3 offset =
-        new Vector3(0f, 0f, -10f);
+    [SerializeField] private string mapTag = "CameraMap";
+    [SerializeField] private float followSpeed = 10f;
+    [SerializeField] private string playerTag = "Player";
 
-    [SerializeField] private float smoothSpeed = 8f;
+    private Camera cam;
+    private Tilemap map;
 
-    private void OnEnable()
+    private void Awake()
     {
+        cam = GetComponent<Camera>();
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void Start()
     {
-        StartCoroutine(FindPlayerAfterSceneLoad());
-    }
-
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
+        FindMap();
     }
 
     private void OnSceneLoaded(
@@ -30,52 +28,87 @@ public class CameraFollow : MonoBehaviour
         LoadSceneMode mode
     )
     {
+        map = null;
         target = null;
-        StartCoroutine(FindPlayerAfterSceneLoad());
+
+        FindMap();
+        FindPlayer();
     }
 
-    private IEnumerator FindPlayerAfterSceneLoad()
+    private void FindMap()
     {
-        // Wait for duplicate Players to destroy themselves.
-        yield return null;
-        yield return null;
+        GameObject mapObject =
+            GameObject.FindGameObjectWithTag(mapTag);
 
+        if (mapObject != null)
+            map = mapObject.GetComponent<Tilemap>();
+    }
+
+    private void FindPlayer()
+    {
         GameObject player =
-            GameObject.FindGameObjectWithTag("Player");
+            GameObject.FindGameObjectWithTag(playerTag);
 
-        if (player == null)
+        if (player != null)
         {
-            Debug.LogError(
-                "CameraFollow could not find the Player."
+            target = player.transform;
+            Debug.Log(
+                $"Camera found player in " +
+                $"{SceneManager.GetActiveScene().name}"
             );
-            yield break;
         }
-
-        target = player.transform;
-
-        // Immediately move the camera to the Player.
-        transform.position =
-            target.position + offset;
-
-        Debug.Log(
-            "Camera is now following " +
-            player.name
-        );
     }
 
     private void LateUpdate()
     {
         if (target == null)
+        {
+            FindPlayer();
+            return;
+        }
+        
+        if (target == null || map == null)
             return;
 
-        Vector3 targetPosition =
-            target.position + offset;
+        TilemapRenderer renderer =
+            map.GetComponent<TilemapRenderer>();
 
-        transform.position =
-            Vector3.Lerp(
-                transform.position,
-                targetPosition,
-                smoothSpeed * Time.deltaTime
-            );
+        if (renderer == null)
+            return;
+
+        Bounds bounds = renderer.bounds;
+
+        float halfHeight = cam.orthographicSize;
+        float halfWidth = halfHeight * cam.aspect;
+
+        float minX = bounds.min.x + halfWidth;
+        float maxX = bounds.max.x - halfWidth;
+        float minY = bounds.min.y + halfHeight;
+        float maxY = bounds.max.y - halfHeight;
+
+        Vector3 desiredPosition = target.position;
+
+        desiredPosition.x =
+            minX > maxX
+                ? bounds.center.x
+                : Mathf.Clamp(desiredPosition.x, minX, maxX);
+
+        desiredPosition.y =
+            minY > maxY
+                ? bounds.center.y
+                : Mathf.Clamp(desiredPosition.y, minY, maxY);
+
+        desiredPosition.z = transform.position.z;
+
+        transform.position = Vector3.Lerp(
+            transform.position,
+            desiredPosition,
+            followSpeed * Time.deltaTime
+        );
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 }

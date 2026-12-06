@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 20930259}
   m_Layer: 0
   m_Name: Tilemap
-  m_TagString: Untagged
+  m_TagString: CameraMap
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7107,7 +7107,7 @@ PrefabInstance:
     - target: {fileID: 9195056821973187646, guid: 30642eb336e551a45bebd3d6781e22f4, type: 3}
       propertyPath: target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2052285933}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

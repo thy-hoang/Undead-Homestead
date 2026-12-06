@@ -13,6 +13,7 @@ TagManager:
   - FarmPlot
   - ZombieHome
   - ZombieWaypoint
+  - CameraMap
   layers:
   - Default
   - TransparentFX
