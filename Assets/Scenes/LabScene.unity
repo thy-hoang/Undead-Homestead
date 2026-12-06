@@ -849,18 +849,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Controls:
-
-    1. WASD movement
-
-    2. Left click to attack
-
-    3. E
-    to interact
-
-    4. C to cure zombies
-
-'
+  m_text: "Controls:\n1. WASD movement\n2. Left click to attack\n3. E to interact\n4.
+    E to use selected food \n     item\n5. C to cure zombies\n6. Tab to open/close
+    \n     objectives\n7. Number keys 1-0 to select hotbar slot\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b85b9998579a7248a55791d06acbf76, type: 2}
   m_sharedMaterial: {fileID: 5746696547707108064, guid: 4b85b9998579a7248a55791d06acbf76, type: 2}
@@ -887,8 +878,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
