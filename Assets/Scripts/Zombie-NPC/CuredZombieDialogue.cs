@@ -1,3 +1,16 @@
+/***************************************************************
+*file: CuredZombieDialogue.cs
+*author: T. Hoang
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program manages dialogue with cured zombie workers.
+*It allows the player to assign crafting, cooking, and farming tasks,
+*retrieve stored items, navigate dialogue options, and lock player
+*movement while the dialogue window is open.
+*
+****************************************************************/
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,6 +45,9 @@ public class CuredZombieDialogue : MonoBehaviour
     private bool playerNearby;
     private bool dialogueOpen;
 
+    //function: Start
+    //purpose: this function finds the zombie worker and return-home components,
+    //connects the dialogue buttons, and hides the dialogue panel when the game begins
     private void Start()
     {
         worker =
@@ -82,6 +98,9 @@ public class CuredZombieDialogue : MonoBehaviour
         dialoguePanel.SetActive(false);
     }
 
+    //function: Update
+    //purpose: this function checks for player interaction and handles dialogue input,
+    //including opening, closing, navigating, and selecting dialogue options
     private void Update()
     {
         if (!CanTalk())
@@ -127,6 +146,8 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    //function: OnTriggerEnter2D
+    //purpose: this function detects when the player enters the zombie's interaction area
     private void OnTriggerEnter2D(
         Collider2D other
     )
@@ -137,6 +158,9 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    //function: OnTriggerExit2D
+    //purpose: this function detects when the player leaves the interaction area and closes
+    //the dialogue if it is currently open
     private void OnTriggerExit2D(
         Collider2D other
     )
@@ -152,12 +176,17 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    //function: CanTalk
+    //purpose: this function returns true when the cured zombie has arrived at the home base
     private bool CanTalk()
     {
         return returnHome != null &&
             returnHome.HasArrivedHome;
     }
 
+    //function: OpenDialogue
+    //purpose: this function opens the dialogue panel, displays the correct message,
+    //builds the available task options, and disables player movement
     private void OpenDialogue()
     {
         if (!CanTalk())
@@ -188,6 +217,8 @@ public class CuredZombieDialogue : MonoBehaviour
         HighlightSelectedOption();
     }
 
+    //function: BuildAvailableOptions
+    //purpose: this function clears and rebuilds the list of dialogue options available to the player
     private void BuildAvailableOptions()
     {
         options.Clear();
@@ -213,6 +244,8 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    //function: AddOption
+    //purpose: this function adds an active dialogue button to the list of available options
     private void AddOption(Button button)
     {
         if (button != null &&
@@ -222,6 +255,8 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    //function: MoveSelection
+    //purpose: this function moves the player's current dialogue selection up or down through the available options
     private void MoveSelection(int direction)
     {
         if (options.Count == 0)
@@ -243,6 +278,8 @@ public class CuredZombieDialogue : MonoBehaviour
         HighlightSelectedOption();
     }
 
+    //function: HighlightSelectedOption
+    //purpose: this function highlights the currently selected dialogue button
     private void HighlightSelectedOption()
     {
         if (options.Count == 0)
@@ -253,6 +290,8 @@ public class CuredZombieDialogue : MonoBehaviour
         );
     }
 
+    //function: ChooseCrafting
+    //purpose: this function assigns the crafting task to the zombie worker and displays a confirmation message
     private void ChooseCrafting()
     {
         Debug.Log("Crafting dialogue option selected.");
@@ -269,6 +308,8 @@ public class CuredZombieDialogue : MonoBehaviour
         );
     }
 
+    //function: ChooseCooking
+    //purpose: this function assigns the cooking task to the zombie worker and displays a confirmation message
     private void ChooseCooking()
     {
         Debug.Log("Cooking dialogue option selected.");
@@ -285,6 +326,8 @@ public class CuredZombieDialogue : MonoBehaviour
         );
     }
 
+    //function: ChooseFarming
+    //purpose: this function assigns the farming task to the zombie worker and displays a confirmation message
     private void ChooseFarming()
     {
         Debug.Log("Farming dialogue option selected.");
@@ -301,6 +344,8 @@ public class CuredZombieDialogue : MonoBehaviour
         );
     }
 
+    //function: RetrieveItems
+    //purpose: this function finds the player's hotbar and attempts to retrieve the zombie worker's stored items
     private void RetrieveItems()
     {
         if (worker == null)
@@ -338,6 +383,8 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    //function: ShowMessage
+    //purpose: this function displays a temporary dialogue message and schedules the dialogue to close
     private void ShowMessage(string message)
     {
         dialogueText.text = message;
@@ -350,6 +397,8 @@ public class CuredZombieDialogue : MonoBehaviour
         );
     }
 
+    //function: LockPlayerMovement
+    //purpose: this function finds the player's movement component and disables it while dialogue is open
     private void LockPlayerMovement()
     {
         GameObject player =
@@ -368,6 +417,8 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    //function: UnlockPlayerMovement
+    //purpose: this function re-enables the player's movement component after dialogue closes
     private void UnlockPlayerMovement()
     {
         if (playerMovement != null)
@@ -377,6 +428,8 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    //function: CloseDialogue
+    //purpose: this function closes the dialogue panel, restores player movement, and clears the selected UI object
     private void CloseDialogue()
     {
         CancelInvoke(nameof(CloseDialogue));
@@ -396,6 +449,8 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    //function: OnDestroy
+    //purpose: this function cancels pending dialogue closing calls and restores player movement when the object is destroyed
     private void OnDestroy()
     {
         CancelInvoke(nameof(CloseDialogue));
