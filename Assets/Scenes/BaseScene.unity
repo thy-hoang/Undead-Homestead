@@ -3874,6 +3874,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1433851720364881107, guid: 33a1b17949d7c674b9629b0b903864c4, type: 3}
+      propertyPath: plantSound
+      value: 
+      objectReference: {fileID: 8300000, guid: db0ede7ac0d38af429ad94dc3017d3be, type: 3}
+    - target: {fileID: 1433851720364881107, guid: 33a1b17949d7c674b9629b0b903864c4, type: 3}
+      propertyPath: harvestSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 9c839060070c59741bdc28fa7da1c00a, type: 3}
+    - target: {fileID: 1433851720364881107, guid: 33a1b17949d7c674b9629b0b903864c4, type: 3}
       propertyPath: growthDurationSeconds
       value: 10
       objectReference: {fileID: 0}
