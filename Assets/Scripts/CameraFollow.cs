@@ -1,3 +1,16 @@
+/***************************************************************
+*file: CameraFollow.cs
+*author: T. Hoang
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program makes the camera follow the player while
+*keeping the camera inside the boundaries of the Tilemap.
+*It also finds the correct player and map after a scene loads.
+*
+****************************************************************/
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
@@ -12,17 +25,23 @@ public class CameraFollow : MonoBehaviour
     private Camera cam;
     private Tilemap map;
 
+    //function: Awake
+    //purpose: this function gets the camera component and subscribes to the scene loaded event
     private void Awake()
     {
         cam = GetComponent<Camera>();
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
+    //function: Start
+    //purpose: this function searches for the Tilemap used to define the camera boundaries
     private void Start()
     {
         FindMap();
     }
 
+    //function: OnSceneLoaded
+    //purpose: this function resets the target and map references and finds the objects in the newly loaded scene
     private void OnSceneLoaded(
         Scene scene,
         LoadSceneMode mode
@@ -35,15 +54,21 @@ public class CameraFollow : MonoBehaviour
         FindPlayer();
     }
 
+    //function: FindMap
+    //purpose: this function searches for the Tilemap marked with the configured map tag
     private void FindMap()
     {
         GameObject mapObject =
             GameObject.FindGameObjectWithTag(mapTag);
 
         if (mapObject != null)
+        {
             map = mapObject.GetComponent<Tilemap>();
+        }
     }
 
+    //function: FindPlayer
+    //purpose: this function searches for the player and assigns the player's Transform as the camera target
     private void FindPlayer()
     {
         GameObject player =
@@ -52,6 +77,7 @@ public class CameraFollow : MonoBehaviour
         if (player != null)
         {
             target = player.transform;
+
             Debug.Log(
                 $"Camera found player in " +
                 $"{SceneManager.GetActiveScene().name}"
@@ -59,6 +85,8 @@ public class CameraFollow : MonoBehaviour
         }
     }
 
+    //function: LateUpdate
+    //purpose: this function moves the camera toward the player while keeping it within the Tilemap boundaries
     private void LateUpdate()
     {
         if (target == null)
@@ -66,15 +94,19 @@ public class CameraFollow : MonoBehaviour
             FindPlayer();
             return;
         }
-        
+
         if (target == null || map == null)
+        {
             return;
+        }
 
         TilemapRenderer renderer =
             map.GetComponent<TilemapRenderer>();
 
         if (renderer == null)
+        {
             return;
+        }
 
         Bounds bounds = renderer.bounds;
 
@@ -107,6 +139,8 @@ public class CameraFollow : MonoBehaviour
         );
     }
 
+    //function: OnDestroy
+    //purpose: this function unsubscribes from the scene loaded event when the camera is destroyed
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;

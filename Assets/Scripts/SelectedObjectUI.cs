@@ -1,3 +1,16 @@
+/***************************************************************
+*file: SelectedObjectUI.cs
+*author: 
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program displays a UI panel for the currently
+*selected placeable object and allows the object to be stored
+*while the player is in edit mode.
+*
+****************************************************************/
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,11 +23,15 @@ public class SelectedObjectUI : MonoBehaviour
 
     private PlaceableObjectMover currentObject;
 
+    //function: Awake
+    //purpose: this function hides the selected object panel when the game begins
     private void Awake()
     {
         selectedObjectPanel.SetActive(false);
     }
 
+    //function: Update
+    //purpose: this function checks for selection changes, updates the panel, and positions it above the selected object
     private void Update()
     {
         PlaceableObjectMover selectedObject =
@@ -47,6 +64,8 @@ public class SelectedObjectUI : MonoBehaviour
         }
     }
 
+    //function: UpdatePanel
+    //purpose: this function shows or hides the selected object panel and connects the store button to the selected object
     private void UpdatePanel()
     {
         if (currentObject == null)

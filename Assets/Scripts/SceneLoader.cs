@@ -1,10 +1,24 @@
+/***************************************************************
+*file: SceneLoader.cs
+*author: 
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program loads a specified Unity scene when the
+*scene loading function is called.
+*
+****************************************************************/
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
-    public void LoadGameScene(string LabScene)
+    //function: LoadGameScene
+    //purpose: this function loads the Unity scene specified by the scene name
+    public void LoadGameScene(string labScene)
     {
-        SceneManager.LoadScene(LabScene);
+        SceneManager.LoadScene(labScene);
     }
 }

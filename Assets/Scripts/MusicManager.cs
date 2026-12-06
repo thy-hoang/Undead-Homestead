@@ -1,3 +1,17 @@
+/***************************************************************
+*file: MusicManager.cs
+*author: C. Huang
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program manages the game's background music. It
+*selects outdoor or home base music based on the current scene and
+*time of day, plays zombie music when zombies are present, fades
+*between tracks, and resumes interrupted ambient music.
+*
+****************************************************************/
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -42,16 +56,16 @@ public class MusicManager : MonoBehaviour
     private Coroutine transitionRoutine;
     private AudioClip[] currentPlaylist;
 
-    // ambient track that was interrupted by zombie music, so it can resume where it left off
+    // Ambient track that was interrupted by zombie music.
     private AudioClip savedAmbientClip;
     private AudioClip[] savedAmbientPlaylist;
     private float savedAmbientTime;
 
-    // the last clip played from each playlist
+    // Stores the last clip played from each playlist.
     private readonly Dictionary<AudioClip[], AudioClip> lastClipByPlaylist =
         new Dictionary<AudioClip[], AudioClip>();
 
-    // tracks not yet played in the current "round" of each playlist
+    // Stores tracks that have not yet been played in the current playlist round.
     private readonly Dictionary<AudioClip[], List<AudioClip>> remainingByPlaylist =
         new Dictionary<AudioClip[], List<AudioClip>>();
 
@@ -61,7 +75,7 @@ public class MusicManager : MonoBehaviour
     {
         if (instance != null && instance != this)
         {
-            // disable first so Start/Update never run on the duplicate before it is destroyed
+            // Disable the duplicate before destroying it.
             enabled = false;
             Destroy(gameObject);
             return;
@@ -72,7 +86,7 @@ public class MusicManager : MonoBehaviour
     }
 
     //function: OnDestroy
-    //purpose: this function clears the static reference when the real manager is destroyed
+    //purpose: this function clears the static MusicManager reference when the manager is destroyed
     private void OnDestroy()
     {
         if (instance == this)
@@ -92,7 +106,11 @@ public class MusicManager : MonoBehaviour
 
         if (musicSource == null)
         {
-            Debug.LogError("MusicManager needs an AudioSource.", this);
+            Debug.LogError(
+                "MusicManager needs an AudioSource.",
+                this
+            );
+
             enabled = false;
             return;
         }
@@ -100,17 +118,25 @@ public class MusicManager : MonoBehaviour
         SceneManager.sceneLoaded += OnSceneLoaded;
 
         musicSource.loop = false;
+
         UpdateDayNightReference();
 
-        wasNight = dayNightCycle != null && dayNightCycle.IsNight;
-        zombiesPresent = ZombieSpawner.ActiveZombieCount > 0;
-        UpdateHomeBaseState(SceneManager.GetActiveScene().name);
+        wasNight =
+            dayNightCycle != null &&
+            dayNightCycle.IsNight;
+
+        zombiesPresent =
+            ZombieSpawner.ActiveZombieCount > 0;
+
+        UpdateHomeBaseState(
+            SceneManager.GetActiveScene().name
+        );
 
         PlayNextTrack();
     }
 
     //function: OnDisable
-    //purpose: this function removes the scene event and clears transition state
+    //purpose: this function removes the scene event and clears the transition state
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
@@ -126,16 +152,22 @@ public class MusicManager : MonoBehaviour
 
     //function: OnSceneLoaded
     //purpose: this function updates the music when a new scene finishes loading
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(
+        Scene scene,
+        LoadSceneMode mode
+    )
     {
-        zombiesPresent = ZombieSpawner.ActiveZombieCount > 0;
+        zombiesPresent =
+            ZombieSpawner.ActiveZombieCount > 0;
 
         UpdateDayNightReference();
         UpdateHomeBaseState(scene.name);
 
-        wasNight = dayNightCycle != null && dayNightCycle.IsNight;
+        wasNight =
+            dayNightCycle != null &&
+            dayNightCycle.IsNight;
 
-        // only change music if the playlist is different, so the track keeps playing between similar scenes
+        // Keep the current track if the required playlist has not changed.
         RefreshMusic();
     }
 
@@ -143,16 +175,21 @@ public class MusicManager : MonoBehaviour
     //purpose: this function finds the DayNightCycle component in the newly loaded scene
     private void UpdateDayNightReference()
     {
-        dayNightCycle = FindFirstObjectByType<DayNightCycle>();
+        dayNightCycle =
+            FindFirstObjectByType<DayNightCycle>();
 
         if (dayNightCycle == null)
         {
-            Debug.LogWarning("MusicManager: no DayNightCycle in this scene, so day music will be used.", this);
+            Debug.LogWarning(
+                "MusicManager: no DayNightCycle in this scene, " +
+                "so day music will be used.",
+                this
+            );
         }
     }
 
     //function: UpdateHomeBaseState
-    //purpose: this function checks whether the loaded scene is a home base scene (ignores capitalization)
+    //purpose: this function checks whether the loaded scene is a home base scene
     private void UpdateHomeBaseState(string sceneName)
     {
         isInHomeBase = false;
@@ -164,9 +201,14 @@ public class MusicManager : MonoBehaviour
 
         foreach (string homeBaseSceneName in homeBaseSceneNames)
         {
+            string trimmedSceneName =
+                homeBaseSceneName != null
+                    ? homeBaseSceneName.Trim()
+                    : null;
+
             if (string.Equals(
                     sceneName,
-                    homeBaseSceneName != null ? homeBaseSceneName.Trim() : null,
+                    trimmedSceneName,
                     StringComparison.OrdinalIgnoreCase))
             {
                 isInHomeBase = true;
@@ -176,11 +218,16 @@ public class MusicManager : MonoBehaviour
     }
 
     //function: Update
-    //purpose: this function plays zombie music while any zombie exists and handles day/night changes and track endings
+    //purpose: this function plays zombie music while zombies are present,
+    //handles day and night changes, and starts new tracks when tracks end
     private void Update()
     {
-        bool zombiesNow = ZombieSpawner.ActiveZombieCount > 0;
-        bool zombieStateChanged = zombiesNow != zombiesPresent;
+        bool zombiesNow =
+            ZombieSpawner.ActiveZombieCount > 0;
+
+        bool zombieStateChanged =
+            zombiesNow != zombiesPresent;
+
         zombiesPresent = zombiesNow;
 
         bool nightChanged = false;
@@ -198,7 +245,6 @@ public class MusicManager : MonoBehaviour
 
         if (zombieStateChanged)
         {
-            // zombies appeared (zombie music) or all are gone (resume ambient)
             PlayNextTrack();
         }
         else if (nightChanged && !zombiesPresent)
@@ -206,7 +252,9 @@ public class MusicManager : MonoBehaviour
             PlayAmbientMusic();
         }
 
-        if (isTransitioning || AudioListener.pause || !Application.isFocused)
+        if (isTransitioning ||
+            AudioListener.pause ||
+            !Application.isFocused)
         {
             return;
         }
@@ -218,36 +266,44 @@ public class MusicManager : MonoBehaviour
     }
 
     //function: GetAmbientPlaylist
-    //purpose: this function returns the outdoor or home base playlist that matches the scene and time
+    //purpose: this function returns the correct outdoor or home base playlist for the current time of day
     private AudioClip[] GetAmbientPlaylist()
     {
-        bool isNight = dayNightCycle != null && dayNightCycle.IsNight;
+        bool isNight =
+            dayNightCycle != null &&
+            dayNightCycle.IsNight;
 
         if (isInHomeBase)
         {
-            return isNight ? homeBaseNighttimeTracks : homeBaseDaytimeTracks;
+            return isNight
+                ? homeBaseNighttimeTracks
+                : homeBaseDaytimeTracks;
         }
 
-        return isNight ? nighttimeTracks : daytimeTracks;
+        return isNight
+            ? nighttimeTracks
+            : daytimeTracks;
     }
 
     //function: PlayAmbientMusic
-    //purpose: this function always picks a new track from the correct ambient playlist
+    //purpose: this function selects a new track from the correct ambient playlist
     private void PlayAmbientMusic()
     {
         PlayRandomTrack(GetAmbientPlaylist());
     }
 
     //function: SaveAmbientProgress
-    //purpose: this function remembers which ambient track was playing and where, before zombie music takes over
+    //purpose: this function saves the current ambient track and playback position before zombie music begins
     private void SaveAmbientProgress()
     {
-        if (currentPlaylist == null || currentPlaylist == zombieTracks)
+        if (currentPlaylist == null ||
+            currentPlaylist == zombieTracks)
         {
             return;
         }
 
-        if (musicSource.clip == null || !musicSource.isPlaying)
+        if (musicSource.clip == null ||
+            !musicSource.isPlaying)
         {
             return;
         }
@@ -258,10 +314,12 @@ public class MusicManager : MonoBehaviour
     }
 
     //function: ResumeOrPlayAmbient
-    //purpose: this function resumes the interrupted ambient track if it still fits, otherwise picks a new one
+    //purpose: this function resumes the interrupted ambient track if it is still valid;
+    //otherwise, it selects a new ambient track
     private void ResumeOrPlayAmbient()
     {
-        AudioClip[] playlist = GetAmbientPlaylist();
+        AudioClip[] playlist =
+            GetAmbientPlaylist();
 
         AudioClip clip = savedAmbientClip;
         AudioClip[] savedPlaylist = savedAmbientPlaylist;
@@ -271,11 +329,16 @@ public class MusicManager : MonoBehaviour
         savedAmbientPlaylist = null;
         savedAmbientTime = 0f;
 
-        // resume only if it is still the right playlist (same scene type and time of day)
-        // and the track has more than a couple of seconds left
-        if (clip != null && savedPlaylist == playlist && time < clip.length - 2f)
+        // Resume only if the scene type and time of day are still the same.
+        if (clip != null &&
+            savedPlaylist == playlist &&
+            time < clip.length - 2f)
         {
-            StartTrack(clip, playlist, time);
+            StartTrack(
+                clip,
+                playlist,
+                time
+            );
         }
         else
         {
@@ -284,12 +347,16 @@ public class MusicManager : MonoBehaviour
     }
 
     //function: RefreshMusic
-    //purpose: this function switches music only if the needed playlist is different from the one playing
+    //purpose: this function changes music only when the required playlist is different from the current playlist
     private void RefreshMusic()
     {
-        AudioClip[] targetPlaylist = zombiesPresent ? zombieTracks : GetAmbientPlaylist();
+        AudioClip[] targetPlaylist =
+            zombiesPresent
+                ? zombieTracks
+                : GetAmbientPlaylist();
 
-        if (targetPlaylist == currentPlaylist && (musicSource.isPlaying || isTransitioning))
+        if (targetPlaylist == currentPlaylist &&
+            (musicSource.isPlaying || isTransitioning))
         {
             return;
         }
@@ -319,16 +386,19 @@ public class MusicManager : MonoBehaviour
     }
 
     //function: GetNextShuffledTrack
-    //purpose: this function plays every track in a playlist once before any track repeats
-    private AudioClip GetNextShuffledTrack(AudioClip[] tracks)
+    //purpose: this function plays every track in a playlist once before allowing a track to repeat
+    private AudioClip GetNextShuffledTrack(
+        AudioClip[] tracks)
     {
-        if (!remainingByPlaylist.TryGetValue(tracks, out List<AudioClip> remaining))
+        if (!remainingByPlaylist.TryGetValue(
+                tracks,
+                out List<AudioClip> remaining))
         {
             remaining = new List<AudioClip>();
             remainingByPlaylist[tracks] = remaining;
         }
 
-        // all tracks have played, so start a new round with every track again
+        // Start a new playlist round after all tracks have played.
         if (remaining.Count == 0)
         {
             foreach (AudioClip clip in tracks)
@@ -345,17 +415,29 @@ public class MusicManager : MonoBehaviour
             return null;
         }
 
-        lastClipByPlaylist.TryGetValue(tracks, out AudioClip lastClip);
+        lastClipByPlaylist.TryGetValue(
+            tracks,
+            out AudioClip lastClip
+        );
 
-        int index = UnityEngine.Random.Range(0, remaining.Count);
+        int index =
+            UnityEngine.Random.Range(
+                0,
+                remaining.Count
+            );
 
-        // after a refill, don't let the new round start with the track that just played
-        if (remaining.Count > 1 && remaining[index] == lastClip)
+        // Prevent the previous track from immediately repeating.
+        if (remaining.Count > 1 &&
+            remaining[index] == lastClip)
         {
-            index = (index + 1) % remaining.Count;
+            index =
+                (index + 1) %
+                remaining.Count;
         }
 
-        AudioClip selected = remaining[index];
+        AudioClip selected =
+            remaining[index];
+
         remaining.RemoveAt(index);
         lastClipByPlaylist[tracks] = selected;
 
@@ -363,33 +445,43 @@ public class MusicManager : MonoBehaviour
     }
 
     //function: PlayRandomTrack
-    //purpose: this function picks the next shuffled track and fades to it
-    private void PlayRandomTrack(AudioClip[] tracks)
+    //purpose: this function selects the next shuffled track and fades to it
+    private void PlayRandomTrack(
+        AudioClip[] tracks)
     {
-        if (tracks == null || tracks.Length == 0)
+        if (tracks == null ||
+            tracks.Length == 0)
         {
             return;
         }
 
-        // remember the ambient track before zombie music replaces it
+        // Save the ambient track before zombie music replaces it.
         if (tracks == zombieTracks)
         {
             SaveAmbientProgress();
         }
 
-        AudioClip selectedTrack = GetNextShuffledTrack(tracks);
+        AudioClip selectedTrack =
+            GetNextShuffledTrack(tracks);
 
         if (selectedTrack == null)
         {
             return;
         }
 
-        StartTrack(selectedTrack, tracks, 0f);
+        StartTrack(
+            selectedTrack,
+            tracks,
+            0f
+        );
     }
 
     //function: StartTrack
-    //purpose: this function fades to a clip, starting at the given time
-    private void StartTrack(AudioClip clip, AudioClip[] playlist, float startTime)
+    //purpose: this function records the active playlist and begins the fade transition to a track
+    private void StartTrack(
+        AudioClip clip,
+        AudioClip[] playlist,
+        float startTime)
     {
         currentPlaylist = playlist;
 
@@ -398,12 +490,20 @@ public class MusicManager : MonoBehaviour
             StopCoroutine(transitionRoutine);
         }
 
-        transitionRoutine = StartCoroutine(FadeToTrack(clip, startTime));
+        transitionRoutine =
+            StartCoroutine(
+                FadeToTrack(
+                    clip,
+                    startTime
+                )
+            );
     }
 
     //function: FadeToTrack
     //purpose: this function fades out the current track and fades in the new track
-    private IEnumerator FadeToTrack(AudioClip newClip, float startTime)
+    private IEnumerator FadeToTrack(
+        AudioClip newClip,
+        float startTime)
     {
         isTransitioning = true;
 
@@ -420,7 +520,17 @@ public class MusicManager : MonoBehaviour
         musicSource.clip = newClip;
         musicSource.loop = false;
         musicSource.volume = 0f;
-        musicSource.time = Mathf.Clamp(startTime, 0f, Mathf.Max(0f, newClip.length - 0.1f));
+
+        musicSource.time =
+            Mathf.Clamp(
+                startTime,
+                0f,
+                Mathf.Max(
+                    0f,
+                    newClip.length - 0.1f
+                )
+            );
+
         musicSource.Play();
 
         yield return FadeVolume(
@@ -434,8 +544,11 @@ public class MusicManager : MonoBehaviour
     }
 
     //function: FadeVolume
-    //purpose: this function smoothly changes the music volume
-    private IEnumerator FadeVolume(float from, float to, float duration)
+    //purpose: this function smoothly changes the music volume over the specified duration
+    private IEnumerator FadeVolume(
+        float from,
+        float to,
+        float duration)
     {
         if (duration <= 0f)
         {
@@ -448,11 +561,13 @@ public class MusicManager : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.unscaledDeltaTime;
-            musicSource.volume = Mathf.Lerp(
-                from,
-                to,
-                elapsed / duration
-            );
+
+            musicSource.volume =
+                Mathf.Lerp(
+                    from,
+                    to,
+                    elapsed / duration
+                );
 
             yield return null;
         }
