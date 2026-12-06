@@ -1,3 +1,13 @@
+/***************************************************************
+*file: PlayerDeath.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the player's death mechanics, 
+including respawning and resetting the player's hotbar, returning the player to the lab.
+****************************************************************/
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -13,6 +23,8 @@ public class PlayerDeath : MonoBehaviour
 
     private bool isDying;
 
+    // function: Awake
+    // purpose: Initializes the instance of PlayerDeath and ensures it persists across scenes.
     private void Awake()
     {
         if (instance != null &&
@@ -27,6 +39,8 @@ public class PlayerDeath : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    // function: Die
+    // purpose: Handles the player's death, clearing the hotbar and loading the lab scene.
     public void Die()
     {
         if (isDying)
@@ -46,6 +60,8 @@ public class PlayerDeath : MonoBehaviour
         );
     }
 
+    // function: OnLabSceneLoaded
+    // purpose: Called when the lab scene is loaded. Respawns the player at the bed point and resets health.
     private void OnLabSceneLoaded(
         Scene scene,
         LoadSceneMode mode
@@ -115,6 +131,8 @@ public class PlayerDeath : MonoBehaviour
         isDying = false;
     }
 
+    // function: OnDestroy
+    // purpose: Cleans up the instance and unsubscribes from the sceneLoaded event when the object is destroyed.
     private void OnDestroy()
     {
         if (instance == this)

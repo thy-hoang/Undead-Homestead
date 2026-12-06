@@ -1,3 +1,13 @@
+/***************************************************************
+*file: ZombieHealth.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the zombie's health mechanics, 
+including damage calculation, death conditions.
+****************************************************************/
 using UnityEngine;
 
 public class ZombieHealth : MonoBehaviour
@@ -22,6 +32,8 @@ public class ZombieHealth : MonoBehaviour
 
     private Rigidbody2D rb;
 
+    // function: Awake
+    // purpose: Initializes the zombie's health and retrieves necessary components for handling knockback and follow mechanics.
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -29,6 +41,8 @@ public class ZombieHealth : MonoBehaviour
         zombieFollow = GetComponent<ZombieFollow>();
     }
 
+    // function: TakeDamage
+    // purpose: Reduces the zombie's health by the specified damage amount, applies knockback, and checks for death conditions.
     public void TakeDamage(int damage, Vector2 attackerPosition)
     {
         currentHealth -= damage;
@@ -56,10 +70,10 @@ public class ZombieHealth : MonoBehaviour
         }
 
         onHitEffects(damage);
-
-        
     }
 
+    // function: onHitEffects
+    // purpose: Triggers visual and audio feedback when the zombie takes damage, including flash effect
     public void onHitEffects(int damage)
     {
         flashEffect.Flash();
@@ -86,6 +100,8 @@ public class ZombieHealth : MonoBehaviour
         indicator.GetComponent<DamageIndicator>().SetDamage(damage);
     }
 
+    // function: Die
+    // purpose: Handles the zombie's death, including loot drops, statistics tracking, and destruction of the zombie object.
     private void Die()
     {
         Debug.Log(
@@ -115,6 +131,8 @@ public class ZombieHealth : MonoBehaviour
         Destroy(gameObject);
     }
 
+    // function: ApplyKnockback
+    // purpose: Applies a knockback effect to the zombie in the specified direction for a set duration, temporarily disabling follow behavior.
     private System.Collections.IEnumerator ApplyKnockback(
         Vector2 direction
     )

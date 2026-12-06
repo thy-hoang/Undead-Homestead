@@ -1,3 +1,13 @@
+/***************************************************************
+*file: ZombieAttack.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the zombie's attack mechanics, 
+including damage calculation, attack speed, and interaction with the player.
+****************************************************************/
 using UnityEngine;
 
 public class ZombieAttack : MonoBehaviour
@@ -9,6 +19,8 @@ public class ZombieAttack : MonoBehaviour
 
     private float nextAttackTime;
 
+    // function: Update
+    // purpose: Checks if the player is within attack range and applies damage if the cooldown has passed.
     private void Update()
     {
         if (target == null ||
@@ -72,6 +84,8 @@ public class ZombieAttack : MonoBehaviour
         );
     }
 
+    // function: FindPlayer
+    // purpose: Searches for the player in the scene and assigns it to the target variable.
     private void FindPlayer()
     {
         GameObject player =

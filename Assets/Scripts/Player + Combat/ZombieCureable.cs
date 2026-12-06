@@ -1,3 +1,13 @@
+/***************************************************************
+*file: ZombieCureable.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the zombie's cure mechanics, 
+including curing logic.
+****************************************************************/
 using UnityEngine;
 
 public class ZombieCureable : MonoBehaviour
@@ -9,6 +19,8 @@ public class ZombieCureable : MonoBehaviour
 
     private GameObject zombieRoot;
 
+    // function: Awake
+    // purpose: Initializes the zombieRoot and ensures the SpriteRenderer is assigned for visual feedback when
     private void Awake()
     {
         zombieRoot = transform.root.gameObject;
@@ -17,6 +29,8 @@ public class ZombieCureable : MonoBehaviour
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
+    // function: CureAndReturn
+    // purpose: Cures the zombie and initiates its return home, changing its color to indicate it has been cured.
     public bool CureAndReturn(string sceneName)
     {
         if (IsCured)

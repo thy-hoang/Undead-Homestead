@@ -1,3 +1,14 @@
+/***************************************************************
+*file: PlayerCure.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the player's ability to cure zombies using an 
+antidote item. It checks for nearby curable zombies and applies the cure effect, 
+returning them to the home base.
+****************************************************************/
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +24,9 @@ public class PlayerCure : MonoBehaviour
     [Header("Scene Settings")]
     [SerializeField] private string homeBaseSceneName = "BaseScene";
 
+    // function: OnCure
+    // purpose: Handles the cure input from the player. Checks for nearby curable
+    // zombies and applies the cure effect if an antidote is selected.
     public void OnCure(InputValue value)
     {
         if (!value.isPressed)
@@ -69,6 +83,8 @@ public class PlayerCure : MonoBehaviour
         Debug.Log("No curable zombie is nearby.");
     }
 
+    // function: OnDrawGizmosSelected
+    // purpose: Draws a visual representation of the cure radius in the editor
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;
