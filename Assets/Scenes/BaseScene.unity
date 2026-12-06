@@ -4304,11 +4304,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8551909347705345605, guid: 33a1b17949d7c674b9629b0b903864c4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 8551909347705345605, guid: 33a1b17949d7c674b9629b0b903864c4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2
+      value: -2.5
       objectReference: {fileID: 0}
     - target: {fileID: 8551909347705345605, guid: 33a1b17949d7c674b9629b0b903864c4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -16816,11 +16816,6 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 1124170505438642611, guid: 30642eb336e551a45bebd3d6781e22f4, type: 3}
   m_PrefabInstance: {fileID: 615562979}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1265308960 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4827914684441040631, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
-  m_PrefabInstance: {fileID: 3272896311284609301}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1268234443
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17408,7 +17403,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: (G) guidebook
+  m_text: '(G) Guidebook
+
+    (O) Objectives'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4b85b9998579a7248a55791d06acbf76, type: 2}
   m_sharedMaterial: {fileID: 5746696547707108064, guid: 4b85b9998579a7248a55791d06acbf76, type: 2}
@@ -21140,13 +21137,21 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -36
       objectReference: {fileID: 0}
+    - target: {fileID: 4794474183097521745, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
+      propertyPath: m_Name
+      value: ObjectivePanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 4794474183097521745, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4827914684441040631, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
       propertyPath: m_Name
       value: Canvas_ObjectiveMenu
       objectReference: {fileID: 0}
     - target: {fileID: 4827914684441040631, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6028435367299239790, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
       propertyPath: m_AnchorMax.y
@@ -21586,67 +21591,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2065521792}
   m_SourcePrefab: {fileID: 100100000, guid: 691a0125fa07b044ca037b320ea3a47e, type: 3}
---- !u!1001 &7828943901700448853
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5043739234137082057, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: popupPanel
-      value: 
-      objectReference: {fileID: 1265308960}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 821.498
-      objectReference: {fileID: 0}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 396.0605
-      objectReference: {fileID: 0}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5548988564219885068, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7247721182971077256, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
-      propertyPath: m_Name
-      value: ObjectiveMenuPopupManager
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 93fcb354be307274498e3d5536cd35bb, type: 3}
 --- !u!4 &9051445167903025275 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3517061834677218932, guid: 1cbfe68114f80654d98e7e7825818430, type: 3}
@@ -21671,7 +21615,6 @@ SceneRoots:
   - {fileID: 520246876}
   - {fileID: 295655528}
   - {fileID: 3272896311284609301}
-  - {fileID: 7828943901700448853}
   - {fileID: 414076672}
   - {fileID: 28029322}
   - {fileID: 1987294863}
