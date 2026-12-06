@@ -1,3 +1,16 @@
+/***************************************************************
+*file: CuredZombieReturnHome.cs
+*author: C. Huang
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program controls cured zombies as they return to the
+*home base, travel to their assigned houses, enter and leave houses,
+*and transition between scenes.
+*
+****************************************************************/
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -33,12 +46,21 @@ public class CuredZombieReturnHome : MonoBehaviour
     private bool insideHouse;
     private bool waitingForBaseScene;
 
+    //property: IsReturningHome
+    //purpose: this property returns whether the zombie is returning to the home base
     public bool IsReturningHome => returningToBase;
 
+    //property: IsReturningToHouse
+    //purpose: this property returns whether the zombie is traveling to its assigned house
     public bool IsReturningToHouse => returningToHouse;
 
+    //property: IsInsideHouse
+    //purpose: this property returns whether the zombie is currently inside its assigned house
     public bool IsInsideHouse => insideHouse;
 
+    //property: HasArrivedHome
+    //purpose: this property returns true when the zombie has arrived at the home base
+    //and is not currently returning to a house or inside a house
     public bool HasArrivedHome
     {
         get
@@ -50,21 +72,30 @@ public class CuredZombieReturnHome : MonoBehaviour
         }
     }
 
+    //function: Awake
+    //purpose: this function gets the zombie's Rigidbody2D component
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
+    //function: Update
+    //purpose: this function checks the current scene and time of day to determine
+    //whether the zombie should return to or leave its assigned house
     private void Update()
     {
         if (SceneManager.GetActiveScene().name != homeBaseSceneName)
+        {
             return;
+        }
 
         DayNightCycle cycle =
             FindAnyObjectByType<DayNightCycle>();
 
         if (cycle == null)
+        {
             return;
+        }
 
         if (cycle.IsNight &&
             !returningToHouse &&
@@ -80,18 +111,25 @@ public class CuredZombieReturnHome : MonoBehaviour
         }
     }
 
+    //function: FixedUpdate
+    //purpose: this function moves the zombie toward the scene exit, home base point,
+    //or assigned house during the physics update
     private void FixedUpdate()
     {
-        if (returningToBase && exitCollider != null)
+        if (returningToBase &&
+            exitCollider != null)
         {
             Vector2 colliderPoint =
-                exitCollider.ClosestPoint(transform.position);
+                exitCollider.ClosestPoint(
+                    transform.position
+                );
 
             MoveToward(colliderPoint);
             return;
         }
 
-        if (walkingToBase && homeBaseTarget != null)
+        if (walkingToBase &&
+            homeBaseTarget != null)
         {
             MoveToward(homeBaseTarget);
 
@@ -114,13 +152,20 @@ public class CuredZombieReturnHome : MonoBehaviour
         }
 
         if (returningToHouse)
+        {
             MoveAlongHouseRoute();
+        }
     }
 
+    //function: beginReturnHome
+    //purpose: this function disables the zombie's normal behavior and begins
+    //moving the zombie toward the home base exit
     public void beginReturnHome()
     {
         if (returningToBase)
+        {
             return;
+        }
 
         returningToBase = true;
 
@@ -130,16 +175,22 @@ public class CuredZombieReturnHome : MonoBehaviour
             GetComponent<ZombieFollow>();
 
         if (follow != null)
+        {
             follow.enabled = false;
+        }
 
         ZombieAttack attack =
             GetComponent<ZombieAttack>();
 
         if (attack != null)
+        {
             attack.enabled = false;
+        }
 
         GameObject exit =
-            GameObject.FindGameObjectWithTag(homeExitTag);
+            GameObject.FindGameObjectWithTag(
+                homeExitTag
+            );
 
         if (exit == null)
         {
@@ -159,15 +210,23 @@ public class CuredZombieReturnHome : MonoBehaviour
         );
     }
 
+    //function: prepareForHomeBase
+    //purpose: this function registers the zombie to be placed at the home base
+    //after the destination scene finishes loading
     public void prepareForHomeBase()
     {
         if (waitingForBaseScene)
+        {
             return;
+        }
 
         waitingForBaseScene = true;
         SceneManager.sceneLoaded += PlaceAtHomeBase;
     }
 
+    //function: PlaceAtHomeBase
+    //purpose: this function finds the correct spawn point, places the zombie at the home base,
+    //and begins moving the zombie toward the home base point
     private void PlaceAtHomeBase(
         Scene scene,
         LoadSceneMode mode
@@ -202,7 +261,9 @@ public class CuredZombieReturnHome : MonoBehaviour
         }
 
         GameObject basePoint =
-            GameObject.FindGameObjectWithTag(homeBasePointTag);
+            GameObject.FindGameObjectWithTag(
+                homeBasePointTag
+            );
 
         if (basePoint == null)
         {
@@ -213,7 +274,10 @@ public class CuredZombieReturnHome : MonoBehaviour
             return;
         }
 
-        SceneManager.MoveGameObjectToScene(gameObject, scene);
+        SceneManager.MoveGameObjectToScene(
+            gameObject,
+            scene
+        );
 
         Vector3 position =
             matchingSpawn.transform.position;
@@ -228,8 +292,11 @@ public class CuredZombieReturnHome : MonoBehaviour
         }
 
         AssignHouse();
+
         if (assignedHouse == null)
+        {
             return;
+        }
 
         exitTarget = null;
         exitCollider = null;
@@ -242,10 +309,14 @@ public class CuredZombieReturnHome : MonoBehaviour
         );
     }
 
+    //function: ReturnToHouse
+    //purpose: this function begins moving the zombie along the route to its assigned house
     public void ReturnToHouse()
     {
         if (SceneManager.GetActiveScene().name != homeBaseSceneName)
+        {
             return;
+        }
 
         if (assignedHouse == null ||
             returningToHouse ||
@@ -275,7 +346,9 @@ public class CuredZombieReturnHome : MonoBehaviour
         );
     }
 
-
+    //function: MoveAlongHouseRoute
+    //purpose: this function moves the zombie through the assigned house waypoints
+    //and enters the house when the zombie reaches the house entrance
     private void MoveAlongHouseRoute()
     {
         bool atHouse =
@@ -287,16 +360,19 @@ public class CuredZombieReturnHome : MonoBehaviour
                 : houseWaypoints[waypointIndex];
 
         if (target == null)
+        {
             return;
+        }
 
         if (atHouse)
         {
-            float distance = Vector2.Distance(
-                rb != null
-                    ? rb.position
-                    : (Vector2)transform.position,
-                houseTarget.position
-            );
+            float distance =
+                Vector2.Distance(
+                    rb != null
+                        ? rb.position
+                        : (Vector2)transform.position,
+                    houseTarget.position
+                );
 
             if (distance <= houseEntryDistance)
             {
@@ -311,30 +387,44 @@ public class CuredZombieReturnHome : MonoBehaviour
         MoveToward(target);
 
         if (Reached(target))
+        {
             waypointIndex++;
+        }
     }
 
+    //function: MoveToward
+    //purpose: this function moves the zombie toward a Transform destination
     private void MoveToward(Transform target)
     {
         MoveToward(target.position);
     }
 
+    //function: MoveToward
+    //purpose: this function moves the zombie toward a specified position using
+    //the Rigidbody2D or Transform component
     private void MoveToward(Vector2 targetPosition)
     {
-        Vector2 position = Vector2.MoveTowards(
-            rb != null
-                ? rb.position
-                : (Vector2)transform.position,
-            targetPosition,
-            moveSpeed * Time.fixedDeltaTime
-        );
+        Vector2 position =
+            Vector2.MoveTowards(
+                rb != null
+                    ? rb.position
+                    : (Vector2)transform.position,
+                targetPosition,
+                moveSpeed * Time.fixedDeltaTime
+            );
 
         if (rb != null)
+        {
             rb.MovePosition(position);
+        }
         else
+        {
             transform.position = position;
+        }
     }
 
+    //function: Reached
+    //purpose: this function returns true when the zombie is close enough to a target Transform
     private bool Reached(Transform target)
     {
         return Vector2.Distance(
@@ -343,6 +433,8 @@ public class CuredZombieReturnHome : MonoBehaviour
         ) <= arrivalDistance;
     }
 
+    //function: AssignHouse
+    //purpose: this function finds the closest unoccupied zombie house and assigns it to the zombie
     private void AssignHouse()
     {
         ZombieHouse[] houses =
@@ -356,7 +448,9 @@ public class CuredZombieReturnHome : MonoBehaviour
         foreach (ZombieHouse house in houses)
         {
             if (house.IsOccupied)
+            {
                 continue;
+            }
 
             float distance =
                 Vector2.Distance(
@@ -388,6 +482,9 @@ public class CuredZombieReturnHome : MonoBehaviour
         );
     }
 
+    //function: EnterHouse
+    //purpose: this function marks the zombie as inside its house and disables
+    //the zombie's visible renderers and colliders
     private void EnterHouse()
     {
         returningToHouse = false;
@@ -409,9 +506,14 @@ public class CuredZombieReturnHome : MonoBehaviour
             collider.enabled = false;
         }
 
-        Debug.Log($"{name} entered the house.");
+        Debug.Log(
+            $"{name} entered the house."
+        );
     }
 
+    //function: LeaveHouse
+    //purpose: this function places the zombie at the house exit, re-enables its
+    //renderers and colliders, and allows the zombie to resume working
     private void LeaveHouse()
     {
         if (assignedHouse == null ||
@@ -469,6 +571,8 @@ public class CuredZombieReturnHome : MonoBehaviour
         }
     }
 
+    //function: OnDestroy
+    //purpose: this function unsubscribes from the scene loaded event when the zombie is destroyed
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= PlaceAtHomeBase;
