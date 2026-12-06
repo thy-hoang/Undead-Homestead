@@ -1123,7 +1123,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 500219851362736739, guid: 71a128d352d6da24da28928d7c342366, type: 3}
       propertyPath: objectiveID
-      value: 
+      value: harvest_1_potato
       objectReference: {fileID: 0}
     - target: {fileID: 1135147505980649521, guid: 71a128d352d6da24da28928d7c342366, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1431,7 +1431,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 500219851362736739, guid: 71a128d352d6da24da28928d7c342366, type: 3}
       propertyPath: objectiveID
-      value: 
+      value: harvest_1_carrot
       objectReference: {fileID: 0}
     - target: {fileID: 1135147505980649521, guid: 71a128d352d6da24da28928d7c342366, type: 3}
       propertyPath: m_AnchorMax.y

@@ -158,6 +158,8 @@ public class FarmPlot : MonoBehaviour
             $"Added crop and replacement seeds."
         );
 
+        StatisticsManager.Instance.Increment($"{plantedCrop.cropName}Harvested", 1);
+
         ClearPlot();
 
         return true;
