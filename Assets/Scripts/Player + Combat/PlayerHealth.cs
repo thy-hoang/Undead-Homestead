@@ -15,6 +15,8 @@ public class PlayerHealth : MonoBehaviour
     private RectTransform healthBarRect;
     public bool IsDead => currentHealth <= 0;
 
+    // function: Awake
+    // purpose: Initializes the player's health and sets up references to the flash effect and health bar
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -32,12 +34,15 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    // function: Start
+    // purpose: Initializes the health bar's RectTransform for later use in updating its size based on current health
     private void Start()
     {
         healthBarRect = healthBar.GetComponent<RectTransform>();
     }
 
-
+    // function: TakeDamage
+    // purpose: Reduces the player's health by the specified damage amount, triggers flash effect, and checks for death
     public void TakeDamage(int damage)
     {
         if (IsDead)
@@ -72,6 +77,8 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    // function: Heal
+    // purpose: Restores the player's health by the specified amount
     public void Heal(float amount)
     {
         int oldHealth = currentHealth;
@@ -97,6 +104,8 @@ public class PlayerHealth : MonoBehaviour
         );
     }
 
+    // function: ResetHealth
+    // purpose: Resets the player's health to maximum and updates the health bar accordingly
     public void ResetHealth()
     {
         currentHealth = maxHealth;

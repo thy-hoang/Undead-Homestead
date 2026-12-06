@@ -1,3 +1,13 @@
+/***************************************************************
+*file: ZombieFollow.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the zombie's follow mechanics, 
+including movement and targeting.
+****************************************************************/
 using UnityEngine;
 
 public class ZombieFollow : MonoBehaviour
@@ -13,11 +23,15 @@ public class ZombieFollow : MonoBehaviour
 
     public bool IsKnockedBack { get; set; }
 
+    // function: Start
+    // purpose: Initializes the zombie's components and finds the player target if not already assigned.
     private void Start()
     {
         FindPlayer();
     }
 
+    // function: Awake
+    // purpose: Initializes the Rigidbody2D, Animator, and SpriteRenderer components for handling movement and animations.
     private void FindPlayer()
     {
         GameObject player =
@@ -41,6 +55,8 @@ public class ZombieFollow : MonoBehaviour
         }
     }
 
+    // function: Awake
+    // purpose: Initializes the Rigidbody2D, Animator, and SpriteRenderer components for handling movement and animations.
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -73,6 +89,8 @@ public class ZombieFollow : MonoBehaviour
         }
     }
 
+    // function: Update
+    // purpose: Updates the zombie's animations based on the direction towards the target.
     private void Update()
     {
         
@@ -82,6 +100,8 @@ public class ZombieFollow : MonoBehaviour
         UpdateAnimations(direction);
     }
 
+    // function: FixedUpdate
+    // purpose: Moves the zombie towards the target if it is not within the stopping distance and not knocked back.
     private void FixedUpdate()
     {
         if (target == null || IsKnockedBack)
@@ -115,11 +135,15 @@ public class ZombieFollow : MonoBehaviour
         rb.position = newPosition;
     }
 
+    // function: SetTarget
+    // purpose: Allows external scripts to set a new target for the zombie to follow.
     public void SetTarget(Transform newTarget)
     {
         target = newTarget;
     }
 
+    // function: UpdateAnimations
+    // purpose: Updates the zombie's animator parameters based on the direction towards the target to control walking animations and sprite flipping.
     void UpdateAnimations(Vector2 direction)
     {
         // Reset all

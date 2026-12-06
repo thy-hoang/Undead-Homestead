@@ -1,3 +1,12 @@
+/***************************************************************
+*file: ZombieSpawner.cs and ZombieSpawnEntry.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the spawning of zombies at the edges of the camera view.
+****************************************************************/
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -24,7 +33,6 @@ public class ZombieSpawnEntry
                (currentDay - minimumDay) * weightIncreasePerDay;
     }
 }
-
 public class ZombieSpawner : MonoBehaviour
 {
     [Header("Zombie Settings")]
@@ -53,6 +61,8 @@ public class ZombieSpawner : MonoBehaviour
         }
     }
 
+    //function: Update
+    //purpose: this function handles the spawning of zombies based on the current spawn rate and time elapsed
     private void Update()
     {
         PruneDeadZombies();
@@ -96,6 +106,8 @@ public class ZombieSpawner : MonoBehaviour
         }
     }
 
+    //function: SpawnZombie
+    //purpose: this function spawns a zombie at a random position outside the camera view and sets its target to the player
     private void SpawnZombie()
     {
         if (spawnedZombies.Count >= maxZombies)
@@ -221,6 +233,8 @@ public class ZombieSpawner : MonoBehaviour
         );
     }
 
+    //function: GetRandomZombiePrefab
+    //purpose: this function selects a random zombie prefab based on the current day and the weights defined in the zombieTypes array
     private GameObject GetRandomZombiePrefab()
     {
         int currentDay = 1;
