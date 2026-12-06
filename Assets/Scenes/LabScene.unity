@@ -12690,6 +12690,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+      propertyPath: 'hotbarItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a1de4320dbcc9b3499dad9824742a399, type: 2}
+    - target: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+      propertyPath: 'hotbarItems.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 39baa1e6b5925724badc646356f5a958, type: 2}
+    - target: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+      propertyPath: 'hotbarItems.Array.data[2]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+      propertyPath: 'hotbarItems.Array.data[3]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+      propertyPath: 'hotbarItems.Array.data[4]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3745116781714067583, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
+      propertyPath: 'hotbarItems.Array.data[5]'
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3867200813987780921, guid: e9cf655839f70304ebfb5adf5b975cdc, type: 3}
       propertyPath: m_Name
       value: Player
