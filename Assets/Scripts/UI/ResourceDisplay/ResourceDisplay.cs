@@ -1,3 +1,15 @@
+/***************************************************************
+*file: ResourceDisplay.cs
+*author: TJ. Vasquez
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program generates and displays the player's resource
+*entries in a dynamically sized UI panel. It positions entries by
+*row and column and refreshes the display when the inventory changes.
+*
+****************************************************************/
 using UnityEngine;
 using System.Linq;
 
@@ -13,10 +25,17 @@ public class ResourceDisplay : MonoBehaviour
 
     private const float ROW_SPACING = 10f;
 
+    //function: Start
+    //purpose: this function generates the initial resource display when the game begins
+
     void Start()
     {
         GenerateDisplay();
     }
+
+    //function: GenerateDisplay
+    //purpose: this function validates the required references, calculates the display size,
+    //creates resource entry UI objects, and positions them according to their rows and columns
 
     void GenerateDisplay()
     {
@@ -102,6 +121,8 @@ public class ResourceDisplay : MonoBehaviour
         }
     }
 
+    //function: refreshDisplay
+    //purpose: this function removes the existing resource entries and generates the display again
     public void refreshDisplay()
     {
         foreach (Transform child in transform)
@@ -112,6 +133,9 @@ public class ResourceDisplay : MonoBehaviour
         GenerateDisplay();
     }
 
+    //function: Update
+    //purpose: this function checks whether the resource display needs to be refreshed
+    //and resets the display update request after refreshing
     void Update()
     {
         if (itemManager.doUpdateDisplay)
