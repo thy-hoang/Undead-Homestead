@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 363886111598228615}
   - component: {fileID: 8730828754954931979}
   - component: {fileID: -2525668009894489067}
+  - component: {fileID: 4260977109063897930}
+  - component: {fileID: -6495278796239213957}
   m_Layer: 7
   m_Name: Rock
   m_TagString: Untagged
@@ -158,3 +160,33 @@ MonoBehaviour:
   dropRadius: 0.25
   rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
   hitVolume: 1
+  flashEffect: {fileID: 4260977109063897930}
+  objectShaker: {fileID: -6495278796239213957}
+--- !u!114 &4260977109063897930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6920546499931845544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91cc2448f626c7444982a069aa5f284c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleFlash
+  flashMaterial: {fileID: 2100000, guid: affddab9e395d2f44bc645763307eeda, type: 2}
+  duration: 0.2
+--- !u!114 &-6495278796239213957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6920546499931845544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5902ad99bec64044fb328da1821a4c46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectShaker
+  duration: 0.2
+  magnitude: 0.15

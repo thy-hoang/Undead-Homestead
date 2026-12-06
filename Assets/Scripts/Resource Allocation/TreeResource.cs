@@ -14,6 +14,11 @@ public class TreeResource : MonoBehaviour
     [SerializeField] private AudioClip axeChopSound;
     [SerializeField, Range(0f, 1f)] private float chopVolume = 1f;
 
+    [Header("Visual Effects")]
+    [SerializeField] private SimpleFlash flashEffect;
+
+    [SerializeField] private ObjectShaker objectShaker;
+
     private int currentHits;
 
     private void Awake()
@@ -26,6 +31,16 @@ public class TreeResource : MonoBehaviour
         currentHits++;
 
         PlayChopSound();
+
+        if (flashEffect != null)
+        {
+            flashEffect.Flash();
+        }
+
+        if (objectShaker != null)
+        {
+            objectShaker.Shake();
+        }
 
         Debug.Log(
             "Tree hit: " +

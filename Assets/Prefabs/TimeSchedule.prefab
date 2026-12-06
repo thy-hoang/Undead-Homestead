@@ -48,5 +48,8 @@ MonoBehaviour:
   debugMode: 1
   timeMultiplier: 1
   nightOverlay: {fileID: 0}
+  spotLight: {fileID: 0}
   timeText: {fileID: 0}
   dayText: {fileID: 0}
+  moon: {fileID: 0}
+  sun: {fileID: 0}

@@ -1,3 +1,16 @@
+/***************************************************************
+*file: PlaceablePlacementController.cs
+*author:
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program places placeable items onto the base grid
+*when the player is in edit mode and has the selected item in the
+*placeable inventory.
+*
+****************************************************************/
+
 using UnityEngine;
 
 public class PlaceablePlacementController : MonoBehaviour
@@ -5,9 +18,13 @@ public class PlaceablePlacementController : MonoBehaviour
     [SerializeField] private BaseEditMode editMode;
     [SerializeField] private BaseGridManager gridManager;
     [SerializeField] private Transform placedObjectsParent;
+
     [SerializeField]
     private PlaceableInventoryManager inventoryManager;
 
+    //function: PlaceItem
+    //purpose: this function checks the placement requirements, consumes the item from the inventory,
+    //finds an available grid area, and creates the placeable object
     public void PlaceItem(PlaceableItem item)
     {
         if (item == null || item.prefab == null)

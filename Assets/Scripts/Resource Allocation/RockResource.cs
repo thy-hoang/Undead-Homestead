@@ -14,6 +14,10 @@ public class RockResource : MonoBehaviour
     [SerializeField] private AudioClip rockHitSound;
     [SerializeField, Range(0f, 1f)] private float hitVolume = 1f;
 
+    [Header("Visual Effects")]
+    [SerializeField] private SimpleFlash flashEffect;
+    [SerializeField] private ObjectShaker objectShaker;
+
     private int currentHits;
 
     public void HitWithPickaxe()
@@ -22,6 +26,16 @@ public class RockResource : MonoBehaviour
 
         PlayHitSound();
 
+        if (flashEffect != null)
+        {
+            flashEffect.Flash();
+        }
+
+        if (objectShaker != null)
+        {
+            objectShaker.Shake();
+        }
+        
         Debug.Log(
             "Rock hit: " +
             currentHits +

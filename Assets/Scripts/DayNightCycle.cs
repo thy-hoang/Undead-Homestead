@@ -1,3 +1,16 @@
+/***************************************************************
+*file: DayNightCycle.cs
+*author: C. Huang
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program controls the game's day and night cycle,
+*updates the clock and day UI, changes nighttime visuals, and
+*saves the current time and day between scene transitions.
+*
+****************************************************************/
+
 using UnityEngine;
 using TMPro;
 
@@ -29,28 +42,37 @@ public class DayNightCycle : MonoBehaviour
     [SerializeField] private GameObject moon;
     [SerializeField] private GameObject sun;
 
-    private TimeOfDay currentTime = TimeOfDay.Day;
+    private TimeOfDay currentTime;
     private float timePassed;
-    private int currentDay = 1;
+    private int currentDay;
 
-    // Saved clock state that survives scene loads
-    private static bool hasSavedState = false;
-    private static TimeOfDay savedTime = TimeOfDay.Day;
-    private static float savedTimePassed = 0f;
-    private static int savedDay = 1;
+    // Saved clock state that survives scene loads.
+    private static bool hasSavedState;
+    private static TimeOfDay savedTime;
+    private static float savedTimePassed;
+    private static int savedDay;
 
-    // Makes sure old state doesn't carry over between Play sessions in the Editor
+    //property: IsNight
+    //purpose: this property returns true when the current time is nighttime
+    public bool IsNight => currentTime == TimeOfDay.Night;
+
+    //property: CurrentDay
+    //purpose: this property returns the current day number
+    public int CurrentDay => currentDay;
+
+    //function: ResetStaticState
+    //purpose: this function resets saved clock data when a new Editor Play session begins
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStaticState()
     {
         hasSavedState = false;
+        savedTime = TimeOfDay.Day;
+        savedTimePassed = 0f;
+        savedDay = 1;
     }
 
-    public bool IsNight => currentTime == TimeOfDay.Night;
-    public int CurrentDay => currentDay;
-
     //function: Start
-    //purpose: this function restores the saved time and day if they exist, otherwise sets the starting time
+    //purpose: this function restores the saved time and day if they exist; otherwise, it sets the starting time
     private void Start()
     {
         if (hasSavedState)
@@ -82,7 +104,7 @@ public class DayNightCycle : MonoBehaviour
     }
 
     //function: OnDestroy
-    //purpose: this function saves the clock when the scene is unloaded
+    //purpose: this function saves the clock state when the scene is unloaded
     private void OnDestroy()
     {
         SaveState();
@@ -133,7 +155,7 @@ public class DayNightCycle : MonoBehaviour
     }
 
     //function: SwitchTimeOfDay
-    //purpose: this function changes between day and night and increases the day counter
+    //purpose: this function changes between daytime and nighttime and increases the day counter when necessary
     private void SwitchTimeOfDay()
     {
         timePassed = 0f;
@@ -149,11 +171,10 @@ public class DayNightCycle : MonoBehaviour
         }
 
         UpdateVisuals();
-
     }
 
     //function: UpdateVisuals
-    //purpose: this function darkens the screen during nighttime and updates moon/sun icon
+    //purpose: this function changes the nighttime overlay, spotlight, moon, and sun based on the current time
     private void UpdateVisuals()
     {
         if (nightOverlay == null)
@@ -178,7 +199,7 @@ public class DayNightCycle : MonoBehaviour
     }
 
     //function: UpdateTimeText
-    //purpose: this function displays the current in-game time
+    //purpose: this function calculates and displays the current in-game time
     private void UpdateTimeText()
     {
         if (timeText == null)
@@ -186,9 +207,11 @@ public class DayNightCycle : MonoBehaviour
             return;
         }
 
-        float phaseProgress = timePassed / GetCurrentPhaseLengthSeconds();
+        float phaseProgress =
+            timePassed / GetCurrentPhaseLengthSeconds();
 
-        int minutesIntoPhase = Mathf.FloorToInt(phaseProgress * 720f);
+        int minutesIntoPhase =
+            Mathf.FloorToInt(phaseProgress * 720f);
 
         int totalMinutes;
 
@@ -227,7 +250,7 @@ public class DayNightCycle : MonoBehaviour
     }
 
     //function: UpdateDayText
-    //purpose: this function displays the current day number
+    //purpose: this function displays the current day number in the day UI text
     private void UpdateDayText()
     {
         if (dayText == null)

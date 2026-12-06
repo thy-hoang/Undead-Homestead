@@ -1,93 +1,88 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ZombieWorker : MonoBehaviour
 {
-    public enum WorkerTask
-    {
-        None,
-        Crafting,
-        Cooking,
-        Farming
-    }
+    public enum WorkerTask { None, Crafting, Cooking, Farming }
 
-    [Header("Worker Settings")]
+    [Header("Scene")]
+    [SerializeField] private string homeBaseSceneName = "BaseScene";
+
+    [Header("Worker")]
     [SerializeField] private int storageCapacity = 3;
     [SerializeField] private float workInterval = 5f;
-    [SerializeField] private float arrivalDistance = 0.3f;
+    [SerializeField] private float arrivalDistance = .3f;
     [SerializeField] private float moveSpeed = 1.5f;
 
-    [Header("Work Tags")]
-    [SerializeField] private string craftingStationTag =
-        "CraftingStation";
+    [Header("Tags")]
+    [SerializeField] private string craftingStationTag = "CraftingStation";
+    [SerializeField] private string cookingStationTag = "CookingStation";
+    [SerializeField] private string farmPlotTag = "FarmPlot";
 
-    [SerializeField] private string cookingStationTag =
-        "CookingStation";
+    private Collider2D workArea;
+    private WorkerTask currentTask;
+    private readonly List<HotbarItem> storedItems = new();
 
-    [SerializeField] private string farmPlotTag =
-        "FarmPlot";
-
+    
     private Rigidbody2D rb;
+    private ResourceItemManager resourceManager;
     private Transform workTarget;
     private FarmPlot targetFarmPlot;
+
+    private float nextWorkTime;
     private bool movingToWork;
 
+    public WorkerTask CurrentTask => currentTask;
+    public int StoredItemCount => storedItems.Count;
+    public bool HasStoredItems => storedItems.Count > 0;
 
-    private WorkerTask currentTask =
-        WorkerTask.None;
+    private bool AtHomeBase =>
+        SceneManager.GetActiveScene().name == homeBaseSceneName;
 
-    private readonly List<HotbarItem> storedItems =
-        new List<HotbarItem>();
-
-    private ResourceItemManager resourceManager;
-    private float nextWorkTime;
-
-    public WorkerTask CurrentTask
-    {
-        get { return currentTask; }
-    }
-
-    public int StoredItemCount
-    {
-        get { return storedItems.Count; }
-    }
-
-    public bool HasStoredItems
-    {
-        get { return storedItems.Count > 0; }
-    }
+    private CuredZombieReturnHome returnHome;
 
     private void Awake()
     {
-        resourceManager =
-            FindAnyObjectByType<ResourceItemManager>();
-
         rb = GetComponent<Rigidbody2D>();
-
+        resourceManager = FindAnyObjectByType<ResourceItemManager>();
+        returnHome = GetComponent<CuredZombieReturnHome>();
     }
 
     private void Update()
     {
+        if (!AtHomeBase)
+            return;
+
+        if (returnHome != null &&
+            (returnHome.IsReturningToHouse ||
+            returnHome.IsInsideHouse))
+        {
+            return;
+        }
+
         if (currentTask == WorkerTask.None)
             return;
 
         if (storedItems.Count >= storageCapacity)
-            return;
-
-        if (workTarget == null)
         {
-            if (!TryFindWorkTarget())
-                return;
-
-            movingToWork = true;
+            FinishTaskAndReturnHome();
             return;
         }
 
-        if (movingToWork)
-            return;
+        if (workTarget == null)
+        {
+            if (TryFindWorkTarget())
+                movingToWork = true;
 
-        if (Time.time < nextWorkTime)
             return;
+        }
+
+        if (movingToWork ||
+            Time.time < nextWorkTime)
+        {
+            return;
+        }
 
         nextWorkTime =
             Time.time + workInterval;
@@ -97,80 +92,71 @@ public class ZombieWorker : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!movingToWork ||
-            workTarget == null)
+        if (movingToWork &&
+            workTarget != null)
         {
-            return;
+            MoveToWork();
         }
+    }
 
-        Vector2 currentPosition =
-            transform.position;
+    private void MoveToWork()
+    {
+        MoveTo(workTarget.position);
 
-        Vector2 targetPosition =
-            workTarget.position;
+        bool insideWorkArea =
+            workArea != null &&
+            workArea.OverlapPoint(transform.position);
 
-        Vector2 newPosition =
-            Vector2.MoveTowards(
-                currentPosition,
-                targetPosition,
-                moveSpeed * Time.fixedDeltaTime
-            );
-
-        if (rb != null)
-        {
-            rb.MovePosition(newPosition);
-        }
-        else
-        {
-            transform.position = newPosition;
-        }
-
-        float distance =
+        bool closeEnough =
             Vector2.Distance(
                 transform.position,
-                targetPosition
-            );
+                workTarget.position
+            ) <= arrivalDistance;
 
-        if (distance <= arrivalDistance)
+        if (insideWorkArea || closeEnough)
         {
             movingToWork = false;
             nextWorkTime = Time.time;
-
             PerformAssignedTask();
         }
     }
 
+    private void MoveTo(Vector2 destination)
+    {
+        Vector2 position = Vector2.MoveTowards(
+            rb != null ? rb.position : (Vector2)transform.position,
+            destination,
+            moveSpeed * Time.fixedDeltaTime
+        );
+
+        if (rb != null)
+            rb.MovePosition(position);
+        else
+            transform.position = position;
+    }
+
     public void SetTask(WorkerTask task)
     {
-        currentTask = task;
-        nextWorkTime = Time.time;
+        if (!AtHomeBase)
+            return;
 
+        currentTask = task;
         workTarget = null;
         targetFarmPlot = null;
         movingToWork = false;
+        nextWorkTime = Time.time;
 
-        Debug.Log(
-            gameObject.name +
-            " received task: " +
-            currentTask
-        );
+        Debug.Log($"{name} received task: {task}");
 
-        TryFindWorkTarget();
-
-        if (workTarget != null)
-        {
+        if (TryFindWorkTarget())
             movingToWork = true;
-        }
     }
 
     public void StopWorking()
     {
         currentTask = WorkerTask.None;
-
-        Debug.Log(
-            gameObject.name +
-            " stopped working."
-        );
+        workTarget = null;
+        movingToWork = false;
     }
 
     private void PerformAssignedTask()
@@ -191,222 +177,143 @@ public class ZombieWorker : MonoBehaviour
         }
     }
 
+    private void FinishTaskAndReturnHome()
+    {
+        if (returnHome == null)
+            return;
+
+        currentTask = WorkerTask.None;
+        workTarget = null;
+        movingToWork = false;
+
+        returnHome.ReturnToHouse();
+    }
+
+    public void ResumeWorkAfterLeavingHouse()
+    {
+        if (currentTask == WorkerTask.None)
+            return;
+
+        workTarget = null;
+        targetFarmPlot = null;
+        movingToWork = false;
+        nextWorkTime = Time.time;
+
+        Debug.Log(
+            $"{name} is resuming work."
+        );
+    }
+
     private bool TryCraftOneItem()
     {
-        BlueprintButton[] blueprints =
-            FindObjectsByType<BlueprintButton>(
-                FindObjectsInactive.Include,
-                FindObjectsSortMode.None
-            );
-
-        foreach (
-            BlueprintButton blueprint
-            in blueprints
-        )
+        foreach (BlueprintButton blueprint in FindObjectsByType<BlueprintButton>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            if (blueprint == null ||
-                blueprint.craftableItem == null)
-            {
+            if (blueprint == null || blueprint.craftableItem == null)
                 continue;
-            }
 
-            CraftableItem item =
-                blueprint.craftableItem;
+            CraftableItem item = blueprint.craftableItem;
 
             if (!HasCraftingComponents(item))
                 continue;
 
-            ConsumeCraftingComponents(item);
+            foreach (CraftingComponent component in item.components)
+            {
+                ResourceItem resource =
+                    resourceManager.GetResourceItemByName(
+                        component.item.itemName);
 
+                resource.quantity -= component.quantity;
+            }
+
+            resourceManager.doUpdateDisplay = true;
             storedItems.Add(item);
 
-            Debug.Log(
-                gameObject.name +
-                " crafted and stored: " +
-                item.itemName +
-                " (" +
-                storedItems.Count +
-                "/" +
-                storageCapacity +
-                ")"
-            );
-
-            if (storedItems.Count >= storageCapacity)
-            {
-                Debug.Log(
-                    gameObject.name +
-                    " has finished storing three items."
-                );
-            }
+            Debug.Log($"{name} crafted {item.itemName}.");
 
             return true;
         }
 
-        Debug.Log(
-            gameObject.name +
-            " could not find a craftable item."
-        );
-
+        Debug.Log($"{name} could not find a craftable item.");
         return false;
     }
 
-    private bool HasCraftingComponents(
-        CraftableItem item
-    )
+    private bool HasCraftingComponents(CraftableItem item)
     {
         if (resourceManager == null)
             return false;
 
-        foreach (
-            CraftingComponent component
-            in item.components
-        )
+        foreach (CraftingComponent component in item.components)
         {
             if (component.item == null)
                 return false;
 
             ResourceItem resource =
                 resourceManager.GetResourceItemByName(
-                    component.item.itemName
-                );
+                    component.item.itemName);
 
             if (resource == null ||
                 resource.quantity < component.quantity)
-            {
                 return false;
-            }
         }
 
         return true;
     }
 
-    private void ConsumeCraftingComponents(
-        CraftableItem item
-    )
-    {
-        foreach (
-            CraftingComponent component
-            in item.components
-        )
-        {
-            ResourceItem resource =
-                resourceManager.GetResourceItemByName(
-                    component.item.itemName
-                );
-
-            resource.quantity -= component.quantity;
-        }
-
-        resourceManager.doUpdateDisplay = true;
-    }
-
     private bool TryCookOneItem()
     {
-        RecipeButton[] recipes =
-            FindObjectsByType<RecipeButton>(
-                FindObjectsInactive.Include,
-                FindObjectsSortMode.None
-            );
-
-        foreach (
-            RecipeButton recipeButton
-            in recipes
-        )
+        foreach (RecipeButton recipe in FindObjectsByType<RecipeButton>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            if (recipeButton == null ||
-                recipeButton.consumableItem == null)
-            {
+            if (recipe == null || recipe.consumableItem == null)
                 continue;
-            }
 
-            ConsumableItem item =
-                recipeButton.consumableItem;
+            ConsumableItem item = recipe.consumableItem;
 
             if (!HasRecipeIngredients(item))
                 continue;
 
-            ConsumeRecipeIngredients(item);
+            foreach (RecipeIngredient ingredient in item.recipe)
+            {
+                ResourceItem resource =
+                    resourceManager.GetResourceItemByName(
+                        ingredient.item.itemName);
 
+                resource.quantity -= ingredient.quantity;
+            }
+
+            resourceManager.doUpdateDisplay = true;
             storedItems.Add(item);
 
-            Debug.Log(
-                gameObject.name +
-                " cooked and stored: " +
-                item.itemName +
-                " (" +
-                storedItems.Count +
-                "/" +
-                storageCapacity +
-                ")"
-            );
-
-            if (storedItems.Count >= storageCapacity)
-            {
-                Debug.Log(
-                    gameObject.name +
-                    " has finished storing three items."
-                );
-            }
+            Debug.Log($"{name} cooked {item.itemName}.");
 
             return true;
         }
 
-        Debug.Log(
-            gameObject.name +
-            " could not find a cookable recipe."
-        );
-
+        Debug.Log($"{name} could not find a cookable recipe.");
         return false;
     }
 
-    private bool HasRecipeIngredients(
-        ConsumableItem item
-    )
+    private bool HasRecipeIngredients(ConsumableItem item)
     {
         if (resourceManager == null)
             return false;
 
-        foreach (
-            RecipeIngredient ingredient
-            in item.recipe
-        )
+        foreach (RecipeIngredient ingredient in item.recipe)
         {
             if (ingredient.item == null)
                 return false;
 
             ResourceItem resource =
                 resourceManager.GetResourceItemByName(
-                    ingredient.item.itemName
-                );
+                    ingredient.item.itemName);
 
             if (resource == null ||
                 resource.quantity < ingredient.quantity)
-            {
                 return false;
-            }
         }
 
         return true;
-    }
-
-    private void ConsumeRecipeIngredients(
-        ConsumableItem item
-    )
-    {
-        foreach (
-            RecipeIngredient ingredient
-            in item.recipe
-        )
-        {
-            ResourceItem resource =
-                resourceManager.GetResourceItemByName(
-                    ingredient.item.itemName
-                );
-
-            resource.quantity -= ingredient.quantity;
-        }
-
-        resourceManager.doUpdateDisplay = true;
     }
 
     private bool TryFarmOnePlot()
@@ -414,26 +321,14 @@ public class ZombieWorker : MonoBehaviour
         if (resourceManager == null)
             return false;
 
-        FarmPlot[] plots =
-            FindObjectsByType<FarmPlot>(
-                FindObjectsSortMode.None
-            );
-
-        foreach (FarmPlot plot in plots)
+        foreach (FarmPlot plot in FindObjectsByType<FarmPlot>(
+            FindObjectsSortMode.None))
         {
-            if (plot.IsGrown)
+            if (plot.IsGrown &&
+                plot.TryHarvest(resourceManager))
             {
-                // The current FarmPlot script deposits
-                // harvested crops directly into resources.
-                if (plot.TryHarvest(resourceManager))
-                {
-                    Debug.Log(
-                        gameObject.name +
-                        " harvested a farm plot."
-                    );
-
-                    return true;
-                }
+                Debug.Log($"{name} harvested a farm plot.");
+                return true;
             }
 
             if (!plot.IsPlanted)
@@ -441,256 +336,149 @@ public class ZombieWorker : MonoBehaviour
                 List<FarmCropRecipe> recipes =
                     plot.GetAvailableCropRecipes();
 
-                if (recipes.Count > 0)
+                if (recipes.Count > 0 &&
+                    plot.TryPlant(recipes[0], resourceManager))
                 {
-                    if (plot.TryPlant(
-                        recipes[0],
-                        resourceManager
-                    ))
-                    {
-                        Debug.Log(
-                            gameObject.name +
-                            " planted " +
-                            recipes[0].cropName +
-                            "."
-                        );
-
-                        return true;
-                    }
+                    Debug.Log($"{name} planted {recipes[0].cropName}.");
+                    return true;
                 }
             }
         }
 
-        Debug.Log(
-            gameObject.name +
-            " could not find a farming task."
-        );
-
+        Debug.Log($"{name} could not find a farming task.");
         return false;
-    }
-
-    public bool RetrieveStoredItems(
-        HotbarManager playerHotbar
-    )
-    {
-        if (playerHotbar == null)
-        {
-            Debug.LogError(
-                "ZombieWorker could not find the player's HotbarManager."
-            );
-
-            return false;
-        }
-
-        if (storedItems.Count == 0)
-        {
-            Debug.Log(
-                gameObject.name +
-                " has no stored items."
-            );
-
-            return false;
-        }
-
-        PlaceableInventoryManager placeableInventory =
-            FindAnyObjectByType<
-                PlaceableInventoryManager
-            >();
-
-        List<HotbarItem> retrievedItems =
-            new List<HotbarItem>();
-
-        foreach (HotbarItem item in storedItems)
-        {
-            if (item is PlaceableItem placeableItem)
-            {
-                if (placeableInventory == null)
-                {
-                    Debug.LogError(
-                        "PlaceableInventoryManager was not found."
-                    );
-
-                    continue;
-                }
-
-                placeableInventory.addQuantity(
-                    placeableItem,
-                    1
-                );
-
-                retrievedItems.Add(item);
-            }
-            else
-            {
-                if (!HasEmptyHotbarSlot(playerHotbar))
-                {
-                    Debug.LogWarning(
-                        "The player's hotbar is full."
-                    );
-
-                    break;
-                }
-
-                playerHotbar.addItemInNextAvailableSlot(
-                    item
-                );
-
-                retrievedItems.Add(item);
-            }
-        }
-
-        foreach (HotbarItem item in retrievedItems)
-        {
-            storedItems.Remove(item);
-        }
-
-        Debug.Log(
-            "Player retrieved " +
-            retrievedItems.Count +
-            " item(s) from " +
-            gameObject.name
-        );
-
-        if (storedItems.Count == 0)
-        {
-            StopWorking();
-        }
-
-        return retrievedItems.Count > 0;
-    }
-
-    private bool HasEmptyHotbarSlot(
-        HotbarManager playerHotbar
-    )
-    {
-        foreach (
-            HotbarItem item
-            in playerHotbar.hotbarItems
-        )
-        {
-            if (item == null)
-                return true;
-        }
-
-        return false;
-    }
-
-    private FarmPlot FindClosestFarmPlot()
-    {
-        GameObject[] plotObjects =
-            GameObject.FindGameObjectsWithTag(
-                farmPlotTag
-            );
-
-        FarmPlot closestPlot = null;
-        float closestDistance = Mathf.Infinity;
-
-        foreach (GameObject plotObject in plotObjects)
-        {
-            FarmPlot plot =
-                plotObject.GetComponentInParent<FarmPlot>();
-
-            if (plot == null)
-                continue;
-
-            float distance =
-                Vector2.Distance(
-                    transform.position,
-                    plot.transform.position
-                );
-
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestPlot = plot;
-            }
-        }
-
-        return closestPlot;
-    }
-
-    private Transform FindStation(string tag)
-    {
-        GameObject[] stations =
-            GameObject.FindGameObjectsWithTag(tag);
-
-        if (stations.Length == 0)
-        {
-            Debug.LogWarning(
-                "No station with tag '" +
-                tag +
-                "' was found."
-            );
-
-            return null;
-        }
-
-        Transform closestStation = null;
-        float closestDistance = Mathf.Infinity;
-
-        foreach (GameObject station in stations)
-        {
-            float distance =
-                Vector2.Distance(
-                    transform.position,
-                    station.transform.position
-                );
-
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestStation = station.transform;
-            }
-        }
-
-        return closestStation;
     }
 
     private bool TryFindWorkTarget()
     {
         workTarget = null;
         targetFarmPlot = null;
+        workArea = null;
 
         if (currentTask == WorkerTask.Crafting)
+            workTarget = FindClosestObject(craftingStationTag);
+
+        if (currentTask == WorkerTask.Cooking)
+            workTarget = FindClosestObject(cookingStationTag);
+
+        if (currentTask == WorkerTask.Farming)
         {
-            workTarget =
-                FindStation(craftingStationTag);
-        }
-        else if (currentTask == WorkerTask.Cooking)
-        {
-            workTarget =
-                FindStation(cookingStationTag);
-        }
-        else if (currentTask == WorkerTask.Farming)
-        {
-            targetFarmPlot =
-                FindClosestFarmPlot();
+            targetFarmPlot = FindClosestFarmPlot();
 
             if (targetFarmPlot != null)
-            {
-                workTarget =
-                    targetFarmPlot.transform;
-            }
+                workTarget = targetFarmPlot.transform;
         }
 
         if (workTarget == null)
         {
-            Debug.Log(
-                gameObject.name +
-                " is still looking for a " +
-                currentTask +
-                " location."
-            );
-
+            Debug.Log($"{name} could not find a {currentTask} location.");
             return false;
         }
 
-        Debug.Log(
-            gameObject.name +
-            " found work target: " +
-            workTarget.name
-        );
-
+        Debug.Log($"{name} found work target: {workTarget.name}");
         return true;
+    }
+
+    private Transform FindClosestObject(string tag)
+    {
+        GameObject[] objects =
+            GameObject.FindGameObjectsWithTag(tag);
+
+        Transform closest = null;
+        float closestDistance = Mathf.Infinity;
+
+        foreach (GameObject obj in objects)
+        {
+            float distance =
+                Vector2.Distance(
+                    transform.position,
+                    obj.transform.position
+                );
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closest = obj.transform;
+
+                workArea =
+                    obj.GetComponentInChildren<Collider2D>();
+            }
+        }
+
+        return closest;
+    }
+
+    private FarmPlot FindClosestFarmPlot()
+    {
+        GameObject[] objects =
+            GameObject.FindGameObjectsWithTag(farmPlotTag);
+
+        FarmPlot closest = null;
+        float distance = Mathf.Infinity;
+
+        foreach (GameObject obj in objects)
+        {
+            FarmPlot plot = obj.GetComponentInParent<FarmPlot>();
+
+            if (plot == null)
+                continue;
+
+            float currentDistance =
+                Vector2.Distance(transform.position, plot.transform.position);
+
+            if (currentDistance < distance)
+            {
+                distance = currentDistance;
+                closest = plot;
+            }
+        }
+
+        return closest;
+    }
+
+    public bool RetrieveStoredItems(HotbarManager playerHotbar)
+    {
+        if (playerHotbar == null || storedItems.Count == 0)
+            return false;
+
+        PlaceableInventoryManager placeableInventory =
+            FindAnyObjectByType<PlaceableInventoryManager>();
+
+        List<HotbarItem> retrieved = new();
+
+        foreach (HotbarItem item in storedItems)
+        {
+            if (item is PlaceableItem placeable)
+            {
+                if (placeableInventory == null)
+                    continue;
+
+                placeableInventory.addQuantity(placeable, 1);
+                retrieved.Add(item);
+            }
+            else if (HasEmptyHotbarSlot(playerHotbar))
+            {
+                playerHotbar.addItemInNextAvailableSlot(item);
+                retrieved.Add(item);
+            }
+        }
+
+        foreach (HotbarItem item in retrieved)
+            storedItems.Remove(item);
+
+        if (storedItems.Count == 0)
+            StopWorking();
+
+        Debug.Log($"Player retrieved {retrieved.Count} item(s) from {name}.");
+        return retrieved.Count > 0;
+    }
+
+    private bool HasEmptyHotbarSlot(HotbarManager hotbar)
+    {
+        foreach (HotbarItem item in hotbar.hotbarItems)
+            if (item == null)
+                return true;
+
+        return false;
     }
 }
