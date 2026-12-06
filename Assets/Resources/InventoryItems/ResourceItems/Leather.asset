@@ -15,6 +15,6 @@ MonoBehaviour:
   itemName: Leather
   icon: {fileID: 21300000, guid: c9deb29022573f04f8185d2cd6fff7ba, type: 3}
   description: test
-  quantity: 1
+  quantity: 0
   row: 0
   column: 3
