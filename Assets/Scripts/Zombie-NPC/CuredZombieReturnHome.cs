@@ -1,498 +1,476 @@
-/***************************************************************
-*file: CuredZombieDialogue.cs
-*author: T. Hoang
-*class: CS 4700 – Game Development
-*assignment: Undead Homestead
-*date last modified: 12/6/2026
-*
-*purpose: This program manages dialogue with cured zombie workers.
-*It allows the player to assign crafting, cooking, and farming tasks,
-*retrieve stored items, navigate dialogue options, and lock player
-*movement while the dialogue window is open.
-*
-****************************************************************/
-
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.EventSystems;
-using TMPro;
+using UnityEngine.SceneManagement;
 
-public class CuredZombieDialogue : MonoBehaviour
+public class CuredZombieReturnHome : MonoBehaviour
 {
-    [Header("Dialogue UI")]
-    [SerializeField] private GameObject dialoguePanel;
-    [SerializeField] private TMP_Text dialogueText;
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed = 2f;
+    [SerializeField] private float arrivalDistance = 0.15f;
+    [SerializeField] private float houseEntryDistance = 0.7f;
 
-    [Header("Task Buttons")]
-    [SerializeField] private Button craftingButton;
-    [SerializeField] private Button cookingButton;
-    [SerializeField] private Button farmingButton;
+    [Header("Scene Return")]
+    [SerializeField] private string homeExitTag = "HomeBaseExit";
+    [SerializeField] private string baseSpawnID = "BaseEntrance";
+    [SerializeField] private string homeBasePointTag = "HomeBasePoint";
 
-    [Header("Storage Button")]
-    [SerializeField] private Button retrieveButton;
+    [Header("House Return")]
+    [SerializeField] private string homeBaseSceneName = "BaseScene";
 
-    [Header("Interaction")]
-    [SerializeField] private KeyCode interactionKey = KeyCode.E;
+    private Rigidbody2D rb;
 
-    private ZombieWorker worker;
-    private CuredZombieReturnHome returnHome;
-    private MonoBehaviour playerMovement;
+    private Transform exitTarget;
+    private Collider2D exitCollider;
+    private Transform homeBaseTarget;
+    private Transform houseTarget;
+    private Transform[] houseWaypoints;
 
-    private readonly List<Button> options =
-        new List<Button>();
+    private int waypointIndex;
 
-    private int selectedOption;
-    private bool playerNearby;
-    private bool dialogueOpen;
+    private bool returningToBase;
+    private bool walkingToBase;
+    private ZombieHouse assignedHouse;
+    private bool returningToHouse;
+    private bool insideHouse;
+    private bool waitingForBaseScene;
 
-    //function: Start
-    //purpose: this function finds the zombie worker and return-home components,
-    //connects the dialogue buttons, and hides the dialogue panel when the game begins
-    private void Start()
+    public bool IsReturningHome => returningToBase;
+
+    public bool IsReturningToHouse => returningToHouse;
+
+    public bool IsInsideHouse => insideHouse;
+
+    public bool HasArrivedHome
     {
-        worker =
-            GetComponentInParent<ZombieWorker>();
-
-        returnHome =
-            GetComponentInParent<CuredZombieReturnHome>();
-
-        if (worker == null)
+        get
         {
-            Debug.LogError(
-                "CuredZombieDialogue could not find ZombieWorker in its parent."
-            );
+            return !returningToBase &&
+                !walkingToBase &&
+                !returningToHouse &&
+                !insideHouse;
         }
-        else
-        {
-            Debug.Log(
-                "CuredZombieDialogue found ZombieWorker."
-            );
-        }
-
-        if (returnHome == null)
-        {
-            Debug.LogError(
-                "CuredZombieReturnHome was not found."
-            );
-        }
-
-        craftingButton.onClick.AddListener(
-            ChooseCrafting
-        );
-
-        cookingButton.onClick.AddListener(
-            ChooseCooking
-        );
-
-        farmingButton.onClick.AddListener(
-            ChooseFarming
-        );
-
-        if (retrieveButton != null)
-        {
-            retrieveButton.onClick.AddListener(
-                RetrieveItems
-            );
-        }
-
-        dialoguePanel.SetActive(false);
     }
 
-    //function: Update
-    //purpose: this function checks for player interaction and handles dialogue input,
-    //including opening, closing, navigating, and selecting dialogue options
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
+
     private void Update()
     {
-        if (!CanTalk())
+        if (SceneManager.GetActiveScene().name != homeBaseSceneName)
+            return;
+
+        DayNightCycle cycle =
+            FindAnyObjectByType<DayNightCycle>();
+
+        if (cycle == null)
+            return;
+
+        if (cycle.IsNight &&
+            !returningToHouse &&
+            !insideHouse &&
+            !returningToBase &&
+            !walkingToBase)
         {
+            ReturnToHouse();
+        }
+        else if (!cycle.IsNight && insideHouse)
+        {
+            LeaveHouse();
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (returningToBase && exitCollider != null)
+        {
+            Vector2 colliderPoint =
+                exitCollider.ClosestPoint(transform.position);
+
+            MoveToward(colliderPoint);
             return;
         }
 
-        if (!playerNearby)
+        if (walkingToBase && homeBaseTarget != null)
         {
-            return;
-        }
+            MoveToward(homeBaseTarget);
 
-        if (!dialogueOpen &&
-            Input.GetKeyDown(interactionKey))
-        {
-            OpenDialogue();
-            return;
-        }
-
-        if (!dialogueOpen)
-        {
-            return;
-        }
-
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            MoveSelection(-1);
-        }
-
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-            MoveSelection(1);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Return) ||
-            Input.GetKeyDown(KeyCode.KeypadEnter))
-        {
-            if (options.Count > 0)
+            if (Reached(homeBaseTarget))
             {
-                options[selectedOption]
-                    .onClick
-                    .Invoke();
+                walkingToBase = false;
+
+                if (rb != null)
+                {
+                    rb.linearVelocity = Vector2.zero;
+                    rb.angularVelocity = 0f;
+                }
+
+                Debug.Log(
+                    $"{name} reached HomeBasePoint and is waiting."
+                );
             }
-        }
 
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            CloseDialogue();
-        }
-    }
-
-    //function: OnTriggerEnter2D
-    //purpose: this function detects when the player enters the zombie's interaction area
-    private void OnTriggerEnter2D(
-        Collider2D other
-    )
-    {
-        if (other.transform.root.CompareTag("Player"))
-        {
-            playerNearby = true;
-        }
-    }
-
-    //function: OnTriggerExit2D
-    //purpose: this function detects when the player leaves the interaction area and closes
-    //the dialogue if it is currently open
-    private void OnTriggerExit2D(
-        Collider2D other
-    )
-    {
-        if (other.transform.root.CompareTag("Player"))
-        {
-            playerNearby = false;
-
-            if (dialogueOpen)
-            {
-                CloseDialogue();
-            }
-        }
-    }
-
-    //function: CanTalk
-    //purpose: this function returns true when the cured zombie has arrived at the home base
-    private bool CanTalk()
-    {
-        return returnHome != null &&
-            returnHome.HasArrivedHome;
-    }
-
-    //function: OpenDialogue
-    //purpose: this function opens the dialogue panel, displays the correct message,
-    //builds the available task options, and disables player movement
-    private void OpenDialogue()
-    {
-        if (!CanTalk())
-        {
             return;
         }
 
-        dialogueOpen = true;
-        selectedOption = 0;
-
-        dialoguePanel.SetActive(true);
-
-        BuildAvailableOptions();
-
-        if (worker != null &&
-            worker.HasStoredItems)
-        {
-            dialogueText.text =
-                "I have finished some work.\n" +
-                "What would you like to do?";
-        }
-        else
-        {
-            dialogueText.text =
-                "I want to help around the base.\n" +
-                "What should I do?";
-        }
-
-        LockPlayerMovement();
-        HighlightSelectedOption();
+        if (returningToHouse)
+            MoveAlongHouseRoute();
     }
 
-    //function: BuildAvailableOptions
-    //purpose: this function clears and rebuilds the list of dialogue options available to the player
-    private void BuildAvailableOptions()
+    public void beginReturnHome()
     {
-        options.Clear();
-
-        AddOption(craftingButton);
-        AddOption(cookingButton);
-        AddOption(farmingButton);
-
-        if (retrieveButton != null)
-        {
-            bool canRetrieve =
-                worker != null &&
-                worker.HasStoredItems;
-
-            retrieveButton.gameObject.SetActive(
-                canRetrieve
-            );
-
-            if (canRetrieve)
-            {
-                AddOption(retrieveButton);
-            }
-        }
-    }
-
-    //function: AddOption
-    //purpose: this function adds an active dialogue button to the list of available options
-    private void AddOption(Button button)
-    {
-        if (button != null &&
-            button.gameObject.activeSelf)
-        {
-            options.Add(button);
-        }
-    }
-
-    //function: MoveSelection
-    //purpose: this function moves the player's current dialogue selection up or down through the available options
-    private void MoveSelection(int direction)
-    {
-        if (options.Count == 0)
-        {
+        if (returningToBase)
             return;
-        }
 
-        selectedOption += direction;
+        returningToBase = true;
 
-        if (selectedOption < 0)
-        {
-            selectedOption =
-                options.Count - 1;
-        }
+        DontDestroyOnLoad(gameObject);
 
-        if (selectedOption >= options.Count)
-        {
-            selectedOption = 0;
-        }
+        ZombieFollow follow =
+            GetComponent<ZombieFollow>();
 
-        HighlightSelectedOption();
-    }
+        if (follow != null)
+            follow.enabled = false;
 
-    //function: HighlightSelectedOption
-    //purpose: this function highlights the currently selected dialogue button
-    private void HighlightSelectedOption()
-    {
-        if (options.Count == 0)
-        {
-            return;
-        }
+        ZombieAttack attack =
+            GetComponent<ZombieAttack>();
 
-        EventSystem.current.SetSelectedGameObject(
-            options[selectedOption].gameObject
-        );
-    }
+        if (attack != null)
+            attack.enabled = false;
 
-    //function: ChooseCrafting
-    //purpose: this function assigns the crafting task to the zombie worker and displays a confirmation message
-    private void ChooseCrafting()
-    {
-        Debug.Log(
-            "Crafting dialogue option selected."
-        );
+        GameObject exit =
+            GameObject.FindGameObjectWithTag(homeExitTag);
 
-        if (worker == null)
-        {
-            return;
-        }
-
-        worker.SetTask(
-            ZombieWorker.WorkerTask.Crafting
-        );
-
-        ShowMessage(
-            "I will help with crafting!"
-        );
-    }
-
-    //function: ChooseCooking
-    //purpose: this function assigns the cooking task to the zombie worker and displays a confirmation message
-    private void ChooseCooking()
-    {
-        Debug.Log(
-            "Cooking dialogue option selected."
-        );
-
-        if (worker == null)
-        {
-            return;
-        }
-
-        worker.SetTask(
-            ZombieWorker.WorkerTask.Cooking
-        );
-
-        ShowMessage(
-            "I will help with cooking!"
-        );
-    }
-
-    //function: ChooseFarming
-    //purpose: this function assigns the farming task to the zombie worker and displays a confirmation message
-    private void ChooseFarming()
-    {
-        Debug.Log(
-            "Farming dialogue option selected."
-        );
-
-        if (worker == null)
-        {
-            return;
-        }
-
-        worker.SetTask(
-            ZombieWorker.WorkerTask.Farming
-        );
-
-        ShowMessage(
-            "I will help with farming!"
-        );
-    }
-
-    //function: RetrieveItems
-    //purpose: this function finds the player's hotbar and attempts to retrieve the zombie worker's stored items
-    private void RetrieveItems()
-    {
-        if (worker == null)
-        {
-            return;
-        }
-
-        GameObject player =
-            GameObject.FindGameObjectWithTag(
-                "Player"
-            );
-
-        if (player == null)
+        if (exit == null)
         {
             Debug.LogError(
-                "Player could not be found."
+                $"No object tagged '{homeExitTag}' was found."
+            );
+
+            returningToBase = false;
+            return;
+        }
+
+        exitTarget = exit.transform;
+        exitCollider = exit.GetComponent<Collider2D>();
+
+        Debug.Log(
+            $"{name} is returning to the home base."
+        );
+    }
+
+    public void prepareForHomeBase()
+    {
+        if (waitingForBaseScene)
+            return;
+
+        waitingForBaseScene = true;
+        SceneManager.sceneLoaded += PlaceAtHomeBase;
+    }
+
+    private void PlaceAtHomeBase(
+        Scene scene,
+        LoadSceneMode mode
+    )
+    {
+        SceneManager.sceneLoaded -= PlaceAtHomeBase;
+        waitingForBaseScene = false;
+
+        SceneSpawnPoint[] spawnPoints =
+            FindObjectsByType<SceneSpawnPoint>(
+                FindObjectsSortMode.None
+            );
+
+        SceneSpawnPoint matchingSpawn = null;
+
+        foreach (SceneSpawnPoint point in spawnPoints)
+        {
+            if (point.SpawnID == baseSpawnID)
+            {
+                matchingSpawn = point;
+                break;
+            }
+        }
+
+        if (matchingSpawn == null)
+        {
+            Debug.LogError(
+                $"No spawn point with ID '{baseSpawnID}' was found."
             );
 
             return;
         }
 
-        HotbarManager hotbar =
-            player.GetComponentInChildren<HotbarManager>();
+        GameObject basePoint =
+            GameObject.FindGameObjectWithTag(homeBasePointTag);
 
-        bool retrieved =
-            worker.RetrieveStoredItems(hotbar);
-
-        if (retrieved)
+        if (basePoint == null)
         {
-            ShowMessage(
-                "Here are the items I made."
+            Debug.LogError(
+                $"No object tagged '{homeBasePointTag}' was found."
             );
+
+            return;
         }
+
+        SceneManager.MoveGameObjectToScene(gameObject, scene);
+
+        Vector3 position =
+            matchingSpawn.transform.position;
+
+        transform.position = position;
+
+        if (rb != null)
+        {
+            rb.position = position;
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+        }
+
+        AssignHouse();
+        if (assignedHouse == null)
+            return;
+
+        exitTarget = null;
+        exitCollider = null;
+        returningToBase = false;
+        walkingToBase = true;
+        homeBaseTarget = basePoint.transform;
+
+        Debug.Log(
+            $"{name} spawned at {baseSpawnID} and is walking to base."
+        );
+    }
+
+    public void ReturnToHouse()
+    {
+        if (SceneManager.GetActiveScene().name != homeBaseSceneName)
+            return;
+
+        if (assignedHouse == null ||
+            returningToHouse ||
+            insideHouse)
+        {
+            return;
+        }
+
+        if (assignedHouse.HomePoint == null ||
+            assignedHouse.Waypoints == null)
+        {
+            Debug.LogError(
+                $"{assignedHouse.HouseID} has no home point or waypoints."
+            );
+
+            return;
+        }
+
+        houseTarget = assignedHouse.HomePoint;
+        houseWaypoints = assignedHouse.Waypoints;
+        waypointIndex = 0;
+        returningToHouse = true;
+
+        Debug.Log(
+            $"{name} is returning to house " +
+            $"{assignedHouse.HouseID}."
+        );
+    }
+
+
+    private void MoveAlongHouseRoute()
+    {
+        bool atHouse =
+            waypointIndex >= houseWaypoints.Length;
+
+        Transform target =
+            atHouse
+                ? houseTarget
+                : houseWaypoints[waypointIndex];
+
+        if (target == null)
+            return;
+
+        if (atHouse)
+        {
+            float distance = Vector2.Distance(
+                rb != null
+                    ? rb.position
+                    : (Vector2)transform.position,
+                houseTarget.position
+            );
+
+            if (distance <= houseEntryDistance)
+            {
+                EnterHouse();
+                return;
+            }
+
+            MoveToward(houseTarget);
+            return;
+        }
+
+        MoveToward(target);
+
+        if (Reached(target))
+            waypointIndex++;
+    }
+
+    private void MoveToward(Transform target)
+    {
+        MoveToward(target.position);
+    }
+
+    private void MoveToward(Vector2 targetPosition)
+    {
+        Vector2 position = Vector2.MoveTowards(
+            rb != null
+                ? rb.position
+                : (Vector2)transform.position,
+            targetPosition,
+            moveSpeed * Time.fixedDeltaTime
+        );
+
+        if (rb != null)
+            rb.MovePosition(position);
         else
-        {
-            ShowMessage(
-                "I could not give you the items."
+            transform.position = position;
+    }
+
+    private bool Reached(Transform target)
+    {
+        return Vector2.Distance(
+            transform.position,
+            target.position
+        ) <= arrivalDistance;
+    }
+
+    private void AssignHouse()
+    {
+        ZombieHouse[] houses =
+            FindObjectsByType<ZombieHouse>(
+                FindObjectsSortMode.None
             );
+
+        ZombieHouse closestHouse = null;
+        float closestDistance = Mathf.Infinity;
+
+        foreach (ZombieHouse house in houses)
+        {
+            if (house.IsOccupied)
+                continue;
+
+            float distance =
+                Vector2.Distance(
+                    transform.position,
+                    house.transform.position
+                );
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestHouse = house;
+            }
         }
-    }
 
-    //function: ShowMessage
-    //purpose: this function displays a temporary dialogue message and schedules the dialogue to close
-    private void ShowMessage(string message)
-    {
-        dialogueText.text = message;
-
-        options.Clear();
-
-        Invoke(
-            nameof(CloseDialogue),
-            1.5f
-        );
-    }
-
-    //function: LockPlayerMovement
-    //purpose: this function finds the player's movement component and disables it while dialogue is open
-    private void LockPlayerMovement()
-    {
-        GameObject player =
-            GameObject.FindGameObjectWithTag(
-                "Player"
+        if (closestHouse == null)
+        {
+            Debug.LogWarning(
+                "No available zombie houses were found."
             );
 
-        if (player == null)
-        {
             return;
         }
 
-        playerMovement =
-            player.GetComponent("PlayerMovement")
-            as MonoBehaviour;
+        assignedHouse = closestHouse;
+        assignedHouse.AssignZombie();
 
-        if (playerMovement != null)
-        {
-            playerMovement.enabled = false;
-        }
+        Debug.Log(
+            $"{name} was assigned to {assignedHouse.HouseID}."
+        );
     }
 
-    //function: UnlockPlayerMovement
-    //purpose: this function re-enables the player's movement component after dialogue closes
-    private void UnlockPlayerMovement()
+    private void EnterHouse()
     {
-        if (playerMovement != null)
+        returningToHouse = false;
+        insideHouse = true;
+
+        foreach (
+            SpriteRenderer renderer
+            in GetComponentsInChildren<SpriteRenderer>(true)
+        )
         {
-            playerMovement.enabled = true;
-            playerMovement = null;
+            renderer.enabled = false;
         }
+
+        foreach (
+            Collider2D collider
+            in GetComponentsInChildren<Collider2D>(true)
+        )
+        {
+            collider.enabled = false;
+        }
+
+        Debug.Log($"{name} entered the house.");
     }
 
-    //function: CloseDialogue
-    //purpose: this function closes the dialogue panel, restores player movement,
-    //and clears the selected UI object
-    private void CloseDialogue()
+    private void LeaveHouse()
     {
-        CancelInvoke(
-            nameof(CloseDialogue)
+        if (assignedHouse == null ||
+            assignedHouse.ExitPoint == null)
+        {
+            Debug.LogError(
+                "Assigned house has no ExitPoint."
+            );
+
+            return;
+        }
+
+        Vector2 exitPosition =
+            assignedHouse.ExitPoint.position;
+
+        // Move while the zombie collider is still disabled.
+        transform.position = exitPosition;
+
+        if (rb != null)
+        {
+            rb.position = exitPosition;
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+            rb.WakeUp();
+        }
+
+        foreach (
+            SpriteRenderer renderer
+            in GetComponentsInChildren<SpriteRenderer>(true)
+        )
+        {
+            renderer.enabled = true;
+        }
+
+        foreach (
+            Collider2D collider
+            in GetComponentsInChildren<Collider2D>(true)
+        )
+        {
+            collider.enabled = true;
+        }
+
+        insideHouse = false;
+
+        Debug.Log(
+            $"{name} left {assignedHouse.HouseID}."
         );
 
-        dialogueOpen = false;
+        ZombieWorker worker =
+            GetComponent<ZombieWorker>();
 
-        if (dialoguePanel != null)
+        if (worker != null)
         {
-            dialoguePanel.SetActive(false);
-        }
-
-        UnlockPlayerMovement();
-
-        if (EventSystem.current != null)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
+            worker.ResumeWorkAfterLeavingHouse();
         }
     }
 
-    //function: OnDestroy
-    //purpose: this function cancels pending dialogue closing calls and restores player movement when the object is destroyed
     private void OnDestroy()
     {
-        CancelInvoke(
-            nameof(CloseDialogue)
-        );
-
-        UnlockPlayerMovement();
+        SceneManager.sceneLoaded -= PlaceAtHomeBase;
     }
 }

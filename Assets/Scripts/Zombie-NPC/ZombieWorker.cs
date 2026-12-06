@@ -1,3 +1,16 @@
+/***************************************************************
+*file: ZombieWorker.cs
+*author: T. Hoang
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program controls the behavior of cured zombie
+*workers. It assigns worker tasks, moves workers to stations or
+*farm plots, performs assigned jobs, stores completed items, and
+*returns workers home when their storage is full.
+*
+****************************************************************/
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -42,6 +55,7 @@ public class ZombieWorker : MonoBehaviour
 
     private CuredZombieReturnHome returnHome;
 
+    
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
