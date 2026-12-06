@@ -3634,7 +3634,7 @@ GameObject:
   - component: {fileID: 1665410854}
   m_Layer: 0
   m_Name: Ground
-  m_TagString: Untagged
+  m_TagString: CameraMap
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
