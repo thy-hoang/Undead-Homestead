@@ -218,25 +218,8 @@ public class CuredZombieDialogue : MonoBehaviour
         if (button != null &&
             button.gameObject.activeSelf)
         {
-            SetDialogueButtonColors(button);
             options.Add(button);
         }
-    }
-
-    private void SetDialogueButtonColors(Button button)
-    {
-        ColorBlock colors = button.colors;
-
-        colors.normalColor = Color.white;
-        Color skyAqua = new Color32(37, 197, 233, 255);
-
-        colors.highlightedColor = skyAqua;
-        colors.selectedColor = skyAqua;
-        colors.pressedColor = new Color32(25, 160, 200, 255);
-        colors.disabledColor = Color.gray;
-        colors.colorMultiplier = 1f;
-
-        button.colors = colors;
     }
 
     private void MoveSelection(int direction)

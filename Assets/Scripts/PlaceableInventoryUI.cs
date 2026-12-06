@@ -1,12 +1,9 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlaceableInventoryUI : MonoBehaviour
 {
     [SerializeField] private BaseEditMode editMode;
     [SerializeField] private GameObject inventoryPanel;
-    [SerializeField] private ScrollRect scrollView;
 
     private void Awake()
     {
@@ -36,19 +33,5 @@ public class PlaceableInventoryUI : MonoBehaviour
     {
         if (inventoryPanel != null)
             inventoryPanel.SetActive(editing);
-
-        if (editing && scrollView != null)
-            StartCoroutine(ResetScrollPosition());
-    }
-
-    private IEnumerator ResetScrollPosition()
-    {
-        yield return null;
-
-        Canvas.ForceUpdateCanvases();
-
-        scrollView.StopMovement();
-        scrollView.verticalNormalizedPosition = 1f;
-        scrollView.horizontalNormalizedPosition = 0f;
     }
 }
