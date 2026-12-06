@@ -11349,7 +11349,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5968509786089811907, guid: 923b8d3d35001ad40a29281ad0b4ca0a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8526455996691012339, guid: 923b8d3d35001ad40a29281ad0b4ca0a, type: 3}
       propertyPath: dayZombiesPerMinute

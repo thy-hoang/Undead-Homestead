@@ -5657,6 +5657,8 @@ MonoBehaviour:
   dropRadius: 0.25
   rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
   hitVolume: 1
+  flashEffect: {fileID: 0}
+  objectShaker: {fileID: 0}
 --- !u!61 &162965987
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6237,6 +6239,8 @@ MonoBehaviour:
   dropRadius: 0.25
   rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
   hitVolume: 1
+  flashEffect: {fileID: 0}
+  objectShaker: {fileID: 0}
 --- !u!1 &490519395
 GameObject:
   m_ObjectHideFlags: 0
@@ -7364,6 +7368,8 @@ MonoBehaviour:
   dropRadius: 0.25
   rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
   hitVolume: 1
+  flashEffect: {fileID: 0}
+  objectShaker: {fileID: 0}
 --- !u!61 &883943373
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8354,6 +8360,8 @@ MonoBehaviour:
   dropRadius: 0.25
   rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
   hitVolume: 1
+  flashEffect: {fileID: 0}
+  objectShaker: {fileID: 0}
 --- !u!61 &1428810024
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8451,6 +8459,10 @@ PrefabInstance:
     - target: {fileID: 5968509786089811907, guid: 923b8d3d35001ad40a29281ad0b4ca0a, type: 3}
       propertyPath: m_Name
       value: ZombieSpawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 5968509786089811907, guid: 923b8d3d35001ad40a29281ad0b4ca0a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8615,6 +8627,8 @@ MonoBehaviour:
   dropRadius: 0.25
   rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
   hitVolume: 1
+  flashEffect: {fileID: 0}
+  objectShaker: {fileID: 0}
 --- !u!1001 &1795775798
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9089,6 +9103,8 @@ MonoBehaviour:
   dropRadius: 0.25
   rockHitSound: {fileID: 8300000, guid: 6b53920798c05f44aa06b35ea764188f, type: 3}
   hitVolume: 1
+  flashEffect: {fileID: 0}
+  objectShaker: {fileID: 0}
 --- !u!61 &1918611249
 BoxCollider2D:
   m_ObjectHideFlags: 0
