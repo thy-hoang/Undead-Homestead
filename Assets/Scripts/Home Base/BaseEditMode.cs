@@ -1,3 +1,15 @@
+/***************************************************************
+*file: BaseEditMode.cs
+*author: Zoey Yung
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script manages the edit mode for the base building 
+* feature in the game. It handles toggling between edit mode 
+* and normal gameplay, enabling/disabling relevant components, 
+* and adjusting camera settings accordingly.
+****************************************************************/
 using UnityEngine;
 
 public class BaseEditMode : MonoBehaviour
@@ -17,6 +29,8 @@ public class BaseEditMode : MonoBehaviour
 
     public event System.Action<bool> EditModeChanged;
 
+    //function: Awake
+    //purpose: This function is called when the script instance is loaded
     private void Awake()
     {
         editMode = false;
@@ -32,21 +46,27 @@ public class BaseEditMode : MonoBehaviour
         }
     }
 
+    //function: Start
+    //purpose: This function is called before the first frame update
     private void Start()
     {
-        ApplyEditModeState(false);
+        applyEditModeState(false);
     }
 
-    public void ToggleEditMode()
+    //function: toggleEditMode
+    //purpose: This function toggles the edit mode state and applies the corresponding changes
+    public void toggleEditMode()
     {
         editMode = !editMode;
 
-        ApplyEditModeState(editMode);
+        applyEditModeState(editMode);
 
         EditModeChanged?.Invoke(editMode);
     }
 
-    private void ApplyEditModeState(bool editing)
+    //function: applyEditModeState
+    //purpose: This function applies the edit mode state to the relevant components
+    private void applyEditModeState(bool editing)
     {
         if (gridOverlay != null)
         {
@@ -77,11 +97,13 @@ public class BaseEditMode : MonoBehaviour
 
         if (!editing)
         {
-            ResetAllPlaceableObjects();
+            resetAllPlaceableObjects();
         }
     }
 
-    private void ResetAllPlaceableObjects()
+    // function: resetAllPlaceableObjects
+    // purpose: This function resets the edit state of all placeable objects in the scene
+    private void resetAllPlaceableObjects()
     {
         PlaceableObjectMover[] movers =
             FindObjectsByType<PlaceableObjectMover>();

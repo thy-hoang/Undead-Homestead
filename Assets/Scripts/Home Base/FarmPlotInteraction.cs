@@ -1,3 +1,15 @@
+/***************************************************************
+*file: FarmPlotInteraction.cs
+*author: Zoey Yung
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles player interactions with farm plots 
+in the game. It detects when the player is near a farm plot, displays 
+appropriate prompts for planting or harvesting, and manages the seed 
+selection menu for planting crops.
+****************************************************************/
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
@@ -22,6 +34,8 @@ public class FarmPlotInteraction : MonoBehaviour
     private List<FarmCropRecipe> availableRecipes =
         new List<FarmCropRecipe>();
 
+    //function: Awake
+    //purpose: This function is called when the script instance is loaded
     private void Awake()
     {
         if (resourceManager == null)
@@ -31,9 +45,11 @@ public class FarmPlotInteraction : MonoBehaviour
         }
     }
 
+    //function: Update
+    //purpose: This function is called every frame
     private void Update()
     {
-        UpdatePrompt();
+        updatePrompt();
 
         bool interactPressed =
             Keyboard.current != null &&
@@ -65,7 +81,9 @@ public class FarmPlotInteraction : MonoBehaviour
         HandleFarmInteraction();
     }
 
-    private void UpdatePrompt()
+    //function: updatePrompt
+    //purpose: This function updates the on-screen prompt based on the player's proximity to a farm plot
+    private void updatePrompt()
     {
         FarmPromptDisplay prompt = FarmPromptDisplay.Instance;
 
@@ -83,7 +101,9 @@ public class FarmPlotInteraction : MonoBehaviour
             prompt.Show(message);
         }
     }
-
+    
+    //function: GetPromptMessage
+    //purpose: This function returns the appropriate prompt message based on the player's proximity to a farm
     // Returns null when pressing E would do nothing
     private string GetPromptMessage()
     {
@@ -102,7 +122,7 @@ public class FarmPlotInteraction : MonoBehaviour
             return harvestMessage;
 
         if (!farmPlot.IsPlanted &&
-            farmPlot.GetAvailableCropRecipes().Count > 0)
+            farmPlot.getAvailableCropRecipes().Count > 0)
         {
             return plantMessage;
         }
@@ -110,6 +130,8 @@ public class FarmPlotInteraction : MonoBehaviour
         return null; // growing, or no seeds
     }
 
+    //function: HandleFarmInteraction
+    //purpose: This function handles the interaction with a farm plot when the player presses the interact button
     private void HandleFarmInteraction()
     {
         FarmPlot farmPlot =
@@ -125,20 +147,22 @@ public class FarmPlotInteraction : MonoBehaviour
         }
 
         // Harvest first if the crop is mature.
-        if (farmPlot.TryHarvest(resourceManager))
+        if (farmPlot.tryHarvest(resourceManager))
             return;
 
         // Otherwise, let the player choose from available seeds.
         OpenSeedMenu(farmPlot);
     }
 
+    //function: OpenSeedMenu
+    //purpose: This function opens the seed selection menu for the given farm plot
     private void OpenSeedMenu(FarmPlot farmPlot)
     {
         // Nothing to plant on a plot that is already growing
         if (farmPlot.IsPlanted)
             return;
 
-        availableRecipes = farmPlot.GetAvailableCropRecipes();
+        availableRecipes = farmPlot.getAvailableCropRecipes();
 
         if (availableRecipes.Count == 0)
         {
@@ -149,20 +173,26 @@ public class FarmPlotInteraction : MonoBehaviour
         menuFarmPlot = farmPlot;
     }
 
+    //function: CloseSeedMenu
+    //purpose: This function closes the seed selection menu
     private void CloseSeedMenu()
     {
         menuFarmPlot = null;
         availableRecipes.Clear();
     }
 
+    //function: SelectSeed
+    //purpose: This function is called when the player selects a seed from the seed selection menu
     private void SelectSeed(FarmCropRecipe recipe)
     {
         if (menuFarmPlot != null)
-            menuFarmPlot.TryPlant(recipe, resourceManager);
+            menuFarmPlot.tryPlant(recipe, resourceManager);
 
         CloseSeedMenu();
     }
 
+    //function: OnGUI
+    //purpose: This function is called for rendering and handling GUI events
     private void OnGUI()
     {
         if (menuFarmPlot == null ||
@@ -187,6 +217,8 @@ public class FarmPlotInteraction : MonoBehaviour
         );
     }
 
+    //function: DrawSeedMenu
+    //purpose: This function draws the seed selection menu GUI
     private void DrawSeedMenu(int windowId)
     {
         GUI.Label(
@@ -213,11 +245,15 @@ public class FarmPlotInteraction : MonoBehaviour
         GUI.DragWindow();
     }
 
+    //function: IsStandingOnFarmPlot
+    //purpose: This function checks if the player is currently standing on a farm plot
     public bool IsStandingOnFarmPlot()
     {
         return FindFarmPlotUnderPlayer() != null;
     }
 
+    //function: FindFarmPlotUnderPlayer
+    //purpose: This function finds the farm plot that the player is currently standing on, if any
     private FarmPlot FindFarmPlotUnderPlayer()
     {
         Collider2D[] colliders =
@@ -238,6 +274,8 @@ public class FarmPlotInteraction : MonoBehaviour
         return null;
     }
 
+    //function: OnDrawGizmosSelected
+    //purpose: This function draws gizmos in the editor to visualize the detection radius
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;

@@ -1,3 +1,12 @@
+/***************************************************************
+*file: HotbarManager.cs
+*author: TJ Vasquez
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: OOP implementation of inventory logic. Manages the hotbar and its items.
+****************************************************************/
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
@@ -15,6 +24,8 @@ public class HotbarManager : MonoBehaviour
 
     public TMPro.TextMeshProUGUI slotText;
 
+    // function: Start
+    // purpose: Initializes the hotbar by populating the childList with the child GameObjects of this GameObject, ensuring that the hotbarItems list has the same number of entries as there are slots in the hotbar, and updating the UI to reflect the current state of the hotbar.
     private void Start()
     {
         childList.Clear();
@@ -45,6 +56,8 @@ public class HotbarManager : MonoBehaviour
         selectSlot(selectedSlotIndex);
     }
 
+    // function: setHotbarItem
+    // purpose: Sets the item in the specified hotbar slot and updates the UI to reflect the change.
     void setHotbarItem(int slotIndex, HotbarItem item)
     {
         if (slotIndex < 0 || slotIndex >= childList.Count)
@@ -60,6 +73,8 @@ public class HotbarManager : MonoBehaviour
         updateSlotUI(slotIndex);
     }
 
+    // function: removeHotbarItem
+    // purpose: Removes the item from the specified hotbar slot and updates the UI to reflect the change.
     void removeHotbarItem(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= childList.Count)
@@ -75,6 +90,8 @@ public class HotbarManager : MonoBehaviour
         updateSlotUI(slotIndex);
     }
 
+    // function: getHotbarItem
+    // purpose: Retrieves the item in the specified hotbar slot.
     HotbarItem getHotbarItem(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= hotbarItems.Count)
@@ -87,6 +104,8 @@ public class HotbarManager : MonoBehaviour
         return item;
     }
 
+    // function: updateSlotUI
+    // purpose: Updates the UI for the specified hotbar slot to reflect the current item in that slot.
     void updateSlotUI(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= childList.Count)
@@ -117,6 +136,8 @@ public class HotbarManager : MonoBehaviour
         }
     }
 
+    // function: Update
+    // purpose: Checks for number key presses to select hotbar slots and updates the selected slot accordingly.
     void Update()
     {
         if (Keyboard.current == null) return;
@@ -137,6 +158,8 @@ public class HotbarManager : MonoBehaviour
         }
     }
 
+    // function: selectSlot
+    // purpose: Selects the specified hotbar slot and updates the UI to reflect the selection.
     void selectSlot(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= childList.Count)
@@ -168,6 +191,8 @@ public class HotbarManager : MonoBehaviour
 
     }
 
+    // function: addItemInNextAvailableSlot
+    // purpose: Adds the specified item to the next available hotbar slot, if one exists.
     public void addItemInNextAvailableSlot(HotbarItem item)
     {
         for (int i = 0; i < hotbarItems.Count; i++)
@@ -182,11 +207,15 @@ public class HotbarManager : MonoBehaviour
         Debug.LogWarning("HotbarManager: No available slot to add the item.");
     }
 
+    // function: getSelectedItem
+    // purpose: Retrieves the item in the currently selected hotbar slot.
     public HotbarItem getSelectedItem() 
     {
         return getHotbarItem(selectedSlotIndex);
     }
 
+    // function: consumeSelectedItem
+    // purpose: Consumes (removes) the item in the currently selected hotbar slot
     public bool consumeSelectedItem()
     {
         if (getHotbarItem(selectedSlotIndex) == null)
@@ -196,6 +225,8 @@ public class HotbarManager : MonoBehaviour
         return true;
     }
 
+    // function: clearHotbar
+    // purpose: Clears all items from the hotbar and updates the UI to reflect the change.
     public void clearHotbar()
     {
         for (int i = 0; i < hotbarItems.Count; i++)

@@ -1,3 +1,15 @@
+/***************************************************************
+*file: BaseGridManager.cs
+*author: Zoey Yung
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script manages the grid system for the base building 
+*feature in the game. It provides functionality to check if a cell 
+*or area is available, occupy or release cells, and convert between 
+*world and grid coordinates.
+****************************************************************/
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,12 +26,16 @@ public class BaseGridManager : MonoBehaviour
     private HashSet<Vector3Int> occupiedCells =
         new HashSet<Vector3Int>();
 
+    //function: Awake
+    //purpose: This function is called when the script instance is loaded
     private void Awake()
     {
         grid = GetComponent<Grid>();
     }
 
-    public bool IsInsideBase(Vector3Int cell)
+    //function: isInsideBase
+    //purpose: This function checks if a given cell is inside the base grid
+    public bool isInsideBase(Vector3Int cell)
     {
         int x = cell.x - bottomLeftCell.x;
         int y = cell.y - bottomLeftCell.y;
@@ -30,26 +46,34 @@ public class BaseGridManager : MonoBehaviour
                y < gridHeight;
     }
 
-    public bool IsCellAvailable(Vector3Int cell)
+    //function: isCellAvailable
+    //purpose: This function checks if a given cell is available (inside the base and not
+    public bool isCellAvailable(Vector3Int cell)
     {
-        return IsInsideBase(cell) &&
+        return isInsideBase(cell) &&
                !occupiedCells.Contains(cell);
     }
 
-    public bool TryOccupyCell(Vector3Int cell)
+    //function: tryOccupyCell
+    //purpose: This function attempts to occupy a given cell if it is available
+    public bool tryOccupyCell(Vector3Int cell)
     {
-        if (!IsCellAvailable(cell))
+        if (!isCellAvailable(cell))
             return false;
 
         occupiedCells.Add(cell);
         return true;
     }
 
-    public void ReleaseCell(Vector3Int cell)
+    //function: releaseCell
+    //purpose: This function releases a given cell, making it available again
+    public void releaseCell(Vector3Int cell)
     {
         occupiedCells.Remove(cell);
     }
 
+    //function: IsAreaInsideBase
+    //purpose: This function checks if a given area is inside the base grid
     public bool IsAreaInsideBase(
         Vector3Int bottomLeft,
         Vector2Int size)
@@ -64,7 +88,7 @@ public class BaseGridManager : MonoBehaviour
                 Vector3Int cell = bottomLeft +
                     new Vector3Int(x, y, 0);
 
-                if (!IsInsideBase(cell))
+                if (!isInsideBase(cell))
                     return false;
             }
         }
@@ -72,6 +96,8 @@ public class BaseGridManager : MonoBehaviour
         return true;
     }
 
+    //function: IsAreaAvailable
+    //purpose: This function checks if a given area is available (inside the base and not occupied)
     public bool IsAreaAvailable(
         Vector3Int bottomLeft,
         Vector2Int size)
@@ -94,7 +120,9 @@ public class BaseGridManager : MonoBehaviour
         return true;
     }
 
-    public bool TryOccupyArea(
+    //function: tryOccupyArea
+    //purpose: This function attempts to occupy a given area if it is available
+    public bool tryOccupyArea(
         Vector3Int bottomLeft,
         Vector2Int size)
     {
@@ -115,7 +143,9 @@ public class BaseGridManager : MonoBehaviour
         return true;
     }
 
-    public void ReleaseArea(
+    //function: releaseArea
+    //purpose: This function releases a given area, making it available again
+    public void releaseArea(
         Vector3Int bottomLeft,
         Vector2Int size)
     {
@@ -131,16 +161,22 @@ public class BaseGridManager : MonoBehaviour
         }
     }
 
+    //function: WorldToCell
+    //purpose: This function converts a world position to a grid cell position
     public Vector3Int WorldToCell(Vector3 worldPosition)
     {
         return grid.WorldToCell(worldPosition);
     }
 
+    //function: CellToWorld
+    //purpose: This function converts a grid cell position to a world position
     public Vector3 CellToWorld(Vector3Int cell)
     {
         return grid.GetCellCenterWorld(cell);
     }
 
+    //function: AreaToWorld
+    //purpose: This function converts a grid area (defined by bottom-left cell and size) to a world position
     public Vector3 AreaToWorld(
         Vector3Int bottomLeft,
         Vector2Int size)
@@ -156,6 +192,8 @@ public class BaseGridManager : MonoBehaviour
         return (bottomLeftCenter + topRightCenter) / 2f;
     }
 
+    //function: TryFindFirstAvailableArea
+    //purpose: This function attempts to find the first available area of a given size within the
     public bool TryFindFirstAvailableArea(
     Vector2Int size,
     out Vector3Int bottomLeft)
