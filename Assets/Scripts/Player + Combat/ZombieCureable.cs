@@ -1,6 +1,6 @@
 /***************************************************************
 *file: ZombieCureable.cs
-*author: Thy Hoang
+*author: Thy Hoang, Josephine Villar
 *class: CS 4700 – Game Development
 *assignment: Final Program - Undead Homestead
 *date last modified: 12/5/2026
@@ -16,6 +16,9 @@ public class ZombieCureable : MonoBehaviour
 
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Color curedColor = Color.green;
+    [SerializeField] private Animator animator;
+    [SerializeField] private RuntimeAnimatorController curedAnimatorController;
+
 
     private GameObject zombieRoot;
 
@@ -27,6 +30,9 @@ public class ZombieCureable : MonoBehaviour
 
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
     }
 
     // function: CureAndReturn
@@ -40,6 +46,15 @@ public class ZombieCureable : MonoBehaviour
 
         if (spriteRenderer != null)
             spriteRenderer.color = curedColor;
+
+        Animator anim = GetComponentInChildren<Animator>();
+        if (anim != null && curedAnimatorController != null)
+            anim.runtimeAnimatorController = curedAnimatorController;
+
+
+        if (animator != null && curedAnimatorController != null)
+            animator.runtimeAnimatorController = curedAnimatorController;
+
 
         CuredZombieReturnHome returnHome =
             zombieRoot.GetComponent<CuredZombieReturnHome>();
