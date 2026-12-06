@@ -1,3 +1,14 @@
+/***************************************************************
+*file: PlayerAttack.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the player's attack mechanics, 
+including damage calculation, attack speed, and interaction with enemies
+and harvestable objects.
+****************************************************************/
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,11 +28,15 @@ public class PlayerAttack : MonoBehaviour
     private Animator animator;
     private float nextAttackTime;
 
+    // function: Awake
+    // purpose: Initializes the animator component for handling attack animations.
     public void Awake()
     {
         animator = GetComponent<Animator>();
     }
 
+    // function: SetWeaponAnimations
+    // purpose: Sets the attack animations based on the weapon type.
     private void SetWeaponAnimations(WeaponItem weapon)
     {
         switch(weapon.weaponType)
@@ -33,6 +48,8 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
+    // function: OnAttack
+    // purpose: Handles the attack input from the player.
     public void OnAttack(InputValue value)
     {
         if (!value.isPressed || Time.time < nextAttackTime)
@@ -44,6 +61,9 @@ public class PlayerAttack : MonoBehaviour
         nextAttackTime = Time.time + (1f / finalAttackSpeed);
     }
 
+    // function: Attack
+    // purpose: Performs the attack action, calculating damage and interacting
+    // with enemies and harvestable objects within the attack radius.
     private void Attack()
     {
         HotbarItem selectedItem = hotbarManager.getSelectedItem();
@@ -136,6 +156,8 @@ public class PlayerAttack : MonoBehaviour
         nextAttackTime = Time.time + finalCooldown;
     }
 
+    // function: GetFinalAttackSpeed
+    // purpose: Calculates the final attack speed based on the player's base
     private float GetFinalAttackSpeed()
     {
         float finalSpeed = attackSpeed;
@@ -153,6 +175,8 @@ public class PlayerAttack : MonoBehaviour
         return Mathf.Max(finalSpeed, 0.01f);
     }
 
+    // function: OnDrawGizmosSelected
+    // purpose: Draws a visual representation of the attack radius in the editor
     private void OnDrawGizmosSelected()
     {
         if (attackPoint == null)
