@@ -17510,7 +17510,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1057154386}
         m_TargetAssemblyTypeName: BaseEditMode, Assembly-CSharp
-        m_MethodName: ToggleEditMode
+        m_MethodName: toggleEditMode
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
