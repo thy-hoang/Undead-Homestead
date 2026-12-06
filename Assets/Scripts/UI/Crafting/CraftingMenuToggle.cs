@@ -1,3 +1,17 @@
+/***************************************************************
+*file: CraftingMenuToggle.cs
+*author: C. Huang
+*class: CS 4700 – Game Development
+*assignment: Undead Homestead
+*date last modified: 12/6/2026
+*
+*purpose: This program controls the crafting menu near a crafting
+*table. It displays the interaction prompt, opens and closes the
+*crafting menu when the player presses E, and tracks how many
+*crafting tables are currently near the player.
+*
+****************************************************************/
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,25 +21,35 @@ public class CraftingMenuToggle : MonoBehaviour
     [Tooltip("The 'Press E to craft' prompt. Keep it a child of the table or a separate object that is active in the scene.")]
     [SerializeField] private GameObject interactionPrompt;
 
-    // Number of tables the player is currently in range of
+    // Stores the number of crafting tables currently in range of the player.
     private static int tablesInRange;
 
-    // Your farming script can check this to ignore E near a table
-    public static bool PlayerIsNearTable => tablesInRange > 0;
+    //property: PlayerIsNearTable
+    //purpose: this property returns true when the player is near at least one crafting table
+    public static bool PlayerIsNearTable =>
+        tablesInRange > 0;
 
     private GUIOpener guiOpener;
     private bool playerInRange;
 
+    //function: Awake
+    //purpose: this function gets the GUIOpener component attached to the crafting table
     private void Awake()
     {
-        guiOpener = GetComponent<GUIOpener>();
+        guiOpener =
+            GetComponent<GUIOpener>();
     }
 
+    //function: Start
+    //purpose: this function hides the crafting interaction prompt when the game begins
     private void Start()
     {
         SetPrompt(false);
     }
 
+    //function: Update
+    //purpose: this function displays the interaction prompt and toggles the crafting menu
+    //when the player presses the E key near the crafting table
     private void Update()
     {
         if (!playerInRange)
@@ -33,18 +57,23 @@ public class CraftingMenuToggle : MonoBehaviour
             return;
         }
 
-        // Prompt hides while the menu is open, however it was opened or closed
+        // Hide the prompt while the crafting menu is open.
         SetPrompt(!guiOpener.IsOpen);
 
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (Keyboard.current != null &&
+            Keyboard.current.eKey.wasPressedThisFrame)
         {
             guiOpener.Toggle();
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    //function: OnTriggerEnter2D
+    //purpose: this function detects when the player enters the crafting table's interaction area
+    private void OnTriggerEnter2D(
+        Collider2D other)
     {
-        if (!other.CompareTag("Player") || playerInRange)
+        if (!other.CompareTag("Player") ||
+            playerInRange)
         {
             return;
         }
@@ -53,17 +82,27 @@ public class CraftingMenuToggle : MonoBehaviour
         tablesInRange++;
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    //function: OnTriggerExit2D
+    //purpose: this function detects when the player leaves the crafting table's interaction area,
+    //hides the prompt, and closes the crafting menu
+    private void OnTriggerExit2D(
+        Collider2D other)
     {
-        if (!other.CompareTag("Player") || !playerInRange)
+        if (!other.CompareTag("Player") ||
+            !playerInRange)
         {
             return;
         }
 
         LeaveRange();
-        guiOpener.Close(); // close the menu when walking away
+
+        // Close the menu when the player walks away.
+        guiOpener.Close();
     }
 
+    //function: OnDisable
+    //purpose: this function removes the table from the number of active interaction areas
+    //when the crafting table is disabled
     private void OnDisable()
     {
         if (playerInRange)
@@ -72,16 +111,27 @@ public class CraftingMenuToggle : MonoBehaviour
         }
     }
 
+    //function: LeaveRange
+    //purpose: this function marks the player as outside the interaction area,
+    //decreases the table count, and hides the interaction prompt
     private void LeaveRange()
     {
         playerInRange = false;
-        tablesInRange = Mathf.Max(0, tablesInRange - 1);
+        tablesInRange =
+            Mathf.Max(
+                0,
+                tablesInRange - 1
+            );
+
         SetPrompt(false);
     }
 
+    //function: SetPrompt
+    //purpose: this function shows or hides the crafting interaction prompt
     private void SetPrompt(bool show)
     {
-        if (interactionPrompt != null && interactionPrompt.activeSelf != show)
+        if (interactionPrompt != null &&
+            interactionPrompt.activeSelf != show)
         {
             interactionPrompt.SetActive(show);
         }
