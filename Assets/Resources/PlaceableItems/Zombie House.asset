@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8f25fdedb03c184b9b8240cfb1c6ce2, type: 3}
+  m_Name: Zombie House
+  m_EditorClassIdentifier: Assembly-CSharp::PlaceableItem
+  itemName: Zombie House
+  icon: {fileID: -1923994175756728024, guid: c2cd70c39e2554eed86cd2c33722a7f1, type: 3}
+  description: Where zombies will return after tasks.
+  components: []
+  prefab: {fileID: 4628545288652635348, guid: f1e05338c5470d444bc8f72b67969010, type: 3}
+  gridSize: {x: 3, y: 3}
+  canStore: 1
+  placementRange: 0
+  canCraft: 1
