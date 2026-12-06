@@ -2355,13 +2355,17 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -36
       objectReference: {fileID: 0}
+    - target: {fileID: 4794474183097521745, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4827914684441040631, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
       propertyPath: m_Name
       value: Canvas_ObjectiveMenu
       objectReference: {fileID: 0}
     - target: {fileID: 4827914684441040631, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6028435367299239790, guid: fc5cecb9562eb3b4894625b289070431, type: 3}
       propertyPath: m_AnchorMax.y
