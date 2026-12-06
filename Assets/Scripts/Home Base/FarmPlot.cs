@@ -28,6 +28,11 @@ public class FarmPlot : MonoBehaviour
     [Header("Growth")]
     [SerializeField] private float growthDurationSeconds = 180f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip plantSound;
+    [SerializeField] private AudioClip harvestSound;
+    [SerializeField, Range(0f, 1f)] private float soundVolume = 1f;
+
     [Header("Crop Selection Order")]
     [SerializeField]
     private List<FarmCropRecipe> cropRecipes =
@@ -112,6 +117,8 @@ public class FarmPlot : MonoBehaviour
 
         resourceManager.doUpdateDisplay = true;
 
+        PlaySound(plantSound);
+
         Debug.Log(
             $"{recipe.cropName} planted. " +
             $"Growth time: {growthDurationSeconds} seconds."
@@ -144,6 +151,8 @@ public class FarmPlot : MonoBehaviour
 
         resourceManager.doUpdateDisplay = true;
 
+        PlaySound(harvestSound);
+
         Debug.Log(
             $"Harvested {plantedCrop.cropName}. " +
             $"Added crop and replacement seeds."
@@ -163,5 +172,24 @@ public class FarmPlot : MonoBehaviour
 
         if (cropRenderer != null)
             cropRenderer.sprite = null;
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+
+        Camera cam = Camera.main;
+
+        Vector3 soundPosition =
+            cam != null
+                ? cam.transform.position
+                : transform.position;
+
+        AudioSource.PlayClipAtPoint(
+            clip,
+            soundPosition,
+            soundVolume
+        );
     }
 }

@@ -12,6 +12,7 @@ TagManager:
   - CookingStation
   - FarmPlot
   - ZombieHome
+  - ZombieWaypoint
   layers:
   - Default
   - TransparentFX
