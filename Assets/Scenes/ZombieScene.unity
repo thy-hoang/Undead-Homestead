@@ -11013,7 +11013,7 @@ PrefabInstance:
       objectReference: {fileID: 1108332054}
     - target: {fileID: 8260398511881484745, guid: aaeb17204b45c734e9fce49fab8851b5, type: 3}
       propertyPath: timeMultiplier
-      value: 1
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

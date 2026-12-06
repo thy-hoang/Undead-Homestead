@@ -46,7 +46,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DayNightCycle
   normalPhaseLengthMinutes: 10
   debugMode: 1
-  timeMultiplier: 1
+  timeMultiplier: 50
   nightOverlay: {fileID: 0}
+  spotLight: {fileID: 0}
   timeText: {fileID: 0}
   dayText: {fileID: 0}
+  moon: {fileID: 0}
+  sun: {fileID: 0}

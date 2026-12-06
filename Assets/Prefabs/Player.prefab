@@ -509,6 +509,8 @@ MonoBehaviour:
   resourceManager: {fileID: 523387565044867195}
   detectionRadius: 0.4
   menuSize: {x: 280, y: 0}
+  plantMessage: Press E to plant
+  harvestMessage: Press E to harvest
 --- !u!114 &3294016444082287098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -688,6 +690,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2782070314600457238, guid: f4b67ae8fd8558641a690288955506bf, type: 3}
+      propertyPath: 'hotbarItems.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 39baa1e6b5925724badc646356f5a958, type: 2}
     - target: {fileID: 2796574496160517678, guid: f4b67ae8fd8558641a690288955506bf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
