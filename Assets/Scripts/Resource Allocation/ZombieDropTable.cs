@@ -1,3 +1,13 @@
+/***************************************************************
+*file: ZombieDropTable.cs and ZombieDrop.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the dropping of loot when zombies are defeated,
+including the selection of items based on day-specific weights.
+****************************************************************/
 using UnityEngine;
 
 [System.Serializable]
@@ -43,6 +53,8 @@ public class ZombieDropTable : MonoBehaviour
 
     [SerializeField] private float spawnRadius = 0.3f;
 
+    // function: DropLoot
+    // purpose: Determines if loot should be dropped upon zombie death, and if so, selects and spawns the appropriate items based on the current day and defined weights.
     public void DropLoot(Vector3 deathPosition)
     {
         if (possibleDrops == null ||
@@ -91,6 +103,8 @@ public class ZombieDropTable : MonoBehaviour
         }
     }
 
+    // function: ChooseRandomDrop
+    // purpose: Selects a random drop from the possibleDrops array based on the current day and the weights defined for each drop.
     private GameObject ChooseRandomDrop(int currentDay)
     {
         float totalWeight = 0f;

@@ -1,3 +1,13 @@
+/***************************************************************
+*file: SceneTransition.cs
+*author: Carina Huang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the transition between scenes, 
+including loading new scenes and managing spawn points.
+****************************************************************/
 using UnityEngine;
 
 public class SceneTransition : MonoBehaviour
@@ -12,6 +22,9 @@ public class SceneTransition : MonoBehaviour
 
     private bool transitionStarted;
 
+    // function: OnTriggerEnter2D
+    // purpose: Detects when the player or a returning zombie enters the trigger area, 
+    // and initiates the scene transition if conditions are met.
     private void OnTriggerEnter2D(
         Collider2D other
     )
@@ -91,6 +104,9 @@ public class SceneTransition : MonoBehaviour
         );
     }
 
+    // function: PlayerIsAtThisSpawnPoint
+    // purpose: Checks if the player is currently at this spawn point,
+    // which is used to determine if the scene transition should be ignored.
     private bool PlayerIsAtThisSpawnPoint(
         Transform playerRoot
     )
