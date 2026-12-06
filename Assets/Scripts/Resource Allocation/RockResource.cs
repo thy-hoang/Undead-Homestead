@@ -1,3 +1,13 @@
+/***************************************************************
+*file: RockResource.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the behavior of rock resources in the game, 
+including hit detection, health management, and stone drop mechanics.
+****************************************************************/
 using UnityEngine;
 
 public class RockResource : MonoBehaviour
@@ -20,6 +30,8 @@ public class RockResource : MonoBehaviour
 
     private int currentHits;
 
+    // function: HitWithPickaxe
+    // purpose: Handles the logic when the rock is hit with a pickaxe, including health reduction, visual/audio feedback, and stone drop upon destruction.
     public void HitWithPickaxe()
     {
         currentHits++;
@@ -50,6 +62,8 @@ public class RockResource : MonoBehaviour
         }
     }
 
+    // function: PlayHitSound
+    // purpose: Plays the hit sound effect when the rock is struck, ensuring the sound is audible from the camera's position.
     private void PlayHitSound()
     {
         if (rockHitSound == null)
@@ -74,6 +88,8 @@ public class RockResource : MonoBehaviour
         );
     }
 
+    // function: DropStone
+    // purpose: Instantiates the stone drop prefab at a random position around the rock when it is destroyed, and sets the amount of stone to be collected.
     private void DropStone()
     {
         if (stoneDropPrefab == null)

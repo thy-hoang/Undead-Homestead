@@ -1,3 +1,14 @@
+/***************************************************************
+*file: SceneTransitionManager.cs
+*author: Carina Huang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the player's attack mechanics, 
+including damage calculation, attack speed, and interaction with enemies
+and harvestable objects.
+****************************************************************/
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;

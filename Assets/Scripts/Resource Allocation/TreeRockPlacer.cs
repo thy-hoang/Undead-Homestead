@@ -1,3 +1,13 @@
+/***************************************************************
+*file: TreeRockPlacer.cs
+*author: TJ Vasquez
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the random placement of trees and rocks on a 
+tilemap, specifically on grass tiles, to enhance the game's environment.
+****************************************************************/
 using UnityEngine;
 using UnityEngine.Tilemaps;
 public class TreeRockPlacer : MonoBehaviour
@@ -8,6 +18,8 @@ public class TreeRockPlacer : MonoBehaviour
     [SerializeField] private GameObject tallTreePrefab;
     [SerializeField] private GameObject rockPrefab;
 
+    // function: Start
+    // purpose: Initializes the placement of trees and rocks on the tilemap at the start of
     void Start()
     {
         if (tilemap == null)
@@ -20,6 +32,8 @@ public class TreeRockPlacer : MonoBehaviour
 
     }
 
+    // function: IsGrassTile
+    // purpose: Determines if a given tile is a grass tile based on its name, which is used to decide where to place trees and rocks.
     bool IsGrassTile(TileBase tile)
     {
         // check if the tile name ends in "1_10", "1_15", or "1_16"
@@ -28,6 +42,8 @@ public class TreeRockPlacer : MonoBehaviour
         return tileName.EndsWith("1_10") || tileName.EndsWith("1_15") || tileName.EndsWith("1_16");
     }
 
+    // function: RandomlyPlaceObjects
+    // purpose: Iterates through the tilemap and randomly places trees and rocks on grass tiles based on defined probabilities.
     void RandomlyPlaceObjects()
     {
         BoundsInt bounds = tilemap.cellBounds;

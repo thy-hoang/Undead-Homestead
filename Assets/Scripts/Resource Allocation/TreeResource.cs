@@ -1,3 +1,13 @@
+/***************************************************************
+*file: TreeResource.cs
+*author: Thy Hoang
+*class: CS 4700 – Game Development
+*assignment: Final Program - Undead Homestead
+*date last modified: 12/5/2026
+*
+*purpose: This script handles the behavior of tree resources in the game, 
+including hit detection, health management, and wood drop mechanics.
+****************************************************************/
 using UnityEngine;
 
 public class TreeResource : MonoBehaviour
@@ -21,11 +31,15 @@ public class TreeResource : MonoBehaviour
 
     private int currentHits;
 
+    // function: Awake
+    // purpose: Initializes the tree's hit count to zero when the game starts.
     private void Awake()
     {
         currentHits = 0;
     }
 
+    // function: HitWithAxe
+    // purpose: Handles the logic when the tree is hit with an axe, including health reduction, visual/audio feedback, and wood drop upon destruction.
     public void HitWithAxe()
     {
         currentHits++;
@@ -56,6 +70,8 @@ public class TreeResource : MonoBehaviour
         }
     }
 
+    // function: PlayChopSound
+    // purpose: Plays the axe chop sound effect when the tree is struck, ensuring the sound is audible from the camera's position.
     private void PlayChopSound()
     {
         if (axeChopSound == null)
@@ -80,6 +96,8 @@ public class TreeResource : MonoBehaviour
         );
     }
 
+    // function: DropWood
+    // purpose: Instantiates the wood drop prefab at a random position around the tree when it is destroyed, and sets the amount of wood to be collected.
     private void DropWood()
     {
         if (woodDropPrefab == null)
