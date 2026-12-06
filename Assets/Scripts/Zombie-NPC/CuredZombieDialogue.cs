@@ -22,6 +22,7 @@ public class CuredZombieDialogue : MonoBehaviour
     [SerializeField] private KeyCode interactionKey = KeyCode.E;
 
     private ZombieWorker worker;
+    private CuredZombieReturnHome returnHome;
     private MonoBehaviour playerMovement;
 
     private readonly List<Button> options =
@@ -36,6 +37,9 @@ public class CuredZombieDialogue : MonoBehaviour
         worker =
             GetComponentInParent<ZombieWorker>();
 
+        returnHome =
+            GetComponentInParent<CuredZombieReturnHome>();
+
         if (worker == null)
         {
             Debug.LogError(
@@ -46,6 +50,13 @@ public class CuredZombieDialogue : MonoBehaviour
         {
             Debug.Log(
                 "CuredZombieDialogue found ZombieWorker."
+            );
+        }
+
+        if (returnHome == null)
+        {
+            Debug.LogError(
+                "CuredZombieReturnHome was not found."
             );
         }
 
@@ -73,6 +84,9 @@ public class CuredZombieDialogue : MonoBehaviour
 
     private void Update()
     {
+        if (!CanTalk())
+            return;
+
         if (!playerNearby)
             return;
 
@@ -138,8 +152,17 @@ public class CuredZombieDialogue : MonoBehaviour
         }
     }
 
+    private bool CanTalk()
+    {
+        return returnHome != null &&
+            returnHome.HasArrivedHome;
+    }
+
     private void OpenDialogue()
     {
+        if (!CanTalk())
+            return;
+
         dialogueOpen = true;
         selectedOption = 0;
 
